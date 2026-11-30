@@ -28,7 +28,9 @@ export function spreadParts(t: Transaction): Transaction[] {
     ...t,
     id: `${t.id}~${k + 1}`,
     amount: ((k === n - 1 ? cents - each * (n - 1) : each) / 100).toFixed(2),
-    date: MONTHS(start, k).toISOString(),
+    // The first part on the purchase's own moment (at noon it was "not yet
+    // happened" for a purchase made that morning); the next ones at noon.
+    date: k === 0 ? t.date : MONTHS(start, k).toISOString(),
     is_fixed_expense: true,
     recurrence_id: null,
     spread_of: t,
@@ -46,9 +48,15 @@ export function withSpread(data: FinanceData): FinanceData {
 const monthKey = (d: Date) => d.getFullYear() * 12 + d.getMonth();
 
 /** Book value of spread purchases at the end of `month` (bought by then):
- *  what's paid but not yet used. Works on either data (parts or originals). */
-export function spreadBookValue(data: FinanceData, month: Date) {
+ *  what's paid but not yet used. Works on either data (parts or originals).
+ *  `upTo` (the current month's balance sheet: now): only the parts dated by
+ *  then are used up — the same moment the sheet's spending counts to. */
+export function spreadBookValue(data: FinanceData, month: Date, upTo?: Date) {
   const at = monthKey(month);
+  const usedBy = (p: Transaction) => {
+    const d = new Date(p.date);
+    return monthKey(d) < at || (monthKey(d) === at && (!upTo || d <= upTo));
+  };
   const originals = new Map<string, Transaction>();
   for (const t of data.transactions) {
     const o = t.spread_of ?? ((t.spread_months ?? 0) >= 2 && t.type === "expense" ? t : null);
@@ -57,7 +65,7 @@ export function spreadBookValue(data: FinanceData, month: Date) {
   const items = [...originals.values()]
     .filter((o) => monthKey(new Date(o.date)) <= at)
     .map((o) => {
-      const used = spreadParts(o).filter((p) => monthKey(new Date(p.date)) <= at).reduce((s, p) => s + num(p.amount), 0);
+      const used = spreadParts(o).filter(usedBy).reduce((s, p) => s + num(p.amount), 0);
       return { purchase: o, value: Math.max(num(o.amount) - used, 0) };
     })
     .filter((x) => x.value > 0.005);

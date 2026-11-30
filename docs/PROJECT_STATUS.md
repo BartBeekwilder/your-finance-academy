@@ -2219,3 +2219,47 @@ what the compiler finds, run the tests, then look at it in the simulator.
   on iPhone/iPad (sign in, pick "Start from my account").
 - Still to port: liquidity tile (month path, mix, model A), money model,
   work hours, money clock, wealth PDF pages.
+
+## 2026-11-30 — logic tests across tabs and tiles (branch tests-nov30)
+- New: scripts/app-logic.mjs (`npm run test:logic`, needs `npm i --no-save jiti`).
+  Read-only, on the data as every screen sees it (advances, repayments,
+  spread split off). ~12,900 checks per time zone, at 10 moments (1 Jan
+  00:30, the 1st just after midnight, mid-month, last evening of a month,
+  leap day, clock-change week, 31 Dec), with and without market prices, and
+  a richer household (savings, credit card, cash, investment account,
+  income to receive, advances, a loan repayment, spread purchases this year
+  and last). Checks: report = per-day chart = categories = month close;
+  category cards = category sheet; Expenses year = its 12 months; forecast =
+  Budgets; the month chart = the Liquidity tile at every day's end; every
+  month's balance sheet continues the Liquidity model, no Correction line;
+  accounts one by one = Accounts; PDF wealth page = balance sheet; years
+  view = today's sheet; money model = equity. Plus reactions: book an
+  expense / fixed cost / other income / income to receive / advance /
+  repayment / spread purchase / a deleted row and every screen moves by
+  exactly what it should. `--file <json>` runs it on one data file (now).
+- Found and fixed (calc.ts, spread.ts):
+  1. Liquidity tile: this month's variable spending counted in full at every
+     moment — the month path started too low, "today" never showed today's
+     spending, and an expense dated later this month counted already. Now
+     from its moment (workChange, monthToDate). iOS FinanceFigures.liveSpent
+     / monthToDate ported (fixes-nov28, not yet built for TestFlight).
+  2. Balance sheet with market prices: past months counted the year's market
+     gain twice (in Accounts and in Investments → a Correction line), this
+     month's Accounts missed this month's market move. Accounts now = 1 Jan
+     + workDone (income − spending), the market only in Investments.
+  3. Spread purchase from an earlier year: its book value on 1 January was
+     missing (Correction line, liquidity too low). netWorthFigures.spreadStart.
+     The first part of a spread purchase now keeps the purchase's own moment
+     (was noon: a morning purchase "hadn't happened" yet); the current sheet's
+     book value counts parts up to now.
+  4. Investment-type accounts weren't listed under Accounts (their balance
+     showed as Correction). New group "Investment accounts" (16 languages).
+- Known, by design (not failures): the Liquidity tile counts fixed costs
+  still to come from the 1st; the balance sheet only what's been paid. A
+  repayment on the 1st before that month's loan payment also saves the
+  month's interest. A repayment on the day a loan's stand was entered counts
+  as in the stand already.
+- Open question for Bart: an income booked in a Salary category replaces
+  the month's expected salary — a small amount there (e.g. €250) makes the
+  month's income read €250 until the real salary is in.
+- app-e2e Liquidity step can drift with live crypto quotes (passes on rerun).
