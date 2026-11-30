@@ -38,6 +38,7 @@ const { moneyModelBase } = await L("components/finance/MoneyModel.tsx").catch(()
 const { wealthMonth } = await L("lib/finance/wealthReport.ts");
 const { monthSummary } = await L("lib/finance/progressModel.ts");
 const { pastYear } = await L("lib/finance/pastYear.ts");
+const { isSalaryName } = await L("lib/finance/salary.ts");
 
 const args = process.argv.slice(2);
 const fileArg = args.includes("--file") ? args[args.indexOf("--file") + 1] : null;
@@ -353,6 +354,16 @@ function reactions(raw, market, now) {
     income: I, work: I, live: I, equity: I, assets: I, accounts: I, perAccount: { [def.id]: I }, forecastIncome: I, chartIncome: I,
   });
 
+  // A small amount in a Salary category before the salary is in (holiday
+  // pay, €250): extra on top — the month's expected salary stays (Bart, 30 Nov).
+  const salaryCat = calc.live(base.categories).find((c) => c.is_income_category && isSalaryName(c.name));
+  const usual = n(base.profile.expected_net_monthly);
+  if (salaryCat && usual > 1000 && calc.bookedSalary(base, new Date(y, mo, 1)) === 0) {
+    expectMoves("small amount in Salary (salary not in yet)", before, add(tx({ amount: "250.00", type: "income", date: today, category_id: salaryCat.id, account_id: def.id })), {
+      income: 250, work: 250, live: 250, equity: 250, assets: 250, accounts: 250, perAccount: { [def.id]: 250 }, forecastIncome: 250, chartIncome: 250,
+    });
+  }
+
   // Income still to receive (no account): owed, not on an account.
   const P = 80;
   const pend = add(tx({ amount: P.toFixed(2), type: "income", date: today, category_id: otherInc?.id ?? null, account_id: null, note: "To receive test" }));
@@ -455,7 +466,8 @@ function richer(raw, now) {
   const early = new Date(Math.max(new Date(y, mo, 1, 0, 1).getTime(), now.getTime() - 3_600_000)).toISOString();
   rows.push(T(k++, { amount: "45.00", type: "expense", date: early, account_id: raw.accounts[0].id, advance: true }));
   rows.push(T(k++, { amount: "35.00", type: "income", date: early, account_id: null, category_id: inc?.id ?? null, note: "Tikkie to receive" }));
-  return { ...raw, accounts, transactions: [...raw.transactions, ...rows] };
+  const salaris = { ...inc, id: id(9), name: "Salaris", sort_order: 99 };
+  return { ...raw, accounts, categories: [...raw.categories, salaris], transactions: [...raw.transactions, ...rows] };
 }
 
 if (fileArg) {

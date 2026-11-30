@@ -2263,3 +2263,8 @@ what the compiler finds, run the tests, then look at it in the simulator.
   the month's expected salary — a small amount there (e.g. €250) makes the
   month's income read €250 until the real salary is in.
 - app-e2e Liquidity step can drift with live crypto quotes (passes on rerun).
+- Salary rule changed (Bart, 30 Nov: "maak dat anders"): a Salary category
+  counts as the salary once that month's Salary bookings reach half the
+  usual net together; below that it's other income on top and the expected
+  salary stays. calc.salaryTest + iOS FinanceFigures.isSalaryLike /
+  salaryMonths (ActivityCalendar too). income.test updated.

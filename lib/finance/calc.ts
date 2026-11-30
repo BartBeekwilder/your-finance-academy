@@ -222,9 +222,19 @@ export function salaryTest(data: FinanceData) {
     return isSalaryName(c?.name) || isOtherIncomeName(c?.name) || !c?.parent_id ? (c?.name ?? "") : (byId.get(c.parent_id)?.name ?? c.name);
   };
   const expected = usualNet(data);
+  // A Salary category counts as the salary once that month's Salary
+  // bookings reach half the usual net pay together (a salary in two parts
+  // too). Below that it's extra on top: a small amount there (€250 of
+  // holiday pay) never replaces the month's expected salary (Bart, 30 Nov).
+  const salaryMonth = new Map<string, number>();
+  for (const x of live(data.transactions)) {
+    if (x.type !== "income" || x.spread_of || !isSalaryName(name(x.category_id))) continue;
+    const k = monthKey(new Date(x.date));
+    salaryMonth.set(k, (salaryMonth.get(k) ?? 0) + num(x.amount));
+  }
   return (t: Transaction) => {
     const n = name(t.category_id);
-    if (isSalaryName(n)) return true;
+    if (isSalaryName(n)) return expected <= 0 || (salaryMonth.get(monthKey(new Date(t.date))) ?? num(t.amount)) >= expected * 0.5;
     // "Other income" is a choice: never the salary, whatever the amount.
     if (isOtherIncomeName(n)) return false;
     return expected > 0 && num(t.amount) >= expected * 0.5;
