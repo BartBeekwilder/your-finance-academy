@@ -2268,3 +2268,32 @@ what the compiler finds, run the tests, then look at it in the simulator.
   usual net together; below that it's other income on top and the expected
   salary stays. calc.salaryTest + iOS FinanceFigures.isSalaryLike /
   salaryMonths (ActivityCalendar too). income.test updated.
+
+## 2026-11-30 — four new features, WEBSITE ONLY (branch features-nov30)
+Bart chose 1, 2, 3, 5 from my list; iOS follows only when he says so.
+1. Payday outlook ("Haal ik het tot payday?"): dashboard (Month) card,
+   lib/finance/payday.ts + components/finance/PaydayOutlook.tsx. Everyday
+   accounts (checking, cash, credit) day by day to the next payday: fixed
+   costs still to come (this month's, and next month's before payday),
+   booked-ahead rows, known extras, usual variable spending per day; free to
+   spend a day, lowest point, below-zero warning.
+2. Known extras: profile.known_extras (vault only, no column; iOS keeps
+   unknown profile keys). lib/finance/extras.ts; yearForecast adds them per
+   month until something like it is booked; payday outlook too. Editor
+   components/finance/KnownExtras.tsx on Income (income) and Expenses
+   (costs), holiday-pay suggestion in May from the gross pay.
+3. Subscription radar: lib/finance/subscriptions.ts — fixed costs per chain,
+   yearly cost, price changes (steady amount → new amount; energy that varies
+   by use is not a change), new/stopped; insurance "cancel by" within 60
+   days. Expenses › Fixed costs & subscriptions (SubscriptionRadar.tsx) +
+   dashboard notice PriceChangeNotice.tsx (dismiss = localStorage).
+4. Tax return helper: /app/tax-return (nav "Tax return"),
+   lib/finance/taxReturn.ts — 1 January balances (this year: accounts; an
+   earlier year: its year close), investments on 1 Jan, debts (loans, own
+   posts, negative cards), home: mortgage interest paid in the year + debt
+   1 Jan / 31 Dec, salary net/gross (app's salaryTest), other income, gifts
+   and medical costs to check (non-fixed, not premiums, not gym). Dutch notes
+   (box 3, WOZ, jaaropgaaf) only for country NL. No tax calculated.
+Tests: lib/finance/tests/features.test.mjs (16); app-logic checks forecast
+with extras and the payday start; app-test covers /app/tax-return.
+Translations: 74 new keys × 16 languages.

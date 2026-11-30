@@ -6929,3 +6929,52 @@ button.pf-fill-way:disabled { opacity: 0.5; cursor: default; }
 .pf-cube-list i { width: 10px; height: 10px; border-radius: 3px; }
 .pf-cube-list span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pf-cube-key { color: var(--pf-ink-3); font-size: 0.72rem; }
+
+/* Payday outlook (dashboard, 30 Nov): everyday accounts until the next salary. */
+.pf-payday { display: grid; gap: 12px; padding: 18px 20px; }
+.pf-payday-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 10px 24px; }
+.pf-payday-kicker { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pf-ink-2); }
+.pf-payday-when { font-size: 1rem; font-weight: 600; }
+.pf-payday-free { display: grid; justify-items: end; gap: 2px; }
+.pf-payday-free b { font-size: 1.7rem; line-height: 1.1; }
+.pf-payday-free span { font-size: 0.78rem; color: var(--pf-ink-2); }
+.pf-payday-chart { width: 100%; height: 110px; display: block; }
+.pf-payday-facts { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 0.82rem; color: var(--pf-ink-2); }
+.pf-payday-facts b { color: var(--pf-ink); margin-left: 4px; white-space: nowrap; }
+.pf-payday-warn { margin: 0; font-size: 0.85rem; color: var(--pf-red); }
+.pf-payday-toggle { justify-self: start; font-size: 0.82rem; }
+.pf-payday-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; font-size: 0.85rem; }
+.pf-payday-list li { display: grid; grid-template-columns: 7.5em minmax(0, 1fr) auto; gap: 10px; padding: 6px 0; border-top: 1px solid var(--pf-line); }
+.pf-payday-list li > span:first-child { color: var(--pf-ink-2); white-space: nowrap; }
+.pf-payday-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-payday-list b { white-space: nowrap; }
+.pf-payday-usual { color: var(--pf-ink-2); }
+.pf-payday-note { color: var(--pf-ink-3); font-size: 0.72rem; }
+@media (max-width: 520px) { .pf-payday-free { justify-items: start; } .pf-payday-list li { grid-template-columns: 5.5em minmax(0, 1fr) auto; } }
+
+/* Subscription radar (Expenses, 30 Nov). */
+.pf-subs { display: grid; gap: 0; }
+.pf-subs-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 14px 16px 10px; color: var(--pf-ink-2); font-size: 0.85rem; }
+.pf-subs-total b { font-size: 1.5rem; color: var(--pf-ink); }
+.pf-subs-row { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.pf-subs-name { display: grid; min-width: 0; }
+.pf-subs-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pf-subs-name small, .pf-subs-amount small { color: var(--pf-ink-3); font-size: 0.74rem; }
+.pf-subs-amount { display: grid; justify-items: end; text-align: right; }
+.pf-subs-amount b { white-space: nowrap; }
+.pf-subs-stopped { margin: 0; padding: 8px 16px 12px; font-size: 0.78rem; color: var(--pf-ink-3); }
+
+/* Known extras (Income and Expenses, 30 Nov). */
+.pf-extras { display: grid; gap: 0; }
+.pf-extras-row { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; }
+.pf-extras-row small { color: var(--pf-ink-3); font-size: 0.74rem; }
+.pf-extras-form { display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); align-items: end; padding: 12px 16px 14px; }
+.pf-extras-actions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 14px; }
+.pf-extras-form label { display: grid; gap: 4px; font-size: 0.75rem; color: var(--pf-ink-2); min-width: 0; }
+.pf-extras-hint { margin: 0; padding: 12px 16px 4px; font-size: 0.8rem; color: var(--pf-ink-2); }
+
+/* Tax return helper (30 Nov). */
+.pf-tax-grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+.pf-tax-total { display: flex; justify-content: space-between; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--pf-line); font-weight: 600; }
+.pf-tax-note { margin: 0; font-size: 0.8rem; color: var(--pf-ink-2); }
+.pf-tax-list { max-height: 260px; overflow: auto; }

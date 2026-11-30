@@ -4,7 +4,7 @@ import { t } from "@/lib/i18n";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, Banknote, Ellipsis, X, Gauge, HandCoins, Scale, House, KeyRound, Umbrella, Trophy, ChartLine, ChartPie, CircleDollarSign, Landmark, LayoutGrid, List, Lock, LogOut, Receipt, Settings } from "lucide-react";
+import { BookOpen, Banknote, Ellipsis, FileText, X, Gauge, HandCoins, Scale, House, KeyRound, Umbrella, Trophy, ChartLine, ChartPie, CircleDollarSign, Landmark, LayoutGrid, List, Lock, LogOut, Receipt, Settings } from "lucide-react";
 import { useMotionMode } from "@/lib/motion";
 import { closestCenter, DndContext, KeyboardSensor, PointerSensor, TouchSensor, useSensor, useSensors, type DragEndEvent } from "@dnd-kit/core";
 import { arrayMove, rectSortingStrategy, SortableContext, sortableKeyboardCoordinates, useSortable } from "@dnd-kit/sortable";
@@ -25,6 +25,7 @@ const TABS = [
   { href: "/app/loans", label: "Loans", Icon: HandCoins },
   { href: "/app/rent-vs-buy", label: "Rent or buy", Icon: KeyRound },
   { href: "/app/insurance", label: "Insurance", Icon: Umbrella },
+  { href: "/app/tax-return", label: "Tax return", Icon: FileText },
   { href: "/app/investments", label: "Investments", Icon: ChartLine },
   { href: "/app/transactions", label: "Transactions", Icon: List },
   { href: "/app/categories", label: "Categories", Icon: LayoutGrid },

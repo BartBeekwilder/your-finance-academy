@@ -39,6 +39,8 @@ const { wealthMonth } = await L("lib/finance/wealthReport.ts");
 const { monthSummary } = await L("lib/finance/progressModel.ts");
 const { pastYear } = await L("lib/finance/pastYear.ts");
 const { isSalaryName } = await L("lib/finance/salary.ts");
+const { extrasIn } = await L("lib/finance/extras.ts");
+const { paydayOutlook } = await L("lib/finance/payday.ts");
 
 const args = process.argv.slice(2);
 const fileArg = args.includes("--file") ? args[args.indexOf("--file") + 1] : null;
@@ -93,6 +95,7 @@ function relations(d, now) {
   const y = now.getFullYear(), mo = now.getMonth();
   const thisMonth = new Date(y, mo, 1);
   const nw = calc.netWorthFigures(d, now);
+  const bsNow = calc.balanceSheet(d, now, thisMonth);
 
   // Month figures for every month of the year so far, and last December.
   const months = [...Array.from({ length: mo + 1 }, (_, m) => new Date(y, m, 1)), new Date(y - 1, 11, 1)];
@@ -139,9 +142,22 @@ function relations(d, now) {
   const ex = [...calc.expectedByCategory(d, thisMonth, now).values()];
   const fc = calc.yearForecast(d, now);
   const sNow = calc.summarize(d.transactions, thisMonth);
-  same("forecast this month = budgets' expected (or what's booked, if more)", fc[0].spent, Math.max(sum(ex, (e) => e.expected), sNow.spent));
+  const xNow = extrasIn(d, y, mo, now);
+  same("forecast this month = budgets' expected (or what's booked, if more) + extras to come", fc[0].spent, Math.max(sum(ex, (e) => e.expected), sNow.spent) + xNow.spent);
+  for (const f of fc.slice(1)) {
+    const x = extrasIn(d, y, f.month, now);
+    same(`forecast month ${f.month + 1}: income = projected + known extras`, f.income, calc.projectedNetIncome(d, new Date(y, f.month, 1)) + x.income);
+  }
   ok("forecast: this month spends at least what's booked", fc[0].spent + 0.01 >= sNow.spent);
-  same("forecast income this month = projected + other income", fc[0].income, calc.projectedNetIncome(d, thisMonth) + calc.otherIncome(d, thisMonth));
+  same("forecast income this month = projected + other income + extras to come", fc[0].income, calc.projectedNetIncome(d, thisMonth) + calc.otherIncome(d, thisMonth) + xNow.income);
+  // Payday outlook: starts at the everyday accounts as the balance sheet has them.
+  const po = paydayOutlook(d, now);
+  if (po) {
+    const everyday = (line(bsNow, "accounts")?.parts ?? []).filter((p) => ["checking", "cash", "credit"].includes(calc.live(d.accounts).find((a) => a.id === p.id)?.type));
+    same("payday outlook starts at the balance sheet's everyday accounts", po.start, sum(everyday, (p) => p.value));
+    same("payday outlook: last day = start + everything coming − usual spending", po.endBalance, po.start + sum(po.events, (e) => e.amount) - po.variable, 0.05);
+    ok("payday outlook: lowest point is a day on the way", po.days.includes(po.low));
+  }
   ok("forecast covers the rest of the year", fc.length === 12 - mo);
   for (const e of ex) ok("budgets: expected ≥ already spent (variable)", e.expected + 0.01 >= e.spent - e.fixed, JSON.stringify(e));
 
@@ -164,7 +180,6 @@ function relations(d, now) {
   ok("month chart has one point per day so far", mtd.points.length === now.getDate());
 
   // Balance sheet: every month of the year continues into the next.
-  const bsNow = calc.balanceSheet(d, now, thisMonth);
   for (const [label, bs] of [["now", bsNow], ...Array.from({ length: mo }, (_, m) => [`end of month ${m + 1}`, calc.balanceSheet(d, now, new Date(y, m, 1))])]) {
     same(`balance sheet ${label}: assets − debts = equity`, bs.totalAssets - bs.totalDebt, bs.equity);
     same(`balance sheet ${label}: asset lines add up`, sum(bs.assets, (l) => l.value), bs.totalAssets);
@@ -467,7 +482,13 @@ function richer(raw, now) {
   rows.push(T(k++, { amount: "45.00", type: "expense", date: early, account_id: raw.accounts[0].id, advance: true }));
   rows.push(T(k++, { amount: "35.00", type: "income", date: early, account_id: null, category_id: inc?.id ?? null, note: "Tikkie to receive" }));
   const salaris = { ...inc, id: id(9), name: "Salaris", sort_order: 99 };
-  return { ...raw, accounts, categories: [...raw.categories, salaris], transactions: [...raw.transactions, ...rows] };
+  // Known extras: one next month (spending), holiday pay in May, one this month still ahead.
+  const known_extras = [
+    { id: "ke1", name: "Car insurance", type: "expense", month: ((mo + 1) % 12) + 1, day: 12, amount: "640.00" },
+    { id: "ke2", name: "Holiday pay", type: "income", month: 5, day: 25, amount: "3100.00" },
+    { id: "ke3", name: "Road tax", type: "expense", month: mo + 1, day: 28, amount: "210.00" },
+  ];
+  return { ...raw, profile: { ...raw.profile, known_extras }, accounts, categories: [...raw.categories, salaris], transactions: [...raw.transactions, ...rows] };
 }
 
 if (fileArg) {

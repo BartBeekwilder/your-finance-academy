@@ -31,6 +31,8 @@ import ReadWithAI from "@/components/finance/ReadWithAI";
 import FixedCosts, { fixedCostsOf } from "@/components/finance/FixedCosts";
 import SpendingMix from "@/components/finance/SpendingMix";
 import type { FinanceData } from "@/lib/finance/types";
+import SubscriptionRadar from "@/components/finance/SubscriptionRadar";
+import KnownExtras from "@/components/finance/KnownExtras";
 
 // The Income page's counterpart for spending: the dashboard's live Spent
 // tile (Month / Year, zoom and scrub), a few headline figures, and the last
@@ -229,6 +231,10 @@ export default function ExpensesPage() {
 
       {/* The period's spending as one cube (Bart, 28 Nov). */}
       {!scope && <SpendCube data={all} now={at} mode={mode} currency={currency} />}
+
+      {/* Fixed costs as subscriptions: yearly cost, price changes (30 Nov). */}
+      {!scope && !past && <SubscriptionRadar data={all} now={now} currency={currency} />}
+      {!scope && !past && <KnownExtras kind="expense" />}
 
       <section style={{ display: "grid", gap: 12 }}>
         <h2 className="pf-section-title">{t("Compare")}</h2>

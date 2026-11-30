@@ -11,6 +11,7 @@ import { liveLoans, loanAt } from "./loans";
 import { money, shortMonth } from "./format";
 import { isOtherIncomeName, isSalaryName } from "./salary";
 import { upcomingFixedCosts } from "./recurring";
+import { extrasIn } from "./extras";
 import type { Account, Budget, Category, FinanceData, Holding, Money, Transaction } from "./types";
 
 // Same rules as the iOS app's BudgetCalculator / DashboardView, so a given
@@ -409,12 +410,14 @@ export function yearForecast(data: FinanceData, now: Date) {
   const thisMonthExpected = Math.max([...expectedByCategory(data, new Date(year, current, 1), now).values()].reduce((t, e) => t + e.expected, 0), thisMonth.spent);
   return Array.from({ length: 12 - current }, (_, i) => {
     const m = current + i;
+    // Known extras (holiday pay, the yearly insurance…) in their month, until booked.
+    const extra = extrasIn(data, year, m, now);
     return {
       month: m,
-      income: projectedNetIncome(data, new Date(year, m, 1)) + (i === 0 ? otherIncome(data, new Date(year, m, 1)) : 0),
+      income: projectedNetIncome(data, new Date(year, m, 1)) + (i === 0 ? otherIncome(data, new Date(year, m, 1)) : 0) + extra.income,
       // This month: every category's expected month end (expectedByCategory),
       // so Expenses, Budgets and the budget ring agree.
-      spent: i === 0 ? thisMonthExpected : avgSpent,
+      spent: (i === 0 ? thisMonthExpected : avgSpent) + extra.spent,
     };
   });
 }
