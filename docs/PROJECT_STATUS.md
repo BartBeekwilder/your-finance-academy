@@ -2220,6 +2220,22 @@ what the compiler finds, run the tests, then look at it in the simulator.
 - Still to port: liquidity tile (month path, mix, model A), money model,
   work hours, money clock, wealth PDF pages.
 
+## LIVE 2026-12-01 (Windows) — payday on Liquidity, fixed costs live, forecast lines (main = a1def36, /updates entry)
+- "Haal ik het tot payday?" moved OFF the dashboard (Bart found it unclear,
+  then too big): components/finance/PaydayTile.tsx on Liquidity (Month),
+  everything open — verdict in words (ample / tight / short), left on payday,
+  usual spend a day ("why the line goes down"), at most a day ("then €0 on
+  payday"), line with the salary as a step up, payments list open.
+  PaydayOutlook.tsx removed. Dashboard keeps "Vandaag verdiend" (TodayWorkTile).
+- Dashboard Spending by category: CategoryCard counts this month's fixed costs
+  (booked + upcomingFixedCosts) × month fraction, live; the donut gets the
+  upcoming fixed costs too (month + this year). Same total as the Spent tile.
+- YearLines (Income vs spent, Year): dashed segment runs to the expected
+  month end (yearForecast[0]); dots stay on the live figures; readout adds
+  "expected …"; legend "Expected month end" / "Now, live".
+- New app texts only in Dutch (nl.json); other 15 languages still to add.
+- To port to iOS: all three.
+
 ## Tools per computer — YouTube / podcast analysis (Bart, 1 Dec)
 Plugins from the claude.ai directory (community; Bart enables them himself in claude.ai › Plugins):
 - Work laptop (Windows, no admin): **YouTube Transcriber** (captions via the browser, nothing to install).
