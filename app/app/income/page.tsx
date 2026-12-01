@@ -21,6 +21,7 @@ import { last12Months, liveFixed, num, otherIncome, projectedNetIncome, summariz
 import { money, monthYear, monthName as monthLabel } from "@/lib/finance/format";
 import ReadWithAI from "@/components/finance/ReadWithAI";
 import PaydayCheck from "@/components/finance/PaydayCheck";
+import KnownExtras from "@/components/finance/KnownExtras";
 
 // The Expenses page's counterpart for income, with the same Month / Year
 // behaviour: the dashboard's live Income tile (zoom, scrub, forecast),
@@ -212,6 +213,8 @@ export default function IncomePage() {
           </div>
         </section>
       )}
+
+      {!past && <KnownExtras kind="income" />}
 
       <PayslipArchive onOpen={(doc, from) => setSlip({ doc, open: true, from })} />
       <PayslipSheet doc={slip.doc} open={slip.open} origin={slip.from} onClose={() => setSlip((x) => ({ ...x, open: false }))} />

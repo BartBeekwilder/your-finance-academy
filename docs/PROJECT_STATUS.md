@@ -2226,3 +2226,80 @@ Plugins from the claude.ai directory (community; Bart enables them himself in cl
 - Mac: **watch-video** (file or URL, ffmpeg keyframes + Whisper; `brew install ffmpeg yt-dlp`) — also for
   podcast audio files. TubeAlfred / Arcmira (remote services) only for personal topics.
 - Without a plugin: paste the YouTube transcript ("…" → Show transcript) or give a .txt/.srt/.vtt file.
+## 2026-11-30 — logic tests across tabs and tiles (branch tests-nov30)
+- New: scripts/app-logic.mjs (`npm run test:logic`, needs `npm i --no-save jiti`).
+  Read-only, on the data as every screen sees it (advances, repayments,
+  spread split off). ~12,900 checks per time zone, at 10 moments (1 Jan
+  00:30, the 1st just after midnight, mid-month, last evening of a month,
+  leap day, clock-change week, 31 Dec), with and without market prices, and
+  a richer household (savings, credit card, cash, investment account,
+  income to receive, advances, a loan repayment, spread purchases this year
+  and last). Checks: report = per-day chart = categories = month close;
+  category cards = category sheet; Expenses year = its 12 months; forecast =
+  Budgets; the month chart = the Liquidity tile at every day's end; every
+  month's balance sheet continues the Liquidity model, no Correction line;
+  accounts one by one = Accounts; PDF wealth page = balance sheet; years
+  view = today's sheet; money model = equity. Plus reactions: book an
+  expense / fixed cost / other income / income to receive / advance /
+  repayment / spread purchase / a deleted row and every screen moves by
+  exactly what it should. `--file <json>` runs it on one data file (now).
+- Found and fixed (calc.ts, spread.ts):
+  1. Liquidity tile: this month's variable spending counted in full at every
+     moment — the month path started too low, "today" never showed today's
+     spending, and an expense dated later this month counted already. Now
+     from its moment (workChange, monthToDate). iOS FinanceFigures.liveSpent
+     / monthToDate ported (fixes-nov28, not yet built for TestFlight).
+  2. Balance sheet with market prices: past months counted the year's market
+     gain twice (in Accounts and in Investments → a Correction line), this
+     month's Accounts missed this month's market move. Accounts now = 1 Jan
+     + workDone (income − spending), the market only in Investments.
+  3. Spread purchase from an earlier year: its book value on 1 January was
+     missing (Correction line, liquidity too low). netWorthFigures.spreadStart.
+     The first part of a spread purchase now keeps the purchase's own moment
+     (was noon: a morning purchase "hadn't happened" yet); the current sheet's
+     book value counts parts up to now.
+  4. Investment-type accounts weren't listed under Accounts (their balance
+     showed as Correction). New group "Investment accounts" (16 languages).
+- Known, by design (not failures): the Liquidity tile counts fixed costs
+  still to come from the 1st; the balance sheet only what's been paid. A
+  repayment on the 1st before that month's loan payment also saves the
+  month's interest. A repayment on the day a loan's stand was entered counts
+  as in the stand already.
+- Open question for Bart: an income booked in a Salary category replaces
+  the month's expected salary — a small amount there (e.g. €250) makes the
+  month's income read €250 until the real salary is in.
+- app-e2e Liquidity step can drift with live crypto quotes (passes on rerun).
+- Salary rule changed (Bart, 30 Nov: "maak dat anders"): a Salary category
+  counts as the salary once that month's Salary bookings reach half the
+  usual net together; below that it's other income on top and the expected
+  salary stays. calc.salaryTest + iOS FinanceFigures.isSalaryLike /
+  salaryMonths (ActivityCalendar too). income.test updated.
+
+## 2026-11-30 — four new features, WEBSITE ONLY (branch features-nov30)
+Bart chose 1, 2, 3, 5 from my list; iOS follows only when he says so.
+1. Payday outlook ("Haal ik het tot payday?"): dashboard (Month) card,
+   lib/finance/payday.ts + components/finance/PaydayOutlook.tsx. Everyday
+   accounts (checking, cash, credit) day by day to the next payday: fixed
+   costs still to come (this month's, and next month's before payday),
+   booked-ahead rows, known extras, usual variable spending per day; free to
+   spend a day, lowest point, below-zero warning.
+2. Known extras: profile.known_extras (vault only, no column; iOS keeps
+   unknown profile keys). lib/finance/extras.ts; yearForecast adds them per
+   month until something like it is booked; payday outlook too. Editor
+   components/finance/KnownExtras.tsx on Income (income) and Expenses
+   (costs), holiday-pay suggestion in May from the gross pay.
+3. Subscription radar: lib/finance/subscriptions.ts — fixed costs per chain,
+   yearly cost, price changes (steady amount → new amount; energy that varies
+   by use is not a change), new/stopped; insurance "cancel by" within 60
+   days. Expenses › Fixed costs & subscriptions (SubscriptionRadar.tsx) +
+   dashboard notice PriceChangeNotice.tsx (dismiss = localStorage).
+4. Tax return helper: /app/tax-return (nav "Tax return"),
+   lib/finance/taxReturn.ts — 1 January balances (this year: accounts; an
+   earlier year: its year close), investments on 1 Jan, debts (loans, own
+   posts, negative cards), home: mortgage interest paid in the year + debt
+   1 Jan / 31 Dec, salary net/gross (app's salaryTest), other income, gifts
+   and medical costs to check (non-fixed, not premiums, not gym). Dutch notes
+   (box 3, WOZ, jaaropgaaf) only for country NL. No tax calculated.
+Tests: lib/finance/tests/features.test.mjs (16); app-logic checks forecast
+with extras and the payday start; app-test covers /app/tax-return.
+Translations: 74 new keys × 16 languages.

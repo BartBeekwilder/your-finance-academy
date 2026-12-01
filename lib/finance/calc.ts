@@ -11,6 +11,7 @@ import { liveLoans, loanAt } from "./loans";
 import { money, shortMonth } from "./format";
 import { isOtherIncomeName, isSalaryName } from "./salary";
 import { upcomingFixedCosts } from "./recurring";
+import { extrasIn } from "./extras";
 import type { Account, Budget, Category, FinanceData, Holding, Money, Transaction } from "./types";
 
 // Same rules as the iOS app's BudgetCalculator / DashboardView, so a given
@@ -222,9 +223,19 @@ export function salaryTest(data: FinanceData) {
     return isSalaryName(c?.name) || isOtherIncomeName(c?.name) || !c?.parent_id ? (c?.name ?? "") : (byId.get(c.parent_id)?.name ?? c.name);
   };
   const expected = usualNet(data);
+  // A Salary category counts as the salary once that month's Salary
+  // bookings reach half the usual net pay together (a salary in two parts
+  // too). Below that it's extra on top: a small amount there (€250 of
+  // holiday pay) never replaces the month's expected salary (Bart, 30 Nov).
+  const salaryMonth = new Map<string, number>();
+  for (const x of live(data.transactions)) {
+    if (x.type !== "income" || x.spread_of || !isSalaryName(name(x.category_id))) continue;
+    const k = monthKey(new Date(x.date));
+    salaryMonth.set(k, (salaryMonth.get(k) ?? 0) + num(x.amount));
+  }
   return (t: Transaction) => {
     const n = name(t.category_id);
-    if (isSalaryName(n)) return true;
+    if (isSalaryName(n)) return expected <= 0 || (salaryMonth.get(monthKey(new Date(t.date))) ?? num(t.amount)) >= expected * 0.5;
     // "Other income" is a choice: never the salary, whatever the amount.
     if (isOtherIncomeName(n)) return false;
     return expected > 0 && num(t.amount) >= expected * 0.5;
@@ -321,22 +332,19 @@ export function monthToDate(data: FinanceData, now: Date) {
   const days = new Date(year, m + 1, 0).getDate();
   const monthMs = days * 86_400_000;
   const income = projectedNetIncome(data, now);
-  const s = summarize(data.transactions, now);
   const fixedNow = liveFixed(data, now);
-  const variableByDay = new Array(days + 1).fill(0);
-  for (const t of live(data.transactions)) {
-    const d = new Date(t.date);
-    if (t.type !== "expense" || t.is_fixed_expense || d.getFullYear() !== year || d.getMonth() !== m) continue;
-    variableByDay[d.getDate()] += num(t.amount);
-  }
+  // Variable spending counts from its moment, as on the Balance tile
+  // (netWorthFigures.workChange): today's point is now, not today's end.
+  const variable = live(data.transactions)
+    .filter((t) => t.type === "expense" && !t.is_fixed_expense && inMonth(t, now))
+    .map((t) => [new Date(t.date).getTime(), num(t.amount)] as const);
   const points: { day: number; income: number; spent: number }[] = [];
-  let variable = 0;
   for (let day = 1; day <= now.getDate(); day++) {
-    variable += variableByDay[day];
-    // End of each finished day; "now" for today.
-    const at = day === now.getDate() ? now.getTime() : start + day * 86_400_000;
+    // End of each finished day (the calendar's, also on a clock-change day); "now" for today.
+    const at = day === now.getDate() ? now.getTime() : new Date(year, m, day + 1).getTime() - 1;
     const f = Math.min(1, (at - start) / monthMs);
-    points.push({ day, income: income * f + otherIncome(data, now, start + day * 86_400_000 - 1), spent: fixedNow * f + variable });
+    const spentVar = variable.reduce((s, [d, a]) => (d <= at ? s + a : s), 0);
+    points.push({ day, income: income * f + otherIncome(data, now, at), spent: fixedNow * f + spentVar });
   }
   return { points, days };
 }
@@ -402,12 +410,14 @@ export function yearForecast(data: FinanceData, now: Date) {
   const thisMonthExpected = Math.max([...expectedByCategory(data, new Date(year, current, 1), now).values()].reduce((t, e) => t + e.expected, 0), thisMonth.spent);
   return Array.from({ length: 12 - current }, (_, i) => {
     const m = current + i;
+    // Known extras (holiday pay, the yearly insurance…) in their month, until booked.
+    const extra = extrasIn(data, year, m, now);
     return {
       month: m,
-      income: projectedNetIncome(data, new Date(year, m, 1)) + (i === 0 ? otherIncome(data, new Date(year, m, 1)) : 0),
+      income: projectedNetIncome(data, new Date(year, m, 1)) + (i === 0 ? otherIncome(data, new Date(year, m, 1)) : 0) + extra.income,
       // This month: every category's expected month end (expectedByCategory),
       // so Expenses, Budgets and the budget ring agree.
-      spent: i === 0 ? thisMonthExpected : avgSpent,
+      spent: (i === 0 ? thisMonthExpected : avgSpent) + extra.spent,
     };
   });
 }
@@ -440,7 +450,11 @@ export function netWorthFigures(data: FinanceData, now: Date) {
     return s.income - s.spent - repaidIn(data, new Date(year, m, 1));
   });
   const finished = workDone.map((w, m) => w + before(m + 1) - before(m));
-  const startOfYear = accountsTotal + before(0);
+  // A spread purchase from an earlier year: the money left before 1 January
+  // (it's out of the accounts' balances), but this year's parts still count
+  // as spending — so the part not yet used on 1 January belongs to the start.
+  const spreadStart = spreadBookValue(data, new Date(year - 1, 11, 1)).total;
+  const startOfYear = accountsTotal + spreadStart + before(0);
   const base = startOfYear + finished.reduce((a, b) => a + b, 0);
   const days = new Date(year, current + 1, 0).getDate();
   const thisMonth = summarize(data.transactions, new Date(year, current, 1));
@@ -448,17 +462,24 @@ export function netWorthFigures(data: FinanceData, now: Date) {
   const projected = projectedNetIncome(data, new Date(year, current, 1));
   const monthStart = new Date(year, current, 1).getTime();
   const marketAtStart = before(current);
+  // This month's variable spending, by moment: it counts from the moment it
+  // was spent (a day's path, today's change), never ahead of it (an expense
+  // entered for later this month hasn't happened yet).
+  const variable = live(data.transactions)
+    .filter((t) => t.type === "expense" && !t.is_fixed_expense && inMonth(t, new Date(monthStart)))
+    .map((t) => [new Date(t.date).getTime(), num(t.amount)] as const);
+  const variableBy = (at: number) => variable.reduce((s, [d, a]) => (d <= at ? s + a : s), 0);
   /** This month's change from income and spending at time `at` (ms) — the Balance tile. */
   const workChange = (at: number) => {
     const f = Math.min(Math.max((at - monthStart) / (days * 86_400_000), 0), 1);
-    return projected * f + otherIncome(data, new Date(monthStart), at) - (fixedNow * f + thisMonth.variable) - repaidIn(data, new Date(monthStart), at);
+    return projected * f + otherIncome(data, new Date(monthStart), at) - (fixedNow * f + variableBy(at)) - repaidIn(data, new Date(monthStart), at);
   };
   /** What the holdings did on the market from the 1st to `at` (ms). */
   const marketChange = (at: number) => inv(at) - marketAtStart;
   /** This month's whole change at `at`: work + market. base + liveChange(now) is liquidity now. */
   const liveChange = (at: number) => workChange(at) + marketChange(at);
   const forecast = yearForecast(data, now).map((f) => ({ month: f.month, change: f.income - f.spent }));
-  return { accountsTotal, holdingsTotal, base, startOfYear, finished, workDone, liveChange, workChange, marketChange, forecast, thisMonth, projected, days };
+  return { accountsTotal, spreadStart, holdingsTotal, base, startOfYear, finished, workDone, liveChange, workChange, marketChange, forecast, thisMonth, projected, days };
 }
 
 export type BalanceLine = {
@@ -546,7 +567,11 @@ export function balanceSheet(data: FinanceData, now: Date, month: Date, context:
   // Investments at their real (market) value at the end of the month — now
   // for this month; at cost while no quotes are loaded.
   const inv = investmentsValue(data, isCurrent ? now : new Date(month.getFullYear(), month.getMonth() + 1, 0, 23, 59));
-  let cash = nw.accountsTotal + nw.finished.slice(0, Math.max(m + 1, 0)).reduce((a, b) => a + b, 0);
+  // Accounts: 1 January + what each month added from income and spending
+  // (workDone). Not `finished`: that includes the market, which is in the
+  // Investments line already (counting it here too showed as a Correction).
+  const worked = (k: number) => nw.workDone.slice(0, Math.max(k, 0)).reduce((a, b) => a + b, 0);
+  let cash = nw.accountsTotal + nw.spreadStart + worked(m + 1);
   if (isCurrent) {
     // Only what has happened by now: a fixed cost booked for later this
     // month (the mortgage on the 27th) hasn't left the accounts yet — so
@@ -554,12 +579,12 @@ export function balanceSheet(data: FinanceData, now: Date, month: Date, context:
     const upToNow = { ...data, transactions: live(data.transactions).filter((x) => new Date(x.date) <= now) };
     const s = summarize(upToNow.transactions, new Date(year, current, 1));
     const f = Math.min(Math.max((now.getTime() - new Date(year, current, 1).getTime()) / (nw.days * 86_400_000), 0), 1);
-    cash = nw.base - nw.holdingsTotal + s.income - s.spent - repaidIn(data, new Date(year, current, 1), now.getTime());
+    cash = nw.accountsTotal + nw.spreadStart + worked(current) + s.income - s.spent - repaidIn(data, new Date(year, current, 1), now.getTime());
     const prepaid = s.fixed * (1 - f);
     // Receivable: the salary earned so far minus the salary entered (other
     // income isn't earned day by day — it's in Accounts or Amounts to receive).
     const earned = nw.projected * f - (s.income - otherIncome(upToNow, new Date(year, current, 1)));
-    const book = spreadBookValue(data, now);
+    const book = spreadBookValue(data, now, now);
     assets.push({ id: "accounts", name: t("Accounts"), value: cash - book.total, kind: "auto", hint: t("Start of the year + what each month added") });
     assets.push({ id: "investments", name: t("Investments"), value: inv.total, kind: "auto", hint: inv.real ? t("Market value") : t("Holdings at cost") });
     if (book.total > 0.005) assets.push({ id: "spread", name: t("Spread purchases"), value: book.total, kind: "auto", hint: t("Paid, not yet used up (book value)") });
@@ -642,11 +667,12 @@ export function balanceSheet(data: FinanceData, now: Date, month: Date, context:
     const flowsBefore = fromMonth ? accountFlows(data, before) : null;
     const inOutBefore = fromMonth ? accountInOut(data, before) : null;
     const firstDay = `1 ${shortMonth(new Date(month.getFullYear(), month.getMonth(), 1))}`;
-    // Grouped by kind in a bank's order (current, savings, credit, cash),
-    // each group in the order the accounts were added — so it reads like
-    // the bank's own overview.
-    const KINDS: Account["type"][] = ["checking", "savings", "credit", "cash"];
-    const GROUP: Record<string, string> = { checking: t("Current accounts"), savings: t("Savings accounts"), credit: t("Credit cards"), cash: t("Cash") };
+    // Grouped by kind in a bank's order (current, savings, credit, cash,
+    // investment accounts), each group in the order the accounts were added —
+    // so it reads like the bank's own overview. Every kind is listed: one left
+    // out showed its balance as a Correction (30 Nov).
+    const KINDS: Account["type"][] = ["checking", "savings", "credit", "cash", "investment"];
+    const GROUP: Record<string, string> = { checking: t("Current accounts"), savings: t("Savings accounts"), credit: t("Credit cards"), cash: t("Cash"), investment: t("Investment accounts") };
     const parts: NonNullable<BalanceLine["parts"]> = KINDS.flatMap((kind) =>
       live(data.accounts)
         .filter((a) => a.type === kind)

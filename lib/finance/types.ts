@@ -54,6 +54,22 @@ export type Profile = {
    *  country; null = guessed from the device (lib/finance/countries).
    *  Account copy only (no column). */
   country?: string | null;
+  /** Known extras that come once a year (holiday pay in May, a 13th month,
+   *  the tax refund, the yearly car insurance): the forecast and the payday
+   *  outlook count them in their month (lib/finance/extras.ts). Account copy
+   *  only (no column). */
+  known_extras?: KnownExtra[];
+};
+
+export type KnownExtra = {
+  id: string;
+  name: string;
+  type: "income" | "expense";
+  /** 1–12. */
+  month: number;
+  /** Day of the month it usually comes (clamped to short months). */
+  day: number;
+  amount: Money;
 };
 
 export type YearClose = {

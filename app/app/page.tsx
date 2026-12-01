@@ -1,6 +1,8 @@
 "use client";
 
 import TodayWorkTile from "@/components/finance/TodayWorkTile";
+import PaydayOutlook from "@/components/finance/PaydayOutlook";
+import PriceChangeNotice from "@/components/finance/PriceChangeNotice";
 import { intlLocale, t } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
 import BudgetBar from "@/components/finance/BudgetBar";
@@ -126,6 +128,7 @@ export default function DashboardPage() {
       {/* After a quick start: finish the rest of the setup. */}
       <PendingStatement />
       <AdvanceReminders />
+      <PriceChangeNotice />
       <FinishSetupCard />
       <ConfirmMonths />
 
@@ -143,6 +146,8 @@ export default function DashboardPage() {
       </section>
       {/* Today's income from work, live — a size up from the tiles below. */}
       {view !== "years" && <TodayWorkTile data={data} currency={currency} />}
+      {/* Will the everyday accounts make it to payday? */}
+      {view === "month" && <PaydayOutlook data={data} now={now} currency={currency} />}
       {/* Tiles left; year lines + donut stacked right, stretched to equal height. */}
       <section style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", alignItems: "stretch" }}>
         {view === "years" ? (

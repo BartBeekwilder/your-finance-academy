@@ -15,7 +15,7 @@ import { execFileSync } from "node:child_process";
 const B = "http://localhost:3000";
 const OUT = "out/app-test";
 const langs = process.argv.slice(2).length ? process.argv.slice(2) : ["nl", "en", "ar", "ja"];
-const PAGES = ["", "income", "expenses", "transactions", "categories", "budgets", "balance", "net-worth", "figures", "investments", "real-estate", "loans", "insurance", "rent-vs-buy", "progress", "glossary", "settings"];
+const PAGES = ["", "income", "expenses", "transactions", "categories", "budgets", "balance", "net-worth", "figures", "investments", "real-estate", "loans", "insurance", "tax-return", "rent-vs-buy", "progress", "glossary", "settings"];
 const VIEWS = { laptop: { width: 1440, height: 900 }, phone: { width: 390, height: 844, isMobile: true, hasTouch: true } };
 // Known and harmless on the dev server: no billing keys, quotes may be missing.
 const IGNORE = [/\/api\/billing\/(status|prices)/, /status of 503/, /favicon/, /_next\/webpack-hmr/, /\/api\/quotes/];

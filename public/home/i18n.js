@@ -249,7 +249,11 @@
     /*today-from-work tile + more homes in setup, live 28 Nov*/ "Dashboard: een nieuwe tegel laat live zien wat je vandaag met je werk verdient, met je bedrag per dag en per uur.",
     "Instellen: voeg meer woningen toe, zoals een tweede huis of een huis dat je verhuurt, elk met een eigen hypotheek.",
     /*year clock + spend cube, live 28 Nov*/ "Kerncijfers: de jaarklok. Je inkomen van dit jaar als het hele jaar: tot welke dag je voor elke kostenpost werkt, en vanaf welke dag voor jezelf. Met tips: geef je minder uit aan bijvoorbeeld uit eten, dan zie je hoeveel dagen eerder dat is.",
-    "Uitgaven: de uitgavenkubus. Al je uitgaven als één 3D-kubus, elke categorie een blok zo groot als haar aandeel. Draai hem rond en wijs een blok aan."
+    "Uitgaven: de uitgavenkubus. Al je uitgaven als één 3D-kubus, elke categorie een blok zo groot als haar aandeel. Draai hem rond en wijs een blok aan.",
+    /*payday, known extras, subscription radar, tax return, live 30 Nov*/ "Dashboard: 'Haal ik het tot payday?' Je betaalrekeningen dag voor dag tot je volgende salaris, met de vaste lasten die nog komen. Je ziet wat je per dag kunt uitgeven en of het krap wordt.",
+    "Bekende extra's: vakantiegeld, een 13e maand of de jaarlijkse autoverzekering zet je één keer in. De prognose en de payday-tegel tellen ze in hun maand mee.",
+    "Uitgaven: de abonnementen-radar. Al je vaste lasten met wat ze per jaar kosten, welke duurder werden en welke verzekering je nog kunt opzeggen.",
+    "Belastingaangifte: een nieuwe pagina met wat de aangifte vraagt: je saldi en beleggingen op 1 januari, je schulden, de betaalde hypotheekrente, je inkomen en giften en zorgkosten om na te kijken."
   ];
 
   var L = {
@@ -487,7 +491,11 @@
       "Dashboard: a new tile shows, live, what your work has earned today, with your amount per day and per hour.",
       "Setup: add more homes, like a second home or one you rent out, each with its own mortgage.",
       "Key figures: the year clock. This year's income as the whole year: until which day you work for each cost, and from which day for yourself. With tips: spend less on, say, dining out and see how many days sooner that is.",
-      "Expenses: the spend cube. All your spending as one 3D cube, each category a block as big as its share. Turn it around and point at a block."
+      "Expenses: the spend cube. All your spending as one 3D cube, each category a block as big as its share. Turn it around and point at a block.",
+      "Dashboard: 'Will I make it to payday?' Your everyday accounts day by day until your next salary, with the fixed costs still to come. See what you can spend a day and whether it gets tight.",
+      "Known extras: enter holiday pay, a 13th month or the yearly car insurance once. The forecast and the payday tile count them in their month.",
+      "Expenses: the subscription radar. All your fixed costs with what they cost a year, which ones went up and which insurance you can still cancel.",
+      "Tax return: a new page with what the return asks for: your balances and investments on 1 January, your debts, the mortgage interest paid, your income, and gifts and medical costs to check."
     ],
     de: [
       /*0*/ "Funktionen", "Anmelden", "Live-Demo ansehen", "Dein ganzes Finanzleben, live.",
@@ -723,7 +731,11 @@
       "Dashboard: Eine neue Kachel zeigt live, was deine Arbeit heute verdient hat, mit deinem Betrag pro Tag und pro Stunde.",
       "Einrichtung: Füge weitere Immobilien hinzu, etwa einen Zweitwohnsitz oder eine vermietete Wohnung, jeweils mit eigener Hypothek.",
       "Kennzahlen: die Jahresuhr. Dein Einkommen dieses Jahres als das ganze Jahr: bis zu welchem Tag du für jede Kostenart arbeitest und ab welchem Tag für dich. Mit Tipps: Gib z. B. weniger fürs Auswärtsessen aus und sieh, wie viele Tage früher das ist.",
-      "Ausgaben: der Ausgabenwürfel. Alle deine Ausgaben als ein 3D-Würfel, jede Kategorie ein Block so groß wie ihr Anteil. Dreh ihn und zeig auf einen Block."
+      "Ausgaben: der Ausgabenwürfel. Alle deine Ausgaben als ein 3D-Würfel, jede Kategorie ein Block so groß wie ihr Anteil. Dreh ihn und zeig auf einen Block.",
+      "Dashboard: „Komme ich bis zum Zahltag?“ Deine Alltagskonten Tag für Tag bis zum nächsten Gehalt, mit den Fixkosten, die noch kommen. Du siehst, was du pro Tag ausgeben kannst und ob es knapp wird.",
+      "Bekannte Extras: Urlaubsgeld, ein 13. Monatsgehalt oder die jährliche Kfz-Versicherung trägst du einmal ein. Die Prognose und die Zahltag-Kachel rechnen sie in ihrem Monat mit.",
+      "Ausgaben: der Abo-Radar. Alle deine Fixkosten mit ihren Jahreskosten, welche teurer wurden und welche Versicherung du noch kündigen kannst.",
+      "Steuererklärung: eine neue Seite mit dem, was die Erklärung fragt: deine Stände und Anlagen am 1. Januar, deine Schulden, die gezahlten Hypothekenzinsen, dein Einkommen sowie Spenden und Krankheitskosten zum Prüfen."
     ],
     fr: [
       /*0*/ "Fonctionnalités", "Se connecter", "Voir la démo en direct", "Toute votre vie financière, en direct.",
@@ -959,7 +971,11 @@
       "Tableau de bord : une nouvelle tuile montre en direct ce que votre travail vous a rapporté aujourd'hui, avec votre montant par jour et par heure.",
       "Configuration : ajoutez d'autres logements, comme une résidence secondaire ou un logement que vous louez, chacun avec son propre prêt.",
       "Indicateurs : l'horloge de l'année. Vos revenus de l'année comme l'année entière : jusqu'à quel jour vous travaillez pour chaque dépense, et à partir de quel jour pour vous. Avec des conseils : dépensez moins au restaurant, par exemple, et voyez combien de jours plus tôt.",
-      "Dépenses : le cube des dépenses. Toutes vos dépenses en un cube 3D, chaque catégorie un bloc aussi grand que sa part. Faites-le tourner et pointez un bloc."
+      "Dépenses : le cube des dépenses. Toutes vos dépenses en un cube 3D, chaque catégorie un bloc aussi grand que sa part. Faites-le tourner et pointez un bloc.",
+      "Tableau de bord : « Est-ce que je tiens jusqu'au jour de paie ? » Vos comptes courants jour après jour jusqu'au prochain salaire, avec les charges fixes à venir. Vous voyez ce que vous pouvez dépenser par jour et si ça devient juste.",
+      "Extras connus : saisissez une fois la prime de vacances, un 13e mois ou l'assurance auto annuelle. La prévision et la tuile du jour de paie les comptent dans leur mois.",
+      "Dépenses : le radar des abonnements. Toutes vos charges fixes avec leur coût annuel, celles qui ont augmenté et l'assurance que vous pouvez encore résilier.",
+      "Déclaration d'impôts : une nouvelle page avec ce que la déclaration demande : vos soldes et placements au 1er janvier, vos dettes, les intérêts d'emprunt payés, vos revenus, et les dons et frais médicaux à vérifier."
     ],
     es: [
       /*0*/ "Funciones", "Iniciar sesión", "Ver la demo en vivo", "Toda tu vida financiera, en vivo.",
@@ -1195,7 +1211,11 @@
       "Panel: un nuevo recuadro muestra en directo lo que tu trabajo ha ganado hoy, con tu importe por día y por hora.",
       "Configuración: añade más viviendas, como una segunda vivienda o una que alquilas, cada una con su propia hipoteca.",
       "Cifras clave: el reloj del año. Tus ingresos del año como el año entero: hasta qué día trabajas para cada gasto y desde qué día para ti. Con consejos: gasta menos en, por ejemplo, comer fuera y mira cuántos días antes sería.",
-      "Gastos: el cubo de gastos. Todo tu gasto como un cubo 3D, cada categoría un bloque tan grande como su parte. Gíralo y señala un bloque."
+      "Gastos: el cubo de gastos. Todo tu gasto como un cubo 3D, cada categoría un bloque tan grande como su parte. Gíralo y señala un bloque.",
+      "Panel: «¿Llego al día de cobro?» Tus cuentas del día a día, día a día hasta tu próximo sueldo, con los gastos fijos que faltan. Ves cuánto puedes gastar al día y si se pone justo.",
+      "Extras conocidos: introduce una vez la paga de vacaciones, una paga extra o el seguro anual del coche. La previsión y la tarjeta del día de cobro los cuentan en su mes.",
+      "Gastos: el radar de suscripciones. Todos tus gastos fijos con lo que cuestan al año, cuáles subieron y qué seguro aún puedes cancelar.",
+      "Declaración de la renta: una página nueva con lo que pide la declaración: tus saldos e inversiones a 1 de enero, tus deudas, los intereses hipotecarios pagados, tus ingresos, y donativos y gastos médicos para revisar."
     ],
     it: [
       /*0*/ "Funzioni", "Accedi", "Guarda la demo dal vivo", "Tutta la tua vita finanziaria, dal vivo.",
@@ -1431,7 +1451,11 @@
       "Dashboard: un nuovo riquadro mostra in diretta quanto ha guadagnato oggi il tuo lavoro, con il tuo importo al giorno e all'ora.",
       "Configurazione: aggiungi altre case, come una seconda casa o una che affitti, ciascuna con il suo mutuo.",
       "Cifre chiave: l'orologio dell'anno. Il tuo reddito dell'anno come l'anno intero: fino a che giorno lavori per ogni costo e da che giorno per te. Con consigli: spendi meno, ad esempio, per mangiare fuori e vedi quanti giorni prima sarebbe.",
-      "Spese: il cubo delle spese. Tutte le tue spese in un cubo 3D, ogni categoria un blocco grande quanto la sua quota. Ruotalo e indica un blocco."
+      "Spese: il cubo delle spese. Tutte le tue spese in un cubo 3D, ogni categoria un blocco grande quanto la sua quota. Ruotalo e indica un blocco.",
+      "Dashboard: «Arrivo allo stipendio?» I tuoi conti di tutti i giorni, giorno per giorno fino al prossimo stipendio, con i costi fissi ancora in arrivo. Vedi quanto puoi spendere al giorno e se diventa stretto.",
+      "Extra noti: inserisci una volta le ferie, la tredicesima o l'assicurazione auto annuale. La previsione e il riquadro dello stipendio li contano nel loro mese.",
+      "Spese: il radar degli abbonamenti. Tutti i costi fissi con quanto costano all'anno, quali sono aumentati e quale assicurazione puoi ancora disdire.",
+      "Dichiarazione dei redditi: una nuova pagina con ciò che la dichiarazione chiede: saldi e investimenti al 1° gennaio, debiti, interessi del mutuo pagati, entrate, e donazioni e spese mediche da controllare."
     ],
     "pt-BR": [
       /*0*/ "Recursos", "Entrar", "Ver a demo ao vivo", "Toda a sua vida financeira, ao vivo.",
@@ -1667,7 +1691,11 @@
       "Painel: um novo bloco mostra ao vivo quanto o seu trabalho rendeu hoje, com seu valor por dia e por hora.",
       "Configuração: adicione mais imóveis, como uma segunda casa ou um que você aluga, cada um com seu próprio financiamento.",
       "Números-chave: o relógio do ano. Sua renda do ano como o ano inteiro: até que dia você trabalha para cada custo e a partir de que dia para você. Com dicas: gaste menos com, por exemplo, comer fora e veja quantos dias antes seria.",
-      "Despesas: o cubo de gastos. Todos os seus gastos como um cubo 3D, cada categoria um bloco do tamanho da sua parte. Gire-o e aponte um bloco."
+      "Despesas: o cubo de gastos. Todos os seus gastos como um cubo 3D, cada categoria um bloco do tamanho da sua parte. Gire-o e aponte um bloco.",
+      "Painel: \"Chego até o dia do pagamento?\" Suas contas do dia a dia, dia após dia até o próximo salário, com os custos fixos que ainda vêm. Veja quanto pode gastar por dia e se vai ficar apertado.",
+      "Extras conhecidos: lance uma vez o adicional de férias, o 13º ou o seguro anual do carro. A previsão e o bloco do dia do pagamento os contam no mês deles.",
+      "Despesas: o radar de assinaturas. Todos os seus custos fixos com o custo anual, quais ficaram mais caros e qual seguro você ainda pode cancelar.",
+      "Declaração de imposto: uma nova página com o que a declaração pede: saldos e investimentos em 1º de janeiro, dívidas, juros do financiamento pagos, sua renda, e doações e despesas médicas para conferir."
     ],
     pl: [
       /*0*/ "Funkcje", "Zaloguj się", "Zobacz demo na żywo", "Całe twoje życie finansowe, na żywo.",
@@ -1903,7 +1931,11 @@
       "Pulpit: nowy kafelek pokazuje na żywo, ile dziś zarobiła twoja praca, z kwotą na dzień i na godzinę.",
       "Konfiguracja: dodaj więcej nieruchomości, np. drugi dom lub mieszkanie na wynajem, każde z własnym kredytem.",
       "Kluczowe liczby: zegar roku. Twój dochód z tego roku jako cały rok: do którego dnia pracujesz na każdy koszt i od którego dnia dla siebie. Z poradami: wydawaj mniej np. na jedzenie na mieście i zobacz, o ile dni wcześniej.",
-      "Wydatki: kostka wydatków. Wszystkie wydatki jako jedna kostka 3D, każda kategoria to blok tak duży jak jej udział. Obróć ją i wskaż blok."
+      "Wydatki: kostka wydatków. Wszystkie wydatki jako jedna kostka 3D, każda kategoria to blok tak duży jak jej udział. Obróć ją i wskaż blok.",
+      "Pulpit: „Czy wystarczy do wypłaty?” Twoje konta codzienne dzień po dniu do następnej wypłaty, z kosztami stałymi, które jeszcze przyjdą. Widzisz, ile możesz wydać dziennie i czy zrobi się ciasno.",
+      "Znane dodatki: dodatek urlopowy, trzynastkę albo roczne ubezpieczenie auta wpisujesz raz. Prognoza i kafelek wypłaty liczą je w ich miesiącu.",
+      "Wydatki: radar subskrypcji. Wszystkie koszty stałe z kosztem rocznym, które zdrożały i które ubezpieczenie możesz jeszcze wypowiedzieć.",
+      "Zeznanie podatkowe: nowa strona z tym, o co pyta zeznanie: salda i inwestycje na 1 stycznia, długi, zapłacone odsetki od kredytu, dochody oraz darowizny i koszty leczenia do sprawdzenia."
     ],
     tr: [
       /*0*/ "Özellikler", "Giriş yap", "Canlı demoyu gör", "Tüm finansal hayatın, canlı.",
@@ -2139,7 +2171,11 @@
       "Pano: yeni bir kutucuk, işinin bugün ne kazandırdığını canlı gösterir; günlük ve saatlik tutarınla birlikte.",
       "Kurulum: ikinci bir ev ya da kiraya verdiğin bir ev gibi daha fazla ev ekle, her birinin kendi kredisiyle.",
       "Temel rakamlar: yıl saati. Bu yılın gelirini tüm yıl olarak gör: her gider için hangi güne kadar çalıştığını ve hangi günden itibaren kendin için. İpuçlarıyla: örneğin dışarıda yemeğe daha az harca ve kaç gün daha erken olduğunu gör.",
-      "Giderler: harcama küpü. Tüm harcamaların tek bir 3B küp, her kategori payı kadar büyük bir blok. Döndür ve bir bloğu işaret et."
+      "Giderler: harcama küpü. Tüm harcamaların tek bir 3B küp, her kategori payı kadar büyük bir blok. Döndür ve bir bloğu işaret et.",
+      "Pano: \"Maaş gününe kadar yeter mi?\" Günlük hesapların bir sonraki maaşa kadar gün gün, gelecek sabit giderlerle birlikte. Günde ne harcayabileceğini ve sıkışıp sıkışmayacağını gör.",
+      "Bilinen ekler: tatil ödemesini, 13. maaşı veya yıllık araç sigortasını bir kez gir. Tahmin ve maaş günü kutucuğu onları kendi aylarında sayar.",
+      "Giderler: abonelik radarı. Tüm sabit giderlerin yıllık maliyetiyle, hangilerinin zamlandığı ve hangi sigortayı hâlâ iptal edebileceğin.",
+      "Vergi beyannamesi: beyannamenin istediklerini gösteren yeni sayfa: 1 Ocak bakiyelerin ve yatırımların, borçların, ödenen konut kredisi faizi, gelirin ve kontrol edilecek bağışlar ile sağlık giderleri."
     ],
     ru: [
       /*0*/ "Возможности", "Войти", "Смотреть живое демо", "Вся ваша финансовая жизнь — вживую.",
@@ -2375,7 +2411,11 @@
       "Панель: новая плитка в реальном времени показывает, сколько ваша работа принесла сегодня, с суммой в день и в час.",
       "Настройка: добавьте ещё жильё, например второй дом или сдаваемую квартиру, у каждого своя ипотека.",
       "Ключевые показатели: годовые часы. Доход года как весь год: до какого дня вы работаете на каждую статью расходов и с какого дня на себя. С советами: тратьте меньше, например, на рестораны — и увидите, на сколько дней раньше.",
-      "Расходы: куб расходов. Все ваши расходы одним 3D-кубом, каждая категория — блок размером с её долю. Поверните его и наведите на блок."
+      "Расходы: куб расходов. Все ваши расходы одним 3D-кубом, каждая категория — блок размером с её долю. Поверните его и наведите на блок.",
+      "Панель: «Хватит ли до зарплаты?» Повседневные счета день за днём до следующей зарплаты, с ещё предстоящими постоянными расходами. Видно, сколько можно тратить в день и не станет ли туго.",
+      "Известные доп. суммы: отпускные, 13-ю зарплату или годовую автостраховку вносишь один раз. Прогноз и плитка зарплаты учитывают их в их месяце.",
+      "Расходы: радар подписок. Все постоянные расходы с годовой стоимостью, какие подорожали и какую страховку ещё можно отменить.",
+      "Налоговая декларация: новая страница с тем, что спрашивает декларация: остатки и инвестиции на 1 января, долги, уплаченные проценты по ипотеке, доход, а также пожертвования и медицинские расходы для проверки."
     ],
     ar: [
       /*0*/ "الميزات", "تسجيل الدخول", "شاهد العرض المباشر", "حياتك المالية كلها، مباشرة.",
@@ -2611,7 +2651,11 @@
       "لوحة التحكم: بطاقة جديدة تعرض مباشرةً ما كسبه عملك اليوم، مع مبلغك في اليوم وفي الساعة.",
       "الإعداد: أضف منازل أخرى، مثل منزل ثانٍ أو منزل تؤجّره، لكلٍّ منها رهنه العقاري الخاص.",
       "الأرقام الرئيسية: ساعة السنة. دخل هذا العام كالسنة كلها: حتى أي يوم تعمل لكل تكلفة، ومن أي يوم تعمل لنفسك. مع نصائح: أنفق أقل على الأكل خارج المنزل مثلًا وشاهد كم يومًا يبكّر ذلك.",
-      "المصروفات: مكعّب الإنفاق. كل إنفاقك كمكعّب ثلاثي الأبعاد، كل فئة كتلة بحجم حصتها. أدِره وأشر إلى كتلة."
+      "المصروفات: مكعّب الإنفاق. كل إنفاقك كمكعّب ثلاثي الأبعاد، كل فئة كتلة بحجم حصتها. أدِره وأشر إلى كتلة.",
+      "لوحة التحكم: «هل سأصل إلى يوم الراتب؟» حساباتك اليومية يومًا بيوم حتى راتبك القادم، مع التكاليف الثابتة القادمة. ترى كم يمكنك إنفاقه يوميًا وهل سيصبح الوضع ضيقًا.",
+      "إضافات معروفة: أدخل بدل الإجازة أو الراتب الثالث عشر أو تأمين السيارة السنوي مرة واحدة. يحتسبها التوقع وبطاقة يوم الراتب في شهرها.",
+      "المصروفات: رادار الاشتراكات. كل تكاليفك الثابتة مع كلفتها السنوية، وأيها ارتفع سعره، وأي تأمين لا يزال بإمكانك إلغاؤه.",
+      "الإقرار الضريبي: صفحة جديدة بما يطلبه الإقرار: أرصدتك واستثماراتك في 1 يناير، وديونك، وفوائد الرهن المدفوعة، ودخلك، والتبرعات والتكاليف الطبية للمراجعة."
     ],
     hi: [
       /*0*/ "फ़ीचर", "लॉग इन", "लाइव डेमो देखें", "आपकी पूरी वित्तीय ज़िंदगी, लाइव।",
@@ -2847,7 +2891,11 @@
       "डैशबोर्ड: एक नई टाइल लाइव दिखाती है कि आज आपके काम ने कितना कमाया, प्रति दिन और प्रति घंटे की राशि के साथ।",
       "सेटअप: और घर जोड़ें, जैसे दूसरा घर या किराए पर दिया घर, हर एक का अपना होम लोन।",
       "मुख्य आंकड़े: साल की घड़ी। इस साल की आय पूरे साल के रूप में: हर खर्च के लिए आप किस दिन तक काम करते हैं, और किस दिन से अपने लिए। सुझावों के साथ: जैसे बाहर खाने पर कम खर्च करें और देखें कि यह कितने दिन पहले होगा।",
-      "खर्च: खर्च का घन। आपका सारा खर्च एक 3D घन के रूप में, हर श्रेणी अपने हिस्से जितना बड़ा ब्लॉक। उसे घुमाएँ और किसी ब्लॉक पर पॉइंट करें।"
+      "खर्च: खर्च का घन। आपका सारा खर्च एक 3D घन के रूप में, हर श्रेणी अपने हिस्से जितना बड़ा ब्लॉक। उसे घुमाएँ और किसी ब्लॉक पर पॉइंट करें।",
+      "डैशबोर्ड: 'क्या वेतन-दिवस तक चलेगा?' आपके रोज़मर्रा के खाते अगले वेतन तक दिन-ब-दिन, आने वाले नियत खर्चों के साथ। देखें कि आप प्रति दिन कितना खर्च कर सकते हैं और कहीं तंगी तो नहीं होगी।",
+      "ज्ञात अतिरिक्त: अवकाश भत्ता, 13वां वेतन या सालाना कार बीमा एक बार दर्ज करें। पूर्वानुमान और वेतन-दिवस टाइल इन्हें इनके महीने में गिनते हैं।",
+      "खर्च: सदस्यता रडार। आपके सभी नियत खर्च सालाना लागत के साथ, कौन से महंगे हुए और कौन सा बीमा आप अभी भी रद्द कर सकते हैं।",
+      "आयकर रिटर्न: नया पेज जिसमें वह सब है जो रिटर्न पूछता है: 1 जनवरी को आपकी शेष राशि और निवेश, कर्ज, चुकाया गया गृह ऋण ब्याज, आय, और जांचने के लिए दान व चिकित्सा खर्च।"
     ],
     id: [
       /*0*/ "Fitur", "Masuk", "Lihat demo langsung", "Seluruh kehidupan finansialmu, secara langsung.",
@@ -3083,7 +3131,11 @@
       "Dasbor: ubin baru menampilkan secara langsung berapa yang dihasilkan kerjamu hari ini, dengan jumlah per hari dan per jam.",
       "Penyiapan: tambahkan rumah lain, seperti rumah kedua atau rumah yang kamu sewakan, masing-masing dengan KPR sendiri.",
       "Angka kunci: jam tahun. Pendapatan tahun ini sebagai satu tahun penuh: sampai hari apa kamu bekerja untuk setiap biaya, dan mulai hari apa untuk dirimu. Dengan tips: belanja lebih sedikit untuk, misalnya, makan di luar dan lihat berapa hari lebih awal.",
-      "Pengeluaran: kubus pengeluaran. Semua pengeluaranmu sebagai satu kubus 3D, setiap kategori balok sebesar porsinya. Putar dan arahkan ke sebuah balok."
+      "Pengeluaran: kubus pengeluaran. Semua pengeluaranmu sebagai satu kubus 3D, setiap kategori balok sebesar porsinya. Putar dan arahkan ke sebuah balok.",
+      "Dasbor: 'Cukup sampai gajian?' Rekening harianmu hari demi hari sampai gaji berikutnya, dengan biaya tetap yang masih akan datang. Lihat berapa yang bisa kamu belanjakan per hari dan apakah akan mepet.",
+      "Tambahan yang diketahui: masukkan sekali uang cuti, gaji ke-13, atau asuransi mobil tahunan. Prakiraan dan kartu hari gajian menghitungnya di bulannya.",
+      "Pengeluaran: radar langganan. Semua biaya tetapmu beserta biaya per tahun, mana yang naik, dan asuransi mana yang masih bisa dibatalkan.",
+      "SPT pajak: halaman baru berisi yang diminta SPT: saldo dan investasimu per 1 Januari, utang, bunga KPR yang dibayar, pendapatan, serta donasi dan biaya medis untuk dicek."
     ],
     ja: [
       /*0*/ "機能", "ログイン", "ライブデモを見る", "あなたのお金のすべてを、ライブで。",
@@ -3319,7 +3371,11 @@
       "ダッシュボード：今日の仕事でいくら稼いだかをライブで表示する新しいタイル。1日あたり・1時間あたりの金額も表示します。",
       "初期設定：セカンドハウスや賃貸に出している家など、住まいを追加できます。それぞれに住宅ローンを設定できます。",
       "主要指標：年時計。今年の収入を1年に見立てて、各支出のために何日まで働くか、何日から自分のためかを表示。ヒント付き：たとえば外食を減らすと何日早くなるかがわかります。",
-      "支出：支出キューブ。支出全体を1つの3Dキューブに。各カテゴリーは割合に応じた大きさのブロック。回転させてブロックを指してみてください。"
+      "支出：支出キューブ。支出全体を1つの3Dキューブに。各カテゴリーは割合に応じた大きさのブロック。回転させてブロックを指してみてください。",
+      "ダッシュボード：「給料日まで持つ？」普段使いの口座を次の給料まで1日ずつ、これから来る固定費と一緒に表示。1日に使える額と、苦しくなりそうかがわかります。",
+      "わかっている臨時分：休暇手当、13か月目の給与、年1回の自動車保険を一度入力するだけ。予測と給料日のタイルがその月に含めます。",
+      "支出：サブスク・レーダー。すべての固定費と年間費用、値上がりしたもの、まだ解約できる保険を表示。",
+      "確定申告：申告に必要なものをまとめた新ページ。1月1日の残高と投資、負債、支払った住宅ローン利息、収入、確認用の寄付と医療費。"
     ],
     ko: [
       /*0*/ "기능", "로그인", "라이브 데모 보기", "당신의 모든 재정 생활, 실시간으로.",
@@ -3555,7 +3611,11 @@
       "대시보드: 오늘 일로 번 금액을 실시간으로 보여 주는 새 타일. 하루·시간당 금액도 함께 표시됩니다.",
       "설정: 세컨드 하우스나 임대 중인 집 등 집을 더 추가하세요. 각각 자체 주택담보대출과 함께.",
       "핵심 지표: 연간 시계. 올해 수입을 한 해 전체로 보고, 각 비용을 위해 며칠까지 일하는지, 며칠부터 나를 위해 일하는지 보여 줍니다. 팁 포함: 예를 들어 외식을 줄이면 며칠 더 빨라지는지 확인하세요.",
-      "지출: 지출 큐브. 모든 지출을 하나의 3D 큐브로, 각 카테고리는 비중만큼 큰 블록. 돌려 보고 블록을 가리켜 보세요."
+      "지출: 지출 큐브. 모든 지출을 하나의 3D 큐브로, 각 카테고리는 비중만큼 큰 블록. 돌려 보고 블록을 가리켜 보세요.",
+      "대시보드: '월급날까지 버틸 수 있을까?' 생활비 계좌를 다음 월급까지 하루씩, 앞으로 나갈 고정비와 함께 보여 줍니다. 하루에 쓸 수 있는 금액과 빠듯해지는지 확인하세요.",
+      "예정된 추가 항목: 휴가비, 13월 급여, 연간 자동차 보험을 한 번만 입력하세요. 예측과 월급날 타일이 해당 월에 반영합니다.",
+      "지출: 구독 레이더. 모든 고정비와 연간 비용, 오른 항목, 아직 해지할 수 있는 보험을 보여 줍니다.",
+      "세금 신고: 신고에 필요한 내용을 모은 새 페이지. 1월 1일 잔액과 투자, 부채, 납부한 주택담보대출 이자, 수입, 확인할 기부금과 의료비."
     ],
     vi: [
       /*0*/ "Tính năng", "Đăng nhập", "Xem bản demo trực tiếp", "Toàn bộ đời sống tài chính của bạn, trực tiếp.",
@@ -3791,7 +3851,11 @@
       "Bảng điều khiển: một ô mới hiển thị trực tiếp số tiền công việc của bạn kiếm được hôm nay, kèm số tiền mỗi ngày và mỗi giờ.",
       "Thiết lập: thêm nhiều căn nhà, như nhà thứ hai hoặc nhà cho thuê, mỗi căn có khoản vay riêng.",
       "Chỉ số chính: đồng hồ năm. Thu nhập năm nay như cả một năm: bạn làm việc đến ngày nào cho từng khoản chi, và từ ngày nào cho bản thân. Kèm mẹo: chi ít hơn cho, chẳng hạn, ăn ngoài và xem sớm hơn bao nhiêu ngày.",
-      "Chi tiêu: khối chi tiêu. Toàn bộ chi tiêu như một khối 3D, mỗi danh mục là một khối lớn bằng tỷ trọng của nó. Xoay nó và trỏ vào một khối."
+      "Chi tiêu: khối chi tiêu. Toàn bộ chi tiêu như một khối 3D, mỗi danh mục là một khối lớn bằng tỷ trọng của nó. Xoay nó và trỏ vào một khối.",
+      "Bảng điều khiển: 'Liệu có đủ đến ngày lương?' Tài khoản hằng ngày của bạn theo từng ngày đến kỳ lương tới, cùng các chi phí cố định sắp đến. Xem mỗi ngày bạn tiêu được bao nhiêu và có bị eo hẹp không.",
+      "Khoản thêm đã biết: nhập một lần tiền nghỉ phép, lương tháng 13 hay bảo hiểm xe hằng năm. Dự báo và ô ngày lương tính chúng vào tháng của chúng.",
+      "Chi tiêu: radar gói đăng ký. Mọi chi phí cố định kèm chi phí mỗi năm, khoản nào tăng giá và bảo hiểm nào bạn vẫn có thể hủy.",
+      "Khai thuế: trang mới với những gì tờ khai cần: số dư và khoản đầu tư ngày 1 tháng 1, các khoản nợ, lãi vay mua nhà đã trả, thu nhập, cùng quyên góp và chi phí y tế để kiểm tra."
     ],
     "zh-Hans": [
       /*0*/ "功能", "登录", "查看实时演示", "你的全部财务生活，实时呈现。",
@@ -4027,7 +4091,11 @@
       "仪表盘：新卡片实时显示你今天工作赚了多少，并附每天和每小时的金额。",
       "设置：可添加更多房产，例如第二套房或出租的房子，各有各的房贷。",
       "关键数据：年度时钟。把今年的收入看作整整一年：你为每项支出工作到哪一天，以及从哪一天起为自己工作。附带建议：比如少花点钱在外出就餐上，看看能提前多少天。",
-      "支出：支出立方体。把所有支出变成一个 3D 立方体，每个类别是按占比大小的方块。旋转它并指向方块。"
+      "支出：支出立方体。把所有支出变成一个 3D 立方体，每个类别是按占比大小的方块。旋转它并指向方块。",
+      "仪表盘：“能撑到发薪日吗？”日常账户逐日显示到下次发薪，包含尚未支付的固定支出。看看每天能花多少，以及会不会吃紧。",
+      "已知额外项：假期工资、第13个月工资或每年的车险只需录入一次。预测和发薪日卡片会把它们算在所在月份。",
+      "支出：订阅雷达。所有固定支出及其年度费用，哪些涨价了，哪些保险还能退。",
+      "纳税申报：新页面汇总申报所需内容：1月1日的余额与投资、负债、已付房贷利息、收入，以及待核对的捐赠和医疗费用。"
     ]
   };
 
