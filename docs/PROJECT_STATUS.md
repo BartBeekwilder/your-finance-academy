@@ -21,7 +21,7 @@ left off (this block), then begin with the first open step.
 - On web-app, NOT live (8796499) — Bart asked for 1 + 2 of the promo list:
   1. Source per account (lib/finance/source.ts + homepage head script):
      ?ref= / utm_source / referring site, kept 90 days (key pf-source),
-     saved as user metadata  at sign-up (also after Sign in with
+     saved as user metadata "source" at sign-up (also after Sign in with
      Apple), copied onto the Stripe subscription metadata. How-to + SQL:
      docs/sources.md. Use ?ref=tiktok etc. in every promotion.
   2. App Store badges (hero, phone section, closing CTA) + Smart App Banner
