@@ -13,6 +13,7 @@ import { createContext, useCallback, useContext, useEffect, useLayoutEffect, use
 import type { Session, SupabaseClient } from "@supabase/supabase-js";
 import { withAdvances } from "@/lib/finance/advances";
 import { withRepayments } from "@/lib/finance/repayments";
+import { captureSource, readSource } from "@/lib/finance/source";
 import { buildDemoData, STARTER_NAMES } from "@/lib/finance/demo";
 import { live, num, salaryTest } from "@/lib/finance/calc";
 import type { Holding, Loan, FinanceDocument, Account, Achievement, ActivityDay, BalanceItem, BalanceValue, Budget, Category, FinanceData, Goal, InsurancePolicy, MonthClose, MortgagePartRow, Profile, Property, Transaction } from "@/lib/finance/types";
@@ -362,6 +363,12 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
       if (sessionStorage.getItem(RECOVERY_KEY) === "1") return setPhase({ kind: "signed-out" });
       if (loadedFor === session.user.id) return;
       loadedFor = session.user.id;
+      // A new account (made in the last day) without a source gets the one
+      // kept on this device — Sign in with Apple can't carry it at sign-up.
+      const src = readSource();
+      if (src && !session.user.user_metadata?.source && Date.now() - new Date(session.user.created_at).getTime() < 86_400_000) {
+        void supabase.auth.updateUser({ data: { source: src } });
+      }
       setPhase({ kind: "loading", session });
       // The data lives in the account's copy: without a passphrase it opens
       // straight away (a first sign-in starts one); with one, ask for it.
@@ -370,6 +377,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
         .catch((e: Error) => setPhase({ kind: "error", message: e.message }));
     };
 
+    captureSource();
     supabase.auth.getSession().then(({ data }) => apply(data.session));
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
       // Token refreshes re-apply too (that's how a finished password reset

@@ -40,7 +40,10 @@ export async function userFrom(req: Request) {
   if (!token || !url || !key) throw new BillingError(401, "Sign in first.");
   const { data, error } = await createClient(url, key, { auth: { persistSession: false } }).auth.getUser(token);
   if (error || !data.user) throw new BillingError(401, "Sign in first.");
-  return { id: data.user.id, email: data.user.email ?? null };
+  // Where the account came from (lib/finance/source.ts), as one short label.
+  const src = data.user.user_metadata?.source as { ref?: string; campaign?: string } | undefined;
+  const source = src?.ref ? (src.campaign ? `${src.ref}/${src.campaign}` : src.ref).slice(0, 100) : "";
+  return { id: data.user.id, email: data.user.email ?? null, source };
 }
 
 type Price = { id: string; lookup_key: string; unit_amount: number; currency: string; currency_options?: Record<string, { unit_amount: number | null }> };

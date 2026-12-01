@@ -15,6 +15,10 @@ export const metadata: Metadata = {
   applicationName: "Personal Finance",
   publisher: "Your Finance Academy (YFA)",
   description: "Your budgets, spending and net worth — in sync with the Personal Finance iOS app.",
+  // Smart App Banner on iPhone/iPad once the app is in the App Store: set
+  // NEXT_PUBLIC_PF_APP_STORE=on in Vercel (the homepage has its own switch,
+  // PF_APP_STORE in public/home/index.html).
+  ...(process.env.NEXT_PUBLIC_PF_APP_STORE === "on" ? { itunes: { appId: "6832963643" } } : {}),
 };
 import { EstimateHistory } from "@/components/finance/EarlierMonths";
 
