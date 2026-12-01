@@ -170,10 +170,10 @@ export default function DashboardPage() {
         <div style={{ display: "grid", gap: 12, gridTemplateRows: "auto 1fr" }}>
           <YearLines data={data} now={now} currency={currency} monthlyIncome={projectedNetIncome(data, month)} />
           <CategoryDonut
-            // This month with every fixed cost in full from the 1st, also the
-            // ones still to come (Bart, 1 Dec: the mortgage at its real size;
-            // fixed: 0 = not pro rata); this year gets them too.
-            months={Array.from({ length: now.getMonth() + 1 }, (_, m) => (m === now.getMonth() ? byCategory.map((e) => ({ ...e, fixed: 0 })) : spendByCategory(data, new Date(now.getFullYear(), m, 1))))}
+            // This month with the fixed costs still to come, spread over the
+            // month and counted live (Bart, 1 Dec: the mortgage as used up so
+            // far, like the Spent tile); this year gets them too.
+            months={Array.from({ length: now.getMonth() + 1 }, (_, m) => (m === now.getMonth() ? byCategory : spendByCategory(data, new Date(now.getFullYear(), m, 1))))}
             years={yearsWithData(data, now).map((year) => ({ year, slices: year === now.getFullYear() ? withComing(spendByCategoryYear(data, year)) : spendByCategoryYear(data, year) }))}
             currency={currency}
             now={now}
