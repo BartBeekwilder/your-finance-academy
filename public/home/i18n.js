@@ -253,7 +253,10 @@
     /*payday, known extras, subscription radar, tax return, live 30 Nov*/ "Dashboard: 'Haal ik het tot payday?' Je betaalrekeningen dag voor dag tot je volgende salaris, met de vaste lasten die nog komen. Je ziet wat je per dag kunt uitgeven en of het krap wordt.",
     "Bekende extra's: vakantiegeld, een 13e maand of de jaarlijkse autoverzekering zet je één keer in. De prognose en de payday-tegel tellen ze in hun maand mee.",
     "Uitgaven: de abonnementen-radar. Al je vaste lasten met wat ze per jaar kosten, welke duurder werden en welke verzekering je nog kunt opzeggen.",
-    "Belastingaangifte: een nieuwe pagina met wat de aangifte vraagt: je saldi en beleggingen op 1 januari, je schulden, de betaalde hypotheekrente, je inkomen en giften en zorgkosten om na te kijken."
+    "Belastingaangifte: een nieuwe pagina met wat de aangifte vraagt: je saldi en beleggingen op 1 januari, je schulden, de betaalde hypotheekrente, je inkomen en giften en zorgkosten om na te kijken.",
+    /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquiditeit: 'Haal ik het tot payday?' staat nu hier, helemaal uitgeklapt: wat er over is op payday, wat je normaal per dag uitgeeft en het meeste dat je per dag kunt uitgeven.",
+    "Dashboard: bij Uitgaven per categorie tellen de vaste lasten van deze maand nu live mee, ook die nog moeten afgaan.",
+    "Dashboard: in Inkomen vs uitgaven lopen de stippellijnen nu naar het verwachte einde van de maand; de bolletjes laten live zien waar je nu staat."
   ];
 
   var L = {
@@ -495,7 +498,10 @@
       "Dashboard: 'Will I make it to payday?' Your everyday accounts day by day until your next salary, with the fixed costs still to come. See what you can spend a day and whether it gets tight.",
       "Known extras: enter holiday pay, a 13th month or the yearly car insurance once. The forecast and the payday tile count them in their month.",
       "Expenses: the subscription radar. All your fixed costs with what they cost a year, which ones went up and which insurance you can still cancel.",
-      "Tax return: a new page with what the return asks for: your balances and investments on 1 January, your debts, the mortgage interest paid, your income, and gifts and medical costs to check."
+      "Tax return: a new page with what the return asks for: your balances and investments on 1 January, your debts, the mortgage interest paid, your income, and gifts and medical costs to check.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidity: 'Will I make it to payday?' now lives here, fully open: what's left on payday, what you usually spend a day and the most you can spend a day.",
+      "Dashboard: Spending by category now counts this month's fixed costs live, including the ones still to come.",
+      "Dashboard: in Income vs spent the dotted lines now run to the expected month end; the dots show live where you are now."
     ],
     de: [
       /*0*/ "Funktionen", "Anmelden", "Live-Demo ansehen", "Dein ganzes Finanzleben, live.",
@@ -735,7 +741,10 @@
       "Dashboard: „Komme ich bis zum Zahltag?“ Deine Alltagskonten Tag für Tag bis zum nächsten Gehalt, mit den Fixkosten, die noch kommen. Du siehst, was du pro Tag ausgeben kannst und ob es knapp wird.",
       "Bekannte Extras: Urlaubsgeld, ein 13. Monatsgehalt oder die jährliche Kfz-Versicherung trägst du einmal ein. Die Prognose und die Zahltag-Kachel rechnen sie in ihrem Monat mit.",
       "Ausgaben: der Abo-Radar. Alle deine Fixkosten mit ihren Jahreskosten, welche teurer wurden und welche Versicherung du noch kündigen kannst.",
-      "Steuererklärung: eine neue Seite mit dem, was die Erklärung fragt: deine Stände und Anlagen am 1. Januar, deine Schulden, die gezahlten Hypothekenzinsen, dein Einkommen sowie Spenden und Krankheitskosten zum Prüfen."
+      "Steuererklärung: eine neue Seite mit dem, was die Erklärung fragt: deine Stände und Anlagen am 1. Januar, deine Schulden, die gezahlten Hypothekenzinsen, dein Einkommen sowie Spenden und Krankheitskosten zum Prüfen.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidität: 'Schaffe ich es bis zum Zahltag?' ist jetzt hier, ganz aufgeklappt: was am Zahltag übrig ist, was du normalerweise pro Tag ausgibst und wie viel du höchstens pro Tag ausgeben kannst.",
+      "Dashboard: Ausgaben nach Kategorie zählen die Fixkosten dieses Monats jetzt live mit, auch die noch kommenden.",
+      "Dashboard: In Einnahmen vs. Ausgaben laufen die gestrichelten Linien jetzt zum erwarteten Monatsende; die Punkte zeigen live, wo du gerade stehst."
     ],
     fr: [
       /*0*/ "Fonctionnalités", "Se connecter", "Voir la démo en direct", "Toute votre vie financière, en direct.",
@@ -975,7 +984,10 @@
       "Tableau de bord : « Est-ce que je tiens jusqu'au jour de paie ? » Vos comptes courants jour après jour jusqu'au prochain salaire, avec les charges fixes à venir. Vous voyez ce que vous pouvez dépenser par jour et si ça devient juste.",
       "Extras connus : saisissez une fois la prime de vacances, un 13e mois ou l'assurance auto annuelle. La prévision et la tuile du jour de paie les comptent dans leur mois.",
       "Dépenses : le radar des abonnements. Toutes vos charges fixes avec leur coût annuel, celles qui ont augmenté et l'assurance que vous pouvez encore résilier.",
-      "Déclaration d'impôts : une nouvelle page avec ce que la déclaration demande : vos soldes et placements au 1er janvier, vos dettes, les intérêts d'emprunt payés, vos revenus, et les dons et frais médicaux à vérifier."
+      "Déclaration d'impôts : une nouvelle page avec ce que la déclaration demande : vos soldes et placements au 1er janvier, vos dettes, les intérêts d'emprunt payés, vos revenus, et les dons et frais médicaux à vérifier.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidités : « Vais-je tenir jusqu'à la paie ? » est désormais ici, entièrement déplié : ce qui reste le jour de paie, ce que tu dépenses d'habitude par jour et le maximum que tu peux dépenser par jour.",
+      "Tableau de bord : les dépenses par catégorie comptent désormais en direct les charges fixes du mois, y compris celles à venir.",
+      "Tableau de bord : dans Revenus vs dépenses, les pointillés vont maintenant jusqu'à la fin de mois prévue ; les points montrent en direct où tu en es."
     ],
     es: [
       /*0*/ "Funciones", "Iniciar sesión", "Ver la demo en vivo", "Toda tu vida financiera, en vivo.",
@@ -1215,7 +1227,10 @@
       "Panel: «¿Llego al día de cobro?» Tus cuentas del día a día, día a día hasta tu próximo sueldo, con los gastos fijos que faltan. Ves cuánto puedes gastar al día y si se pone justo.",
       "Extras conocidos: introduce una vez la paga de vacaciones, una paga extra o el seguro anual del coche. La previsión y la tarjeta del día de cobro los cuentan en su mes.",
       "Gastos: el radar de suscripciones. Todos tus gastos fijos con lo que cuestan al año, cuáles subieron y qué seguro aún puedes cancelar.",
-      "Declaración de la renta: una página nueva con lo que pide la declaración: tus saldos e inversiones a 1 de enero, tus deudas, los intereses hipotecarios pagados, tus ingresos, y donativos y gastos médicos para revisar."
+      "Declaración de la renta: una página nueva con lo que pide la declaración: tus saldos e inversiones a 1 de enero, tus deudas, los intereses hipotecarios pagados, tus ingresos, y donativos y gastos médicos para revisar.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidez: '¿Llego al día de cobro?' ahora está aquí, totalmente desplegado: lo que queda el día de cobro, lo que sueles gastar al día y lo máximo que puedes gastar al día.",
+      "Panel: Gastos por categoría ahora cuenta en vivo los gastos fijos del mes, también los que aún están por llegar.",
+      "Panel: en Ingresos vs gastos las líneas punteadas llegan ahora al final de mes previsto; los puntos muestran en vivo dónde estás ahora."
     ],
     it: [
       /*0*/ "Funzioni", "Accedi", "Guarda la demo dal vivo", "Tutta la tua vita finanziaria, dal vivo.",
@@ -1455,7 +1470,10 @@
       "Dashboard: «Arrivo allo stipendio?» I tuoi conti di tutti i giorni, giorno per giorno fino al prossimo stipendio, con i costi fissi ancora in arrivo. Vedi quanto puoi spendere al giorno e se diventa stretto.",
       "Extra noti: inserisci una volta le ferie, la tredicesima o l'assicurazione auto annuale. La previsione e il riquadro dello stipendio li contano nel loro mese.",
       "Spese: il radar degli abbonamenti. Tutti i costi fissi con quanto costano all'anno, quali sono aumentati e quale assicurazione puoi ancora disdire.",
-      "Dichiarazione dei redditi: una nuova pagina con ciò che la dichiarazione chiede: saldi e investimenti al 1° gennaio, debiti, interessi del mutuo pagati, entrate, e donazioni e spese mediche da controllare."
+      "Dichiarazione dei redditi: una nuova pagina con ciò che la dichiarazione chiede: saldi e investimenti al 1° gennaio, debiti, interessi del mutuo pagati, entrate, e donazioni e spese mediche da controllare.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidità: 'Arrivo allo stipendio?' ora è qui, tutto aperto: quanto resta il giorno di paga, quanto spendi di solito al giorno e il massimo che puoi spendere al giorno.",
+      "Dashboard: le spese per categoria ora contano in diretta i costi fissi del mese, anche quelli ancora da pagare.",
+      "Dashboard: in Entrate vs uscite le linee tratteggiate arrivano ora alla fine del mese prevista; i punti mostrano in diretta dove sei ora."
     ],
     "pt-BR": [
       /*0*/ "Recursos", "Entrar", "Ver a demo ao vivo", "Toda a sua vida financeira, ao vivo.",
@@ -1695,7 +1713,10 @@
       "Painel: \"Chego até o dia do pagamento?\" Suas contas do dia a dia, dia após dia até o próximo salário, com os custos fixos que ainda vêm. Veja quanto pode gastar por dia e se vai ficar apertado.",
       "Extras conhecidos: lance uma vez o adicional de férias, o 13º ou o seguro anual do carro. A previsão e o bloco do dia do pagamento os contam no mês deles.",
       "Despesas: o radar de assinaturas. Todos os seus custos fixos com o custo anual, quais ficaram mais caros e qual seguro você ainda pode cancelar.",
-      "Declaração de imposto: uma nova página com o que a declaração pede: saldos e investimentos em 1º de janeiro, dívidas, juros do financiamento pagos, sua renda, e doações e despesas médicas para conferir."
+      "Declaração de imposto: uma nova página com o que a declaração pede: saldos e investimentos em 1º de janeiro, dívidas, juros do financiamento pagos, sua renda, e doações e despesas médicas para conferir.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidez: 'Chego até o dia do pagamento?' agora fica aqui, todo aberto: o que sobra no dia do pagamento, quanto você costuma gastar por dia e o máximo que pode gastar por dia.",
+      "Painel: Gastos por categoria agora contam ao vivo os custos fixos do mês, inclusive os que ainda vão sair.",
+      "Painel: em Receitas vs gastos as linhas pontilhadas agora vão até o fim do mês previsto; os pontos mostram ao vivo onde você está."
     ],
     pl: [
       /*0*/ "Funkcje", "Zaloguj się", "Zobacz demo na żywo", "Całe twoje życie finansowe, na żywo.",
@@ -1935,7 +1956,10 @@
       "Pulpit: „Czy wystarczy do wypłaty?” Twoje konta codzienne dzień po dniu do następnej wypłaty, z kosztami stałymi, które jeszcze przyjdą. Widzisz, ile możesz wydać dziennie i czy zrobi się ciasno.",
       "Znane dodatki: dodatek urlopowy, trzynastkę albo roczne ubezpieczenie auta wpisujesz raz. Prognoza i kafelek wypłaty liczą je w ich miesiącu.",
       "Wydatki: radar subskrypcji. Wszystkie koszty stałe z kosztem rocznym, które zdrożały i które ubezpieczenie możesz jeszcze wypowiedzieć.",
-      "Zeznanie podatkowe: nowa strona z tym, o co pyta zeznanie: salda i inwestycje na 1 stycznia, długi, zapłacone odsetki od kredytu, dochody oraz darowizny i koszty leczenia do sprawdzenia."
+      "Zeznanie podatkowe: nowa strona z tym, o co pyta zeznanie: salda i inwestycje na 1 stycznia, długi, zapłacone odsetki od kredytu, dochody oraz darowizny i koszty leczenia do sprawdzenia.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Płynność: 'Czy dotrwam do wypłaty?' jest teraz tutaj, w pełni rozwinięte: ile zostanie w dniu wypłaty, ile zwykle wydajesz dziennie i ile najwyżej możesz wydać dziennie.",
+      "Pulpit: Wydatki według kategorii liczą teraz na żywo stałe koszty tego miesiąca, także te, które dopiero przyjdą.",
+      "Pulpit: w Dochody vs wydatki przerywane linie biegną teraz do przewidywanego końca miesiąca; kropki pokazują na żywo, gdzie jesteś teraz."
     ],
     tr: [
       /*0*/ "Özellikler", "Giriş yap", "Canlı demoyu gör", "Tüm finansal hayatın, canlı.",
@@ -2175,7 +2199,10 @@
       "Pano: \"Maaş gününe kadar yeter mi?\" Günlük hesapların bir sonraki maaşa kadar gün gün, gelecek sabit giderlerle birlikte. Günde ne harcayabileceğini ve sıkışıp sıkışmayacağını gör.",
       "Bilinen ekler: tatil ödemesini, 13. maaşı veya yıllık araç sigortasını bir kez gir. Tahmin ve maaş günü kutucuğu onları kendi aylarında sayar.",
       "Giderler: abonelik radarı. Tüm sabit giderlerin yıllık maliyetiyle, hangilerinin zamlandığı ve hangi sigortayı hâlâ iptal edebileceğin.",
-      "Vergi beyannamesi: beyannamenin istediklerini gösteren yeni sayfa: 1 Ocak bakiyelerin ve yatırımların, borçların, ödenen konut kredisi faizi, gelirin ve kontrol edilecek bağışlar ile sağlık giderleri."
+      "Vergi beyannamesi: beyannamenin istediklerini gösteren yeni sayfa: 1 Ocak bakiyelerin ve yatırımların, borçların, ödenen konut kredisi faizi, gelirin ve kontrol edilecek bağışlar ile sağlık giderleri.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Likidite: 'Maaş gününe yetişir mi?' artık burada, tamamen açık: maaş gününde ne kalacağı, günde genelde ne harcadığın ve günde en fazla ne harcayabileceğin.",
+      "Pano: Kategoriye göre harcamalar artık bu ayın sabit giderlerini, henüz çıkacak olanlar dahil, canlı sayıyor.",
+      "Pano: Gelir ve harcama grafiğinde kesikli çizgiler artık beklenen ay sonuna gidiyor; noktalar şu an nerede olduğunu canlı gösteriyor."
     ],
     ru: [
       /*0*/ "Возможности", "Войти", "Смотреть живое демо", "Вся ваша финансовая жизнь — вживую.",
@@ -2415,7 +2442,10 @@
       "Панель: «Хватит ли до зарплаты?» Повседневные счета день за днём до следующей зарплаты, с ещё предстоящими постоянными расходами. Видно, сколько можно тратить в день и не станет ли туго.",
       "Известные доп. суммы: отпускные, 13-ю зарплату или годовую автостраховку вносишь один раз. Прогноз и плитка зарплаты учитывают их в их месяце.",
       "Расходы: радар подписок. Все постоянные расходы с годовой стоимостью, какие подорожали и какую страховку ещё можно отменить.",
-      "Налоговая декларация: новая страница с тем, что спрашивает декларация: остатки и инвестиции на 1 января, долги, уплаченные проценты по ипотеке, доход, а также пожертвования и медицинские расходы для проверки."
+      "Налоговая декларация: новая страница с тем, что спрашивает декларация: остатки и инвестиции на 1 января, долги, уплаченные проценты по ипотеке, доход, а также пожертвования и медицинские расходы для проверки.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Ликвидность: «Дотяну ли до зарплаты?» теперь здесь, полностью раскрыто: сколько останется в день зарплаты, сколько ты обычно тратишь в день и сколько максимум можешь тратить в день.",
+      "Панель: расходы по категориям теперь учитывают постоянные расходы месяца в реальном времени, включая ещё предстоящие.",
+      "Панель: в графике «Доходы и расходы» пунктир теперь идёт к ожидаемому концу месяца; точки в реальном времени показывают, где ты сейчас."
     ],
     ar: [
       /*0*/ "الميزات", "تسجيل الدخول", "شاهد العرض المباشر", "حياتك المالية كلها، مباشرة.",
@@ -2655,7 +2685,10 @@
       "لوحة التحكم: «هل سأصل إلى يوم الراتب؟» حساباتك اليومية يومًا بيوم حتى راتبك القادم، مع التكاليف الثابتة القادمة. ترى كم يمكنك إنفاقه يوميًا وهل سيصبح الوضع ضيقًا.",
       "إضافات معروفة: أدخل بدل الإجازة أو الراتب الثالث عشر أو تأمين السيارة السنوي مرة واحدة. يحتسبها التوقع وبطاقة يوم الراتب في شهرها.",
       "المصروفات: رادار الاشتراكات. كل تكاليفك الثابتة مع كلفتها السنوية، وأيها ارتفع سعره، وأي تأمين لا يزال بإمكانك إلغاؤه.",
-      "الإقرار الضريبي: صفحة جديدة بما يطلبه الإقرار: أرصدتك واستثماراتك في 1 يناير، وديونك، وفوائد الرهن المدفوعة، ودخلك، والتبرعات والتكاليف الطبية للمراجعة."
+      "الإقرار الضريبي: صفحة جديدة بما يطلبه الإقرار: أرصدتك واستثماراتك في 1 يناير، وديونك، وفوائد الرهن المدفوعة، ودخلك، والتبرعات والتكاليف الطبية للمراجعة.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "السيولة: «هل سأصل إلى يوم الراتب؟» أصبحت هنا، مفتوحة بالكامل: ما يتبقى يوم الراتب، وما تنفقه عادة في اليوم، وأقصى ما يمكنك إنفاقه في اليوم.",
+      "لوحة التحكم: الإنفاق حسب الفئة يحسب الآن التكاليف الثابتة لهذا الشهر مباشرة، بما فيها التي لم تُدفع بعد.",
+      "لوحة التحكم: في الدخل مقابل الإنفاق تمتد الخطوط المنقطة الآن إلى نهاية الشهر المتوقعة؛ وتُظهر النقاط مباشرة أين أنت الآن."
     ],
     hi: [
       /*0*/ "फ़ीचर", "लॉग इन", "लाइव डेमो देखें", "आपकी पूरी वित्तीय ज़िंदगी, लाइव।",
@@ -2895,7 +2928,10 @@
       "डैशबोर्ड: 'क्या वेतन-दिवस तक चलेगा?' आपके रोज़मर्रा के खाते अगले वेतन तक दिन-ब-दिन, आने वाले नियत खर्चों के साथ। देखें कि आप प्रति दिन कितना खर्च कर सकते हैं और कहीं तंगी तो नहीं होगी।",
       "ज्ञात अतिरिक्त: अवकाश भत्ता, 13वां वेतन या सालाना कार बीमा एक बार दर्ज करें। पूर्वानुमान और वेतन-दिवस टाइल इन्हें इनके महीने में गिनते हैं।",
       "खर्च: सदस्यता रडार। आपके सभी नियत खर्च सालाना लागत के साथ, कौन से महंगे हुए और कौन सा बीमा आप अभी भी रद्द कर सकते हैं।",
-      "आयकर रिटर्न: नया पेज जिसमें वह सब है जो रिटर्न पूछता है: 1 जनवरी को आपकी शेष राशि और निवेश, कर्ज, चुकाया गया गृह ऋण ब्याज, आय, और जांचने के लिए दान व चिकित्सा खर्च।"
+      "आयकर रिटर्न: नया पेज जिसमें वह सब है जो रिटर्न पूछता है: 1 जनवरी को आपकी शेष राशि और निवेश, कर्ज, चुकाया गया गृह ऋण ब्याज, आय, और जांचने के लिए दान व चिकित्सा खर्च।",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "तरलता: 'क्या मैं वेतन दिवस तक पहुँचूँगा?' अब यहाँ है, पूरी तरह खुला: वेतन दिवस पर कितना बचेगा, आप आमतौर पर रोज़ कितना खर्च करते हैं और रोज़ अधिकतम कितना खर्च कर सकते हैं।",
+      "डैशबोर्ड: श्रेणी के अनुसार खर्च अब इस महीने की निश्चित लागतों को लाइव गिनता है, आने वाली लागतों सहित।",
+      "डैशबोर्ड: आय बनाम खर्च में बिंदीदार रेखाएँ अब अनुमानित महीने के अंत तक जाती हैं; बिंदु लाइव दिखाते हैं कि आप अभी कहाँ हैं।"
     ],
     id: [
       /*0*/ "Fitur", "Masuk", "Lihat demo langsung", "Seluruh kehidupan finansialmu, secara langsung.",
@@ -3135,7 +3171,10 @@
       "Dasbor: 'Cukup sampai gajian?' Rekening harianmu hari demi hari sampai gaji berikutnya, dengan biaya tetap yang masih akan datang. Lihat berapa yang bisa kamu belanjakan per hari dan apakah akan mepet.",
       "Tambahan yang diketahui: masukkan sekali uang cuti, gaji ke-13, atau asuransi mobil tahunan. Prakiraan dan kartu hari gajian menghitungnya di bulannya.",
       "Pengeluaran: radar langganan. Semua biaya tetapmu beserta biaya per tahun, mana yang naik, dan asuransi mana yang masih bisa dibatalkan.",
-      "SPT pajak: halaman baru berisi yang diminta SPT: saldo dan investasimu per 1 Januari, utang, bunga KPR yang dibayar, pendapatan, serta donasi dan biaya medis untuk dicek."
+      "SPT pajak: halaman baru berisi yang diminta SPT: saldo dan investasimu per 1 Januari, utang, bunga KPR yang dibayar, pendapatan, serta donasi dan biaya medis untuk dicek.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Likuiditas: 'Cukupkah sampai gajian?' kini ada di sini, terbuka penuh: sisa uang saat gajian, pengeluaran harianmu biasanya, dan batas maksimal pengeluaran per hari.",
+      "Dasbor: Pengeluaran per kategori kini menghitung biaya tetap bulan ini secara langsung, termasuk yang belum dibayar.",
+      "Dasbor: di Pemasukan vs pengeluaran garis putus-putus kini menuju perkiraan akhir bulan; titik menunjukkan posisimu sekarang secara langsung."
     ],
     ja: [
       /*0*/ "機能", "ログイン", "ライブデモを見る", "あなたのお金のすべてを、ライブで。",
@@ -3375,7 +3414,10 @@
       "ダッシュボード：「給料日まで持つ？」普段使いの口座を次の給料まで1日ずつ、これから来る固定費と一緒に表示。1日に使える額と、苦しくなりそうかがわかります。",
       "わかっている臨時分：休暇手当、13か月目の給与、年1回の自動車保険を一度入力するだけ。予測と給料日のタイルがその月に含めます。",
       "支出：サブスク・レーダー。すべての固定費と年間費用、値上がりしたもの、まだ解約できる保険を表示。",
-      "確定申告：申告に必要なものをまとめた新ページ。1月1日の残高と投資、負債、支払った住宅ローン利息、収入、確認用の寄付と医療費。"
+      "確定申告：申告に必要なものをまとめた新ページ。1月1日の残高と投資、負債、支払った住宅ローン利息、収入、確認用の寄付と医療費。",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "流動性:「給料日までもつ?」はここに移り、すべて開いた状態で表示されます。給料日に残る額、ふだんの1日の支出、1日に使える上限。",
+      "ダッシュボード:カテゴリ別支出で、今月の固定費をこれから引き落とされる分も含めてリアルタイムに数えるようになりました。",
+      "ダッシュボード:収入と支出の点線は月末の見込みまで伸びるようになり、点は今の位置をリアルタイムで示します。"
     ],
     ko: [
       /*0*/ "기능", "로그인", "라이브 데모 보기", "당신의 모든 재정 생활, 실시간으로.",
@@ -3615,7 +3657,10 @@
       "대시보드: '월급날까지 버틸 수 있을까?' 생활비 계좌를 다음 월급까지 하루씩, 앞으로 나갈 고정비와 함께 보여 줍니다. 하루에 쓸 수 있는 금액과 빠듯해지는지 확인하세요.",
       "예정된 추가 항목: 휴가비, 13월 급여, 연간 자동차 보험을 한 번만 입력하세요. 예측과 월급날 타일이 해당 월에 반영합니다.",
       "지출: 구독 레이더. 모든 고정비와 연간 비용, 오른 항목, 아직 해지할 수 있는 보험을 보여 줍니다.",
-      "세금 신고: 신고에 필요한 내용을 모은 새 페이지. 1월 1일 잔액과 투자, 부채, 납부한 주택담보대출 이자, 수입, 확인할 기부금과 의료비."
+      "세금 신고: 신고에 필요한 내용을 모은 새 페이지. 1월 1일 잔액과 투자, 부채, 납부한 주택담보대출 이자, 수입, 확인할 기부금과 의료비.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "유동성: '월급날까지 버틸 수 있을까?'가 이제 여기에 모두 펼쳐져 있습니다. 월급날 남는 돈, 평소 하루 지출, 하루 최대 지출 가능액.",
+      "대시보드: 카테고리별 지출이 이번 달 고정비를 아직 나가지 않은 것까지 포함해 실시간으로 계산합니다.",
+      "대시보드: 수입 대 지출 그래프의 점선이 이제 예상 월말까지 이어지고, 점은 지금 위치를 실시간으로 보여 줍니다."
     ],
     vi: [
       /*0*/ "Tính năng", "Đăng nhập", "Xem bản demo trực tiếp", "Toàn bộ đời sống tài chính của bạn, trực tiếp.",
@@ -3855,7 +3900,10 @@
       "Bảng điều khiển: 'Liệu có đủ đến ngày lương?' Tài khoản hằng ngày của bạn theo từng ngày đến kỳ lương tới, cùng các chi phí cố định sắp đến. Xem mỗi ngày bạn tiêu được bao nhiêu và có bị eo hẹp không.",
       "Khoản thêm đã biết: nhập một lần tiền nghỉ phép, lương tháng 13 hay bảo hiểm xe hằng năm. Dự báo và ô ngày lương tính chúng vào tháng của chúng.",
       "Chi tiêu: radar gói đăng ký. Mọi chi phí cố định kèm chi phí mỗi năm, khoản nào tăng giá và bảo hiểm nào bạn vẫn có thể hủy.",
-      "Khai thuế: trang mới với những gì tờ khai cần: số dư và khoản đầu tư ngày 1 tháng 1, các khoản nợ, lãi vay mua nhà đã trả, thu nhập, cùng quyên góp và chi phí y tế để kiểm tra."
+      "Khai thuế: trang mới với những gì tờ khai cần: số dư và khoản đầu tư ngày 1 tháng 1, các khoản nợ, lãi vay mua nhà đã trả, thu nhập, cùng quyên góp và chi phí y tế để kiểm tra.",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Thanh khoản: 'Tôi có trụ được đến ngày lương?' giờ nằm ở đây, mở sẵn toàn bộ: số còn lại vào ngày lương, mức chi thường ngày và mức chi tối đa mỗi ngày.",
+      "Bảng điều khiển: Chi tiêu theo danh mục giờ tính trực tiếp các khoản cố định của tháng này, kể cả các khoản sắp đến.",
+      "Bảng điều khiển: trong Thu nhập so với chi tiêu, các đường chấm giờ kéo đến cuối tháng dự kiến; các chấm cho thấy trực tiếp bạn đang ở đâu."
     ],
     "zh-Hans": [
       /*0*/ "功能", "登录", "查看实时演示", "你的全部财务生活，实时呈现。",
@@ -4095,7 +4143,10 @@
       "仪表盘：“能撑到发薪日吗？”日常账户逐日显示到下次发薪，包含尚未支付的固定支出。看看每天能花多少，以及会不会吃紧。",
       "已知额外项：假期工资、第13个月工资或每年的车险只需录入一次。预测和发薪日卡片会把它们算在所在月份。",
       "支出：订阅雷达。所有固定支出及其年度费用，哪些涨价了，哪些保险还能退。",
-      "纳税申报：新页面汇总申报所需内容：1月1日的余额与投资、负债、已付房贷利息、收入，以及待核对的捐赠和医疗费用。"
+      "纳税申报：新页面汇总申报所需内容：1月1日的余额与投资、负债、已付房贷利息、收入，以及待核对的捐赠和医疗费用。",
+      /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "流动性：「我能撑到发薪日吗？」现在放在这里，完全展开：发薪日还剩多少、你平时每天花多少，以及每天最多能花多少。",
+      "仪表盘：按类别支出现在实时计入本月的固定支出，包括尚未扣款的部分。",
+      "仪表盘：在收入与支出图中，虚线现在延伸到预计的月底；圆点实时显示你现在的位置。"
     ]
   };
 

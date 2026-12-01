@@ -4,7 +4,7 @@ import { intlLocale, t } from "@/lib/i18n";
 import { useShowAxes } from "@/lib/prefs";
 import { useNow } from "@/lib/motion";
 import { useState } from "react";
-import { monthToDate, summarize } from "@/lib/finance/calc";
+import { monthToDate, summarize, yearForecast } from "@/lib/finance/calc";
 import { money, monthYear, shortMonth } from "@/lib/finance/format";
 import type { FinanceData } from "@/lib/finance/types";
 import Segmented from "./Segmented";
@@ -78,6 +78,10 @@ export default function YearLines({
       spent: isNow ? s.fixed * fraction + s.variable : s.spent,
     };
   });
+  // Where this month is expected to end (Bart, 1 Dec): the dashed segment
+  // runs from last month to this forecast; the dots stay on the live figures.
+  const fc = yearForecast(data, now)[0];
+  const endPt: Pt = { t: current, full: monthYear(new Date(year, current, 1)), income: Math.max(fc?.income ?? 0, yearPts[current].income), spent: Math.max(fc?.spent ?? 0, yearPts[current].spent) };
   const today = live.getDate();
   const dayT = (d: number) => current - (today - d) / days; // today → t = current
   const running = monthToDate(data, live).points;
@@ -94,7 +98,7 @@ export default function YearLines({
 
   // ---- Camera: 0 = whole year, 1 = this month --------------------------------
   const z = useZoom(mode === "month" ? 1 : 0, 950);
-  const yearView = { left: 0, width: 11, max: niceMax(Math.max(1, ...yearPts.flatMap((p) => [p.income, p.spent]))) };
+  const yearView = { left: 0, width: 11, max: niceMax(Math.max(1, endPt.income, endPt.spent, ...yearPts.flatMap((p) => [p.income, p.spent]))) };
   const monthView = { left: dayT(1), width: (days - 1) / days, max: niceMax(Math.max(1, ...monthPts.flatMap((p) => [p.income, p.spent]))) };
   // Zoom around "now" (the dots): the range scales about t = current, and
   // the dots glide from their place in the year to today's place in the month.
@@ -214,6 +218,9 @@ export default function YearLines({
           <div key={`${mode}-${shown}`} className="pf-readout" style={{ fontSize: "0.72rem", color: "var(--pf-ink-2)" }}>
             {p.full} · <span style={{ color: GREEN, fontWeight: 600 }}>{money(p.income, currency)}</span> ·{" "}
             <span style={{ color: RED, fontWeight: 600 }}>{money(p.spent, currency)}</span>
+            {mode === "year" && shown === last && (
+              <> · {t("expected")} <span style={{ color: GREEN }}>{money(endPt.income, currency)}</span> · <span style={{ color: RED }}>{money(endPt.spent, currency)}</span></>
+            )}
           </div>
         )}
         <span style={{ display: "inline-flex", alignItems: "center", gap: 8 }}>
@@ -288,7 +295,7 @@ export default function YearLines({
                       <path d={line(yearPts.slice(0, -1), key)} fill="none" stroke={c} strokeWidth={2.5} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />
                     )}
                     {yearPts.length > 1 && (
-                      <path d={line(yearPts.slice(-2), key)} fill="none" stroke={c} strokeWidth={2.5} strokeDasharray="5 5" opacity={0.7} vectorEffect="non-scaling-stroke" />
+                      <path d={line([yearPts[yearPts.length - 2], endPt], key)} fill="none" stroke={c} strokeWidth={2} strokeDasharray="5 5" opacity={0.6} vectorEffect="non-scaling-stroke" />
                     )}
                   </g>
                 );
@@ -378,7 +385,12 @@ export default function YearLines({
         <Key color={RED} label={mode === "year" ? t("Spent") : absolute ? t("Spent per day") : t("Spent (running total)")} />
         {mode === "year" && (
           <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-            <span style={{ width: 14, borderTop: "2px dashed var(--pf-ink-2)" }} /> {t("This month, live")}
+            <span style={{ width: 14, borderTop: "2px dashed var(--pf-ink-2)" }} /> {t("Expected month end")}
+          </span>
+        )}
+        {mode === "year" && (
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
+            <span style={{ width: 7, height: 7, borderRadius: "50%", background: "var(--pf-ink-2)" }} /> {t("Now, live")}
           </span>
         )}
       </div>

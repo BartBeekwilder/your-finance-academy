@@ -8,6 +8,7 @@ import { useMemo, useState } from "react";
 import { useFinance } from "@/components/finance/FinanceProvider";
 import type { Mode } from "@/components/finance/LiveTiles";
 import NetWorthTile from "@/components/finance/NetWorthTile";
+import PaydayTile from "@/components/finance/PaydayTile";
 import NetWorthWaterfall from "@/components/finance/NetWorthWaterfall";
 import AssetMixChart from "@/components/finance/AssetMixChart";
 import Stat from "@/components/finance/Stat";
@@ -177,6 +178,9 @@ export default function NetWorthPage() {
           </>
         )}
       </div>
+
+      {/* Will the everyday accounts make it to payday? (moved here from the dashboard) */}
+      {mode === "month" && <PaydayTile data={data} now={now} currency={currency} />}
 
       <NetWorthWaterfall data={data} now={now} currency={currency} mode={mode} />
 

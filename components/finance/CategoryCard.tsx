@@ -3,7 +3,9 @@
 import { t } from "@/lib/i18n";
 import { useState } from "react";
 import { WithYAxis } from "./YAxis";
-import { categoryYear } from "@/lib/finance/calc";
+import { categoryYear, live, num } from "@/lib/finance/calc";
+import { upcomingFixedCosts } from "@/lib/finance/recurring";
+import { useMonthFraction } from "./charts";
 import { money, shortMonth } from "@/lib/finance/format";
 import type { Category } from "@/lib/finance/types";
 import CategoryIcon from "./CategoryIcon";
@@ -23,8 +25,18 @@ export default function CategoryCard({ category }: { category: Category }) {
   const [hover, setHover] = useState<number | null>(null);
   const currency = data.profile.currency_code;
   const color = `#${category.color_hex}`;
-  const { months } = categoryYear(data, category, now);
+  const { months: booked, expenses } = categoryYear(data, category, now);
   const current = now.getMonth();
+  // This month live, like the Spent tile (Bart, 1 Dec): the month's fixed
+  // costs — booked and still to come — count for the part of the month that
+  // has passed; variable spending in full.
+  const cats = live(data.categories);
+  const inCategory = (id: string | null) => { const c = cats.find((x) => x.id === id); return !!c && (c.id === category.id || c.parent_id === category.id); };
+  const isThisMonth = (d: string) => { const x = new Date(d); return x.getFullYear() === now.getFullYear() && x.getMonth() === current; };
+  const bookedFixed = category.is_income_category ? 0 : expenses.filter((t) => t.is_fixed_expense && isThisMonth(t.date)).reduce((s, t) => s + num(t.amount), 0);
+  const fixedAll = category.is_income_category ? 0 : bookedFixed + upcomingFixedCosts(data, now).filter((t) => inCategory(t.category_id)).reduce((s, t) => s + num(t.amount), 0);
+  const fraction = useMonthFraction(now, fixedAll > 0, 1000);
+  const months = fixedAll > 0 ? booked.map((m, i) => (i === current ? { ...m, total: m.total - bookedFixed + fixedAll * fraction } : m)) : booked;
   const shown = months[hover ?? current];
   const max = Math.max(1, ...months.map((m) => Math.max(m.total, m.budget ?? 0)));
   const H = 56;

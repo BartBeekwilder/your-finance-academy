@@ -2511,5 +2511,19 @@
  "Will I make it to payday?": "Haal ik het tot payday?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "Op de jaaropgaaf van je werkgever staan het brutoloon en de al ingehouden loonheffing; de Belastingdienst vult die meestal al voor je in.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "Op het jaaroverzicht van je werkgever staan het brutoloon en de al ingehouden belasting.",
- "Your salary isn't in yet — expected today": "Je salaris is er nog niet — verwacht vandaag"
+ "Your salary isn't in yet — expected today": "Je salaris is er nog niet — verwacht vandaag",
+ "You'll run short on {date}": "Je komt tekort op {date}",
+ "You'll make it, but it's tight": "Je haalt het, maar het wordt krap",
+ "You'll make it to payday easily": "Je haalt payday ruim",
+ "{day} a day · {hour} an hour of work": "{day} per dag · {hour} per uur werk",
+ "Left on payday": "Over op payday",
+ "just before your salary comes in": "vlak voordat je salaris binnenkomt",
+ "You usually spend": "Je geeft normaal uit",
+ "that's why the line goes down": "daarom loopt de lijn naar beneden",
+ "At most": "Maximaal",
+ "then you'd reach €0 exactly on payday": "dan sta je precies op €0 op payday",
+ "before your salary": "voor je salaris",
+ "salary": "salaris",
+ "Expected month end": "Verwacht einde maand",
+ "Now, live": "Nu, live"
 }

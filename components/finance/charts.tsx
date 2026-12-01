@@ -218,7 +218,7 @@ function LiveDonutAmount({ base, fixed, now, currency }: { base: number; fixed: 
   return <LiveAmount value={base + fixed * fraction} currency={currency} size="1.05rem" />;
 }
 
-function useMonthFraction(now: Date, ticking: boolean, ms = 80) {
+export function useMonthFraction(now: Date, ticking: boolean, ms = 80) {
   const clock = useNow(ms, ticking);
   // Exactly as LiveTiles (days × 24 h), so the total matches the Spent tile.
   const start = new Date(now.getFullYear(), now.getMonth(), 1).getTime();

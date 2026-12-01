@@ -1,7 +1,6 @@
 "use client";
 
 import TodayWorkTile from "@/components/finance/TodayWorkTile";
-import PaydayOutlook from "@/components/finance/PaydayOutlook";
 import PriceChangeNotice from "@/components/finance/PriceChangeNotice";
 import { intlLocale, t } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -50,6 +49,15 @@ export default function DashboardPage() {
   // come this month (recurring, not yet booked) counted in too. A fixed cost
   // without a budget (the mortgage) gets its own amount as the bar's budget,
   // so the bar fills as the month is used — as on the Budgets page.
+  // Fixed costs still to come this month, added to this year's slices
+  // (byCategory below already holds them for the month).
+  const withComing = (slices: { category: (typeof data.categories)[number]; spent: number }[]) => {
+    const extra = new Map(byCategory.map((e) => [e.category.id, e.spent]));
+    const booked = new Map(spendByCategory(data, month).map((e) => [e.category.id, e.spent]));
+    const out = slices.map((e) => ({ ...e, spent: e.spent + Math.max((extra.get(e.category.id) ?? 0) - (booked.get(e.category.id) ?? 0), 0) }));
+    for (const e of byCategory) if (!out.some((o) => o.category.id === e.category.id)) out.push({ category: e.category, spent: e.spent });
+    return out;
+  };
   const byCategory = (() => {
     const cats = live(data.categories);
     const topOf = (id: string | null) => { const c = cats.find((x) => x.id === id); return c?.parent_id ?? c?.id ?? null; };
@@ -146,8 +154,6 @@ export default function DashboardPage() {
       </section>
       {/* Today's income from work, live — a size up from the tiles below. */}
       {view !== "years" && <TodayWorkTile data={data} currency={currency} />}
-      {/* Will the everyday accounts make it to payday? */}
-      {view === "month" && <PaydayOutlook data={data} now={now} currency={currency} />}
       {/* Tiles left; year lines + donut stacked right, stretched to equal height. */}
       <section style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", alignItems: "stretch" }}>
         {view === "years" ? (
@@ -167,8 +173,10 @@ export default function DashboardPage() {
         <div style={{ display: "grid", gap: 12, gridTemplateRows: "auto 1fr" }}>
           <YearLines data={data} now={now} currency={currency} monthlyIncome={projectedNetIncome(data, month)} />
           <CategoryDonut
-            months={Array.from({ length: now.getMonth() + 1 }, (_, m) => spendByCategory(data, new Date(now.getFullYear(), m, 1)))}
-            years={yearsWithData(data, now).map((year) => ({ year, slices: spendByCategoryYear(data, year) }))}
+            // This month with the fixed costs still to come (counted live by
+            // the donut, like the Spent tile); this year gets them too.
+            months={Array.from({ length: now.getMonth() + 1 }, (_, m) => (m === now.getMonth() ? byCategory : spendByCategory(data, new Date(now.getFullYear(), m, 1))))}
+            years={yearsWithData(data, now).map((year) => ({ year, slices: year === now.getFullYear() ? withComing(spendByCategoryYear(data, year)) : spendByCategoryYear(data, year) }))}
             currency={currency}
             now={now}
           />
