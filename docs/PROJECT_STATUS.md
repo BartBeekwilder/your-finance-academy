@@ -29,6 +29,12 @@ left off (this block), then begin with the first open step.
      public/home/index.html; /app via Vercel env NEXT_PUBLIC_PF_APP_STORE=on.
      App id 6832963643. Badge = Apple's own image (tools.applemarketingtools
      .com, blocked on the work laptop → our own fallback button shows there).
+  ON THE MAC FIRST (Bart, 1 Dec: "doe dat maar op de Mac" — he OKs the
+  download): get Apple's OFFICIAL "Download on the App Store" badge (black
+  SVG, one per language) from https://tools.applemarketingtools.com into
+  public/home/img/badges/<lang>.svg, and point the badge script in
+  public/home/index.html at those files instead of the hotlink (keep the
+  fallback button). What Bart saw on Windows was only our fallback button.
   To do: ask Bart's OK to push to main; flip both switches on approval day.
   Privacy page doesn't mention "how you found us" yet (ask Bart).
 - Rest of the promo list (not started): 3. translate the 1 Dec texts (only
