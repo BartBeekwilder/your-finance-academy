@@ -2219,3 +2219,10 @@ what the compiler finds, run the tests, then look at it in the simulator.
   on iPhone/iPad (sign in, pick "Start from my account").
 - Still to port: liquidity tile (month path, mix, model A), money model,
   work hours, money clock, wealth PDF pages.
+
+## Tools per computer — YouTube / podcast analysis (Bart, 1 Dec)
+Plugins from the claude.ai directory (community; Bart enables them himself in claude.ai › Plugins):
+- Work laptop (Windows, no admin): **YouTube Transcriber** (captions via the browser, nothing to install).
+- Mac: **watch-video** (file or URL, ffmpeg keyframes + Whisper; `brew install ffmpeg yt-dlp`) — also for
+  podcast audio files. TubeAlfred / Arcmira (remote services) only for personal topics.
+- Without a plugin: paste the YouTube transcript ("…" → Show transcript) or give a .txt/.srt/.vtt file.
