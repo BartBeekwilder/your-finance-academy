@@ -1,6 +1,5 @@
 "use client";
 
-import TodayWorkTile from "@/components/finance/TodayWorkTile";
 import PriceChangeNotice from "@/components/finance/PriceChangeNotice";
 import { intlLocale, t } from "@/lib/i18n";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -152,8 +151,6 @@ export default function DashboardPage() {
         <NetWorthCard base={nw.base} liveChange={nw.liveChange} workChange={nw.workChange} monthForecast={nw.forecast[0]?.change ?? 0} year={view === "year" ? { start: nw.startOfYear, finished: nw.finished, rest: nw.forecast.slice(1).reduce((t, f) => t + f.change, 0) } : undefined} workBefore={nw.workDone.reduce((t, v) => t + v, 0)} savings={savings} investments={nw.holdingsTotal} invest={invest} currency={currency} />
         <ProgressStrip />
       </section>
-      {/* Today's income from work, live — a size up from the tiles below. */}
-      {view !== "years" && <TodayWorkTile data={data} currency={currency} />}
       {/* Tiles left; year lines + donut stacked right, stretched to equal height. */}
       <section style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", alignItems: "stretch" }}>
         {view === "years" ? (
@@ -173,9 +170,10 @@ export default function DashboardPage() {
         <div style={{ display: "grid", gap: 12, gridTemplateRows: "auto 1fr" }}>
           <YearLines data={data} now={now} currency={currency} monthlyIncome={projectedNetIncome(data, month)} />
           <CategoryDonut
-            // This month with the fixed costs still to come (counted live by
-            // the donut, like the Spent tile); this year gets them too.
-            months={Array.from({ length: now.getMonth() + 1 }, (_, m) => (m === now.getMonth() ? byCategory : spendByCategory(data, new Date(now.getFullYear(), m, 1))))}
+            // This month with every fixed cost in full from the 1st, also the
+            // ones still to come (Bart, 1 Dec: the mortgage at its real size;
+            // fixed: 0 = not pro rata); this year gets them too.
+            months={Array.from({ length: now.getMonth() + 1 }, (_, m) => (m === now.getMonth() ? byCategory.map((e) => ({ ...e, fixed: 0 })) : spendByCategory(data, new Date(now.getFullYear(), m, 1))))}
             years={yearsWithData(data, now).map((year) => ({ year, slices: year === now.getFullYear() ? withComing(spendByCategoryYear(data, year)) : spendByCategoryYear(data, year) }))}
             currency={currency}
             now={now}

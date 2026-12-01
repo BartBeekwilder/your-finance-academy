@@ -51,7 +51,7 @@ export default function NetWorthCard({
   /** The dashboard on Year: the path runs over the year (Bart, 20 Nov). */
   year?: { start: number; finished: number[]; rest: number };
 }) {
-  const [split, setSplit] = useState(false);
+  const [split, setSplit] = useState(true); // open by default (Bart, 1 Dec)
   const now = useTickerNow();
   const d = new Date(now);
   const startOfDay = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
