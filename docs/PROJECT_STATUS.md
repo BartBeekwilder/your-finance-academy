@@ -10,6 +10,25 @@ Last updated: 2026-12-02 (Mac).
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
 
+2 Dec (evening) — Mac, iOS parity:
+- iOS branch `ios-parity-dec02` (from fixes-nov28, PUSHED, 100 tests green,
+  backup branch backup/before-ios-parity-dec02). Ported from the web:
+  earned-today tile removed; check-in rows open the editor; Accounts sheet
+  (edit name/kind; remove only without bookings, not the default — iOS
+  nullify would move bookings); net mortgage tiles + "This is my net amount"
+  (and VaultSync now keeps tax_refund_monthly / comparable_rent); live fixed
+  costs in the expense tiles + upcoming fixed in the donut; dashed forecast
+  line to month end; known extras (Income/Expenses, in the forecast);
+  payday tile on Liquidity; subscription radar + price-change notice; tax
+  return page (new section after Insurance). All 16 languages.
+- Also fixed: a remembered `-skipPaywall` (dev) skipped RevenueCat configure
+  and identify() crashed on demo — sdkReady now checks Purchases.isConfigured.
+- OPEN iOS gap: `Transaction.repays` (web migration 0018) doesn't exist on
+  iOS — extra loan repayments count as spending there and an edit on iOS
+  drops the link. Next to port. Then merge into the TestFlight line.
+- MoneyModelView.swift has an uncommitted `-go <file>` debug hold (screen
+  recordings) — not mine to commit; check with Bart.
+
 2 Dec — Mac:
 - LIVE (main = a239ec6, cherry-picked from web-app WITHOUT the 1 Dec sources /
   App Store-badge work, which is still only on web-app): Loans: original
