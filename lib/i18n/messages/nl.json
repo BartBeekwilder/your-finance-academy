@@ -2525,5 +2525,13 @@
  "before your salary": "voor je salaris",
  "salary": "salaris",
  "Expected month end": "Verwacht einde maand",
- "Now, live": "Nu, live"
+ "Now, live": "Nu, live",
+ "(estimated)": "(geschat)",
+ "{n} payments made": "{n} termijnen betaald",
+ "{repaid} of {original} paid off": "{repaid} van {original} afgelost",
+ "Monthly payments made so far": "Maandelijkse termijnen tot nu toe betaald",
+ "Original amount": "Oorspronkelijk bedrag",
+ "Payment {n} of {total}": "Termijn {n} van {total}",
+ "Payments made": "Termijnen al betaald",
+ "Worked out from the original amount — fill it in if you know it": "Uitgerekend met het oorspronkelijke bedrag — vul het in als je het weet"
 }

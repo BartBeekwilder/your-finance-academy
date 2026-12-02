@@ -7,7 +7,7 @@ import { useFinance } from "@/components/finance/FinanceProvider";
 import Sheet from "@/components/finance/Sheet";
 import { live, num } from "@/lib/finance/calc";
 import { money, monthYear, shortMonthYear } from "@/lib/finance/format";
-import { liveLoans, loanAt, loanSchedule, payoff } from "@/lib/finance/loans";
+import { liveLoans, loanAt, loanSchedule, payoff, termsBefore, termsOf } from "@/lib/finance/loans";
 import type { Loan, LoanKind } from "@/lib/finance/types";
 import { intlLocale, t } from "@/lib/i18n";
 import { WithYAxis } from "@/components/finance/YAxis";
@@ -32,7 +32,7 @@ export default function LoansPage() {
   const balanceDebts = balanceDebtsOf(data, now);
   const [error, setError] = useState<string | null>(null);
 
-  const rows = loans.map((l) => ({ l, at: loanAt(l, now), end: payoff(l, now) }));
+  const rows = loans.map((l) => ({ l, at: loanAt(l, now), end: payoff(l, now), terms: termsOf(l, now) }));
   const owed = rows.reduce((s, r) => s + r.at.balance, 0);
   const monthly = rows.filter((r) => r.at.balance > 0.005).reduce((s, r) => s + num(r.l.monthly), 0);
   const interestLeft = rows.reduce((s, r) => s + (r.end?.interestLeft ?? 0), 0);
@@ -120,9 +120,12 @@ export default function LoansPage() {
           <DebtChart loans={loans} now={now} currency={currency} />
 
           <div className="pf-loan-grid">
-            {rows.map(({ l, at, end }, i) => {
+            {rows.map(({ l, at, end, terms }, i) => {
               const S = LOAN_STYLE[l.kind];
-              const start = num(l.balance);
+              // Progress from what was borrowed when that's known (else from
+              // the stand, which starts again at every edit).
+              const original = num(l.original);
+              const start = original > at.balance ? original : num(l.balance);
               const paidShare = start > 0 ? Math.min(Math.max(1 - at.balance / start, 0), 1) : 1;
               return (
                 <button key={l.id} type="button" className="pf-card pf-loan-card pf-tap" style={{ ["--c" as string]: S.color, animationDelay: `${i * 0.05}s` }} onClick={() => setEditing({ row: l })}>
@@ -135,6 +138,12 @@ export default function LoansPage() {
                   </span>
                   <span className="pf-rounded pf-loan-left">{money(at.balance, currency)}</span>
                   <span className="pf-loan-track"><span style={{ transform: `scaleX(${paidShare})` }} /></span>
+                  {(original > at.balance || terms) && (
+                    <span className="pf-loan-meta pf-loan-progress">
+                      {original > at.balance && <span>{t("{repaid} of {original} paid off", { repaid: money(original - at.balance, currency), original: money(original, currency) })}</span>}
+                      {terms && <span>{termsLabel(terms)}</span>}
+                    </span>
+                  )}
                   <span className="pf-loan-meta">
                     {t("{pct}% paid off", { pct: Math.round(paidShare * 100) })} · {t("{amount} a month", { amount: money(num(l.monthly), currency) })} · {num(l.rate).toLocaleString(intlLocale(), { maximumFractionDigits: 2 })}%
                   </span>
@@ -190,6 +199,16 @@ export default function LoansPage() {
       </Sheet>
     </div>
   );
+}
+
+/** "Payment 42 of 420", "42 payments made", with "(estimated)" when worked
+ *  out from the original amount. */
+function termsLabel(x: { paid: number; total: number | null; estimated: boolean }) {
+  const fmt = (v: number) => v.toLocaleString(intlLocale());
+  const s = x.total != null
+    ? t("Payment {n} of {total}", { n: fmt(Math.min(x.paid, x.total)), total: fmt(x.total) })
+    : t("{n} payments made", { n: fmt(x.paid) });
+  return x.estimated ? `${s} ${t("(estimated)")}` : s;
 }
 
 function Figure({ label, value, big }: { label: string; value: string; big?: boolean }) {
@@ -299,14 +318,21 @@ function LoanForm({ row, from, now, currency, next, onSave, onCancel, onDelete }
   const [balance, setBalance] = useState(row ? String(left) : from ? from.value.toFixed(2) : "");
   const [rate, setRate] = useState(row ? String(num(row.rate)) : "");
   const [monthly, setMonthly] = useState(row ? String(num(row.monthly)) : "");
+  const [original, setOriginal] = useState(row && num(row.original) > 0 ? String(num(row.original)) : "");
+  // Payments made: what was entered, carried on to today (an estimate stays
+  // empty, so it keeps following the amounts).
+  const [paid, setPaid] = useState(row && row.terms_paid != null ? String(termsOf(row, now)?.paid ?? "") : "");
   const [book, setBook] = useState(!row);
   const [confirm, setConfirm] = useState(false);
   const n = (s: string) => Number(s.replace(/\s/g, "").replace(/\.(?=\d{3}(\D|$))/g, "").replace(",", ".")) || 0;
   const today = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
   // Saving takes today's stand: what's left now, from here on at this rate
   // and payment.
-  const draft: Draft = { id: row?.id, kind, name: name.trim(), balance: n(balance).toFixed(2), rate: n(rate).toFixed(2), monthly: n(monthly).toFixed(2), start_date: today, sort_order: row?.sort_order ?? next };
+  const draft: Draft = { id: row?.id, kind, name: name.trim(), balance: n(balance).toFixed(2), rate: n(rate).toFixed(2), monthly: n(monthly).toFixed(2), start_date: today, sort_order: row?.sort_order ?? next,
+    original: n(original) > 0 ? n(original).toFixed(2) : null, terms_paid: paid.trim() ? Math.max(0, Math.round(n(paid))) : null };
   const end = payoff(draft, now);
+  const guess = termsBefore(draft);
+  const terms = termsOf(draft, now);
   return (
     <form style={{ display: "grid", gap: 14 }} onSubmit={(e) => { e.preventDefault(); onSave(draft, book); }}>
       <div className="pf-ins-kinds">
@@ -320,13 +346,23 @@ function LoanForm({ row, from, now, currency, next, onSave, onCancel, onDelete }
         })}
       </div>
       <label className="pf-field">{t("Name")}<input className="pf-input" value={name} placeholder={t(LOAN_STYLE[kind].label)} onChange={(e) => setName(e.target.value)} /></label>
-      <label className="pf-field">{t("Left now")}<input className="pf-input" inputMode="decimal" placeholder={money(0, currency)} value={balance} onChange={(e) => setBalance(e.target.value)} required /></label>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
+        <label className="pf-field">{t("Original amount")}<input className="pf-input" inputMode="decimal" placeholder={t("Optional")} value={original} onChange={(e) => setOriginal(e.target.value)} /></label>
+        <label className="pf-field">{t("Left now")}<input className="pf-input" inputMode="decimal" placeholder={money(0, currency)} value={balance} onChange={(e) => setBalance(e.target.value)} required /></label>
+      </div>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
         <label className="pf-field">{t("Interest rate (%)")}<input className="pf-input" inputMode="decimal" placeholder="0" value={rate} onChange={(e) => setRate(e.target.value)} /></label>
         <label className="pf-field">{t("Monthly payment")}<input className="pf-input" inputMode="decimal" placeholder={money(0, currency)} value={monthly} onChange={(e) => setMonthly(e.target.value)} /></label>
       </div>
+      <label className="pf-field">{t("Payments made")}
+        <input className="pf-input" inputMode="numeric" placeholder={guess != null ? `≈ ${guess.toLocaleString(intlLocale())}` : t("Optional")} value={paid} onChange={(e) => setPaid(e.target.value)} />
+        <small style={{ color: "var(--pf-ink-3)", fontSize: "0.75rem" }}>
+          {guess != null && !paid.trim() ? t("Worked out from the original amount — fill it in if you know it") : t("Monthly payments made so far")}
+        </small>
+      </label>
       {n(balance) > 0 && (
-        <p key={`${end?.months}-${n(monthly)}`} className="pf-readout pf-loan-preview" data-warn={!end ? true : undefined}>
+        <p key={`${end?.months}-${n(monthly)}-${terms?.paid}`} className="pf-readout pf-loan-preview" data-warn={!end ? true : undefined}>
+          {terms && <>{termsLabel(terms)}<br /></>}
           {end
             ? t("Paid off in {month} · {amount} interest to go", { month: monthYear(end.date), amount: money(end.interestLeft, currency) })
             : n(monthly) > 0

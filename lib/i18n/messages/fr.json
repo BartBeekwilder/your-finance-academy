@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "Est-ce que je tiens jusqu'au jour de paie ?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "Le relevé annuel de ton employeur (jaaropgaaf) indique le salaire brut et l'impôt déjà retenu ; l'administration fiscale les remplit généralement pour toi.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "Le relevé annuel de ton employeur indique le salaire brut et l'impôt déjà retenu.",
- "Your salary isn't in yet — expected today": "Ton salaire n'est pas encore arrivé — attendu aujourd'hui"
+ "Your salary isn't in yet — expected today": "Ton salaire n'est pas encore arrivé — attendu aujourd'hui",
+ "(estimated)": "(estimé)",
+ "{n} payments made": "{n} échéances payées",
+ "{repaid} of {original} paid off": "{repaid} sur {original} remboursés",
+ "Monthly payments made so far": "Mensualités payées jusqu'ici",
+ "Original amount": "Montant initial",
+ "Payment {n} of {total}": "Échéance {n} sur {total}",
+ "Payments made": "Échéances déjà payées",
+ "Worked out from the original amount — fill it in if you know it": "Calculé à partir du montant initial — indique-le si tu le connais"
 }

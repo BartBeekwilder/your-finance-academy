@@ -3987,6 +3987,7 @@ html[data-pf-motion="light"] *::after {
 [dir="rtl"] .pf-loan-track span { transform-origin: right center; }
 .pf-loan-meta { font-size: 0.78rem; color: var(--pf-ink-2); }
 .pf-loan-meta[data-warn], .pf-loan-preview[data-warn] { color: var(--pf-orange, #ff9f0a); }
+.pf-loan-progress { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; color: var(--pf-ink); font-variant-numeric: tabular-nums; }
 .pf-loan-preview { margin: -4px 0 0; font-size: 0.82rem; color: var(--pf-green); }
 .pf-loan-book {
   display: flex;
@@ -5686,7 +5687,11 @@ span.pf-cmp-chip { cursor: default; }
 .pf-ck-accts .pf-ck-yes { justify-self: start; margin-top: 4px; }
 /* The latest bookings under the count: date, name, amount; new since the last check-in stand out. */
 .pf-ck-recent { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 2px; font-size: 0.86rem; max-height: 14.5rem; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
-.pf-ck-recent li { display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 7px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.62); animation: pf-fade-up 0.35s ease-out both; }
+.pf-ck-recent li { border-radius: 10px; background: rgba(255, 255, 255, 0.04); color: rgba(255, 255, 255, 0.62); animation: pf-fade-up 0.35s ease-out both; transition: background 0.18s, transform 0.18s cubic-bezier(.2,.8,.2,1); }
+.pf-ck-recent-row { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 6.2rem minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 7px 12px; border-radius: inherit; cursor: pointer; }
+.pf-ck-recent-row:focus-visible { outline: 2px solid rgba(255, 255, 255, 0.6); outline-offset: -2px; }
+.pf-ck-recent li:hover { background: rgba(255, 255, 255, 0.14); transform: translateX(2px); }
+.pf-ck-recent li:active { transform: scale(0.985); }
 .pf-ck-recent li:nth-child(2) { animation-delay: 40ms; } .pf-ck-recent li:nth-child(3) { animation-delay: 80ms; } .pf-ck-recent li:nth-child(4) { animation-delay: 120ms; } .pf-ck-recent li:nth-child(5) { animation-delay: 160ms; }
 .pf-ck-recent li[data-new="true"] { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .pf-ck-recent-date { font-size: 0.78rem; white-space: nowrap; }

@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "Liệu có đủ đến ngày lương?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "Bảng tổng kết năm của nơi làm việc (jaaropgaaf) có lương gộp và thuế đã khấu trừ; cơ quan thuế thường điền sẵn cho bạn.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "Bảng tổng kết năm của nơi làm việc có lương gộp và thuế đã khấu trừ.",
- "Your salary isn't in yet — expected today": "Lương chưa về — dự kiến hôm nay"
+ "Your salary isn't in yet — expected today": "Lương chưa về — dự kiến hôm nay",
+ "(estimated)": "(ước tính)",
+ "{n} payments made": "Đã trả {n} kỳ",
+ "{repaid} of {original} paid off": "Đã trả {repaid} trên {original}",
+ "Monthly payments made so far": "Số kỳ hằng tháng đã trả đến nay",
+ "Original amount": "Số tiền ban đầu",
+ "Payment {n} of {total}": "Kỳ {n} trên {total}",
+ "Payments made": "Số kỳ đã trả",
+ "Worked out from the original amount — fill it in if you know it": "Tính từ số tiền ban đầu — hãy điền nếu bạn biết"
 }

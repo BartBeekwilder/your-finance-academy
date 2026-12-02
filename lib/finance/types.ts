@@ -194,6 +194,14 @@ export type Loan = Synced & {
   monthly: Money;
   start_date: string;
   sort_order: number;
+  /** What was borrowed at the very start (Bart, 2 Dec: "hoeveel het was");
+   *  null = not known. Only for showing progress — the maths runs from the
+   *  stand (`balance` on `start_date`). */
+  original?: Money | null;
+  /** Payments already made on `start_date` (the ones since count on top);
+   *  null = not entered — estimated from `original` when it's there
+   *  (loans.ts termsOf). */
+  terms_paid?: number | null;
 };
 
 /** A home or other property (real-estate module). */

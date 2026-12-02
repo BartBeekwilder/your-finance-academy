@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "¿Llego al día de cobro?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "El certificado anual de tu empleador (jaaropgaaf) tiene el sueldo bruto y las retenciones; Hacienda suele rellenarlos por ti.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "El certificado anual de tu empleador tiene el sueldo bruto y las retenciones.",
- "Your salary isn't in yet — expected today": "Tu sueldo aún no ha llegado: se espera hoy"
+ "Your salary isn't in yet — expected today": "Tu sueldo aún no ha llegado: se espera hoy",
+ "(estimated)": "(estimado)",
+ "{n} payments made": "{n} cuotas pagadas",
+ "{repaid} of {original} paid off": "{repaid} de {original} amortizado",
+ "Monthly payments made so far": "Cuotas mensuales pagadas hasta ahora",
+ "Original amount": "Importe original",
+ "Payment {n} of {total}": "Cuota {n} de {total}",
+ "Payments made": "Cuotas ya pagadas",
+ "Worked out from the original amount — fill it in if you know it": "Calculado a partir del importe original — rellénalo si lo sabes"
 }

@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "क्या वेतन-दिवस तक चलेगा?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "नियोक्ता के वार्षिक विवरण (jaaropgaaf) में सकल वेतन और काटा गया टैक्स होता है; कर विभाग आमतौर पर इन्हें आपके लिए भर देता है।",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "नियोक्ता के वार्षिक विवरण में सकल वेतन और काटा गया टैक्स होता है।",
- "Your salary isn't in yet — expected today": "आपका वेतन अभी नहीं आया — आज अपेक्षित"
+ "Your salary isn't in yet — expected today": "आपका वेतन अभी नहीं आया — आज अपेक्षित",
+ "(estimated)": "(अनुमानित)",
+ "{n} payments made": "{n} किस्तें चुकाईं",
+ "{repaid} of {original} paid off": "{original} में से {repaid} चुकाया",
+ "Monthly payments made so far": "अब तक चुकाई गई मासिक किस्तें",
+ "Original amount": "मूल राशि",
+ "Payment {n} of {total}": "किस्त {n} / {total}",
+ "Payments made": "चुकाई गई किस्तें",
+ "Worked out from the original amount — fill it in if you know it": "मूल राशि से गणना की गई — पता हो तो भरें"
 }
