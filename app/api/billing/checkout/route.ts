@@ -30,7 +30,7 @@ export async function POST(req: Request) {
       client_reference_id: user.id,
       line_items: [{ price: price.id, quantity: 1 }],
       managed_payments: { enabled: true },
-      subscription_data: { ...(trialUsed ? {} : { trial_period_days: TRIAL_DAYS }), metadata: { app_user_id: user.id } },
+      subscription_data: { ...(trialUsed ? {} : { trial_period_days: TRIAL_DAYS }), metadata: { app_user_id: user.id, ...(user.source ? { source: user.source } : {}) } },
       success_url: `${origin}/app/settings?billing=success&session_id={CHECKOUT_SESSION_ID}#subscription`,
       cancel_url: `${origin}/app/settings?billing=cancel#subscription`,
       locale: "auto",

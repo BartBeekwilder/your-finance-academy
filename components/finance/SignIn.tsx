@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { guessCurrency } from "@/lib/finance/currencies";
 import { getSupabase } from "@/lib/supabase";
 import BrandMark from "./BrandMark";
+import { readSource } from "@/lib/finance/source";
 import LanguagePicker from "./LanguagePicker";
 
 // Sign-in for the web app — same options as iOS:
@@ -90,7 +91,7 @@ export default function SignIn({ onDemo, onLocal, onLocalNew }: { /** Omitted: n
         await run(() => supabase.auth.signInWithPassword({ email: mail, password }));
         break;
       case "signup":
-        if (await run(() => supabase.auth.signUp({ email: mail, password, options: { data: { invite: invite.trim().toUpperCase() } } }))) {
+        if (await run(() => supabase.auth.signUp({ email: mail, password, options: { data: { invite: invite.trim().toUpperCase(), ...(readSource() ? { source: readSource() } : {}) } } }))) {
           go({ kind: "verify", email: mail, type: "signup" });
           setNote(t("We emailed you an 8-digit code to confirm your address."));
         }

@@ -4,11 +4,63 @@ Read this first on any computer. It says where the project stands, how to
 run it, and what's next. Keep it up to date at the end of every session
 (Claude: update this file and commit it before finishing).
 
-Last updated: 2026-11-28 (Mac).
+Last updated: 2026-12-02 (Mac).
 
 ## >>> START HERE (Bart: "zeg waar we gebleven waren") <<<
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
+
+2 Dec — Mac:
+- LIVE (main = a239ec6, cherry-picked from web-app WITHOUT the 1 Dec sources /
+  App Store-badge work, which is still only on web-app): Loans: original
+  amount + payments made (`Loan.original`, `Loan.terms_paid`; empty =
+  estimated from the original by annuity maths, loans.ts termsBefore/termsOf),
+  cards show "€ X of € Y paid off" and "Payment n of N (estimated)", bar from
+  the original amount. Check-in ("Boeken bijwerken"): tap a booking → the
+  shared transaction editor (edit / delete). /updates 2 Dec (17 languages).
+- iOS (fixes-nov28 cdcd924, pushed, tests green, NOT yet looked at in the
+  simulator): the same loan fields + Loans.maxMonths 1200 (was 600 — a long
+  DUO loan showed "never paid off") and the debt chart up to 100 years.
+  Check-in edit is web-only for now (on the port list, Notes p5570).
+- New CLAUDE.md in both repos (commands + architecture); it no longer loads
+  this whole file — read START HERE.
+- Mac: podcast summaries skill (~/.claude/skills/podcast-samenvatting) →
+  iCloud Drive/Podcasts/Bibliotheek.html; pinned "Podcasts" session.
+
+1 Dec — Windows (Bart waits for App Store approval, then wants to promote):
+- LIVE (main = 478baee): payday tile moved to Liquidity (Month, all open;
+  PaydayTile.tsx); dashboard has NO "Vandaag verdiend" tile any more and the
+  liquidity tile opens with Totaal · Arbeid · Beleggingen; Spending by
+  category (cards + donut) counts fixed costs like the mortgage LIVE —
+  spread over the month, used up so far (Bart: "dat is het hele idee";
+  NOT in full); Income vs spent (Year): dotted lines to the expected month
+  end, dots = live now. /updates entry 1 Dec (17 languages).
+- On web-app, NOT live (8796499) — Bart asked for 1 + 2 of the promo list:
+  1. Source per account (lib/finance/source.ts + homepage head script):
+     ?ref= / utm_source / referring site, kept 90 days (key pf-source),
+     saved as user metadata "source" at sign-up (also after Sign in with
+     Apple), copied onto the Stripe subscription metadata. How-to + SQL:
+     docs/sources.md. Use ?ref=tiktok etc. in every promotion.
+  2. App Store badges (hero, phone section, closing CTA) + Smart App Banner
+     behind a switch, OFF: homepage PF_APP_STORE.live in
+     public/home/index.html; /app via Vercel env NEXT_PUBLIC_PF_APP_STORE=on.
+     App id 6832963643. Badge = Apple's own image (tools.applemarketingtools
+     .com, blocked on the work laptop → our own fallback button shows there).
+  ON THE MAC FIRST (Bart, 1 Dec: "doe dat maar op de Mac" — he OKs the
+  download): get Apple's OFFICIAL "Download on the App Store" badge (black
+  SVG, one per language) from https://tools.applemarketingtools.com into
+  public/home/img/badges/<lang>.svg, and point the badge script in
+  public/home/index.html at those files instead of the hotlink (keep the
+  fallback button). What Bart saw on Windows was only our fallback button.
+  To do: ask Bart's OK to push to main; flip both switches on approval day.
+  Privacy page: Bart (2 Dec) — no need to mention "how you found us".
+- Rest of the promo list (not started): 3. translate the 1 Dec texts (only
+  nl now; 15 languages show English), 4. Month Wrapped share card,
+  5. homepage section "Nieuw: de app" with iPhone screenshots.
+- Bart himself: ANTHROPIC_API_KEY (Read with AI) expires 10 Dec — new key
+  in Vercel; Supabase Pro at the first paying customer; try delete-account.
+- iOS still needs today's web changes (payday on Liquidity, fixed costs
+  live per category, forecast lines, no earned-today tile, split open).
 
 28 Nov — fixes after testing at Bart's mother's (web branch `fixes-nov28`,
 iOS branch `fixes-nov28`; NOT pushed, NOT live — Bart decides):

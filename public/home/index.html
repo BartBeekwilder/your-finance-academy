@@ -1,6 +1,27 @@
 <!doctype html>
 <html lang="nl">
 <head>
+<script>
+  // App Store switch (Bart, 1 Dec): set live to true once Apple has approved the
+  // app — it turns on the Smart App Banner on iPhone and the App Store badges.
+  window.PF_APP_STORE = { live: false, id: "6832963643" };
+  if (window.PF_APP_STORE.live) document.write('<meta name="apple-itunes-app" content="app-id=' + window.PF_APP_STORE.id + '">');
+  // Where visitors come from (same as lib/finance/source.ts, key pf-source):
+  // a link code (?ref= or utm_source) or the referring site, kept 90 days on
+  // this device; the app saves it with a new account.
+  (function () {
+    try {
+      var clean = function (v) { v = String(v || '').trim().toLowerCase().replace(/[^a-z0-9._-]/g, '').slice(0, 40); return v || undefined; };
+      var kept = JSON.parse(localStorage.getItem('pf-source') || 'null');
+      if (kept && (!kept.ref || Date.now() - new Date(kept.at).getTime() > 90 * 864e5)) kept = null;
+      var q = new URLSearchParams(location.search), ref = clean(q.get('ref')) || clean(q.get('utm_source'));
+      if (kept && (!ref || kept.ref === ref)) return;
+      var host;
+      try { var h = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; if (h && !/yourfinanceacademy\.com$/.test(h) && h !== 'localhost') host = clean(h); } catch (e) {}
+      localStorage.setItem('pf-source', JSON.stringify({ ref: ref || host || 'direct', campaign: clean(q.get('utm_campaign')), medium: clean(q.get('utm_medium')), referrer: host, landing: location.pathname.slice(0, 60), at: new Date().toISOString().slice(0, 10) }));
+    } catch (e) {}
+  })();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Personal Finance · je hele financiële leven, live</title>
@@ -427,6 +448,12 @@
   .ctas--center { justify-content: center; }
   .ctas__alt { color: var(--c-ink-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: oklch(70% 0 0 / 0.4); font-weight: 500; }
   .ctas__alt:hover { color: var(--c-ink); }
+  .appstore { display: inline-flex; align-items: center; line-height: 0; border-radius: 10px; }
+  .appstore[hidden] { display: none; }
+  .appstore img { height: 48px; width: auto; display: block; }
+  .appstore__fb { display: none; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 10px; background: #000; color: #fff; font: 600 15px/1 var(--sans, system-ui); box-shadow: 0 0 0 1px oklch(70% 0 0 / 0.35) inset; }
+  .appstore--fb img { display: none; }
+  .appstore--fb .appstore__fb { display: inline-flex; }
   .ctas__note { font: 400 12px var(--mono); color: var(--c-muted); }
   .pb { max-width: 1440px; margin: 0 auto; padding: clamp(70px, 12vh, 140px) var(--g); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(32px, 5vw, 80px); align-items: center; }
   .pb__eyebrow { display: inline-flex; align-items: center; gap: 8px; font: 500 12px var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: #4ade80; padding: 6px 12px; border-radius: 999px; background: oklch(35% 0.08 150 / 0.35); box-shadow: inset 0 0 0 1px oklch(70% 0.14 150 / 0.45); }
@@ -547,7 +574,7 @@
     <div class="hero__col">
       <h1 id="h1">Je hele financiële leven, live.</h1>
       <p class="hero__sub">Je <span class="chip chip--edit" style="--c:#30d158" data-edit="pay" role="button" tabindex="0" title="Tik om je eigen bedrag in te vullen">loon tot nu <b id="subPay">€ 0,00</b><svg class="pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 2.3a1.6 1.6 0 0 1 2.3 2.3l-8 8-3.1.8.8-3.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>, je <span class="chip chip--edit" style="--c:#ffb547" data-edit="inv" role="button" tabindex="0" title="Tik om je eigen bedrag in te vullen">beleggingen <b id="subBtc">€ 45.000</b><svg class="pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 2.3a1.6 1.6 0 0 1 2.3 2.3l-8 8-3.1.8.8-3.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> en je <span class="chip chip--edit" style="--c:#5b8def" data-edit="home" role="button" tabindex="0" title="Tik om je eigen bedrag in te vullen">huis <b id="subHome">€ 425.000</b><svg class="pen" viewBox="0 0 16 16" aria-hidden="true"><path d="M11.3 2.3a1.6 1.6 0 0 1 2.3 2.3l-8 8-3.1.8.8-3.1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span> in één balans die <em>elke seconde</em> bijwerkt.</p>
-      <div class="ctas"><a class="btn btn--lg" href="/app?trial=1">Probeer nu gratis!<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+      <div class="ctas"><a class="btn btn--lg" href="/app?trial=1">Probeer nu gratis!<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="appstore" data-appstore hidden href="#" rel="noopener"><img alt="App Store" height="48"><span class="appstore__fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App Store</span></a></div>
       <span class="ctas__note">7 dagen gratis · daarna opzeggen wanneer je wilt</span>
     <div class="console" aria-label="Live voorbeeld">
       <header><span><i class="pulse"></i>LIVE · voorbeeld</span><span id="day">dag 0</span></header>
@@ -804,7 +831,7 @@
       <span class="phone__home" aria-hidden="true"></span>
       <span class="phone__nudge" id="phoneNudge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span>
     </div>
-    <div class="phone__copy"><h2>Altijd bij je.</h2><p>Dezelfde cijfers op je telefoon, je iPad en het web. Altijd bij, altijd gelijk.</p><a class="btn btn--lg" href="/app?trial=1">Probeer nu gratis!<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="phone__copy"><h2>Altijd bij je.</h2><p>Dezelfde cijfers op je telefoon, je iPad en het web. Altijd bij, altijd gelijk.</p><a class="btn btn--lg" href="/app?trial=1">Probeer nu gratis!<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="appstore" data-appstore hidden href="#" rel="noopener"><img alt="App Store" height="48"><span class="appstore__fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App Store</span></a></div>
   </section>
   <!-- The app pays for itself: Premium against what it helps you find. -->
   <section class="pb" id="terugverdiend">
@@ -850,13 +877,28 @@
   <section class="final" id="probeer">
     <h2>Klaar om het zelf te zien?</h2>
     <p>7 dagen gratis · daarna opzeggen wanneer je wilt</p>
-    <div class="ctas ctas--center"><a class="btn btn--lg" href="/app?trial=1">Probeer nu gratis!<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
+    <div class="ctas ctas--center"><a class="btn btn--lg" href="/app?trial=1">Probeer nu gratis!<span class="arr" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="appstore" data-appstore hidden href="#" rel="noopener"><img alt="App Store" height="48"><span class="appstore__fb"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg>App Store</span></a></div>
   </section>
   <footer class="foot"><span translate="no">The Personal Finance Dashboard by YourFinanceAcademy.com · © 2026 Your Finance Academy (YFA)</span><span class="foot__links"><a href="/updates">Updates</a><a href="/terms">Voorwaarden</a><a href="/privacy">Privacy</a></span></footer>
 </main>
 
 <script src="/home/i18n.js"></script>
 <script src="/home/shared.js"></script>
+<script>
+  // App Store badges: Apple's own badge in the page language; our own button
+  // if it doesn't load. Only once PF_APP_STORE.live is true.
+  (function () {
+    var a = window.PF_APP_STORE; if (!a || !a.live) return;
+    var loc = { 'zh-Hans': 'zh-cn', ar: 'ar-sa', hi: 'hi-in', ja: 'ja-jp', ko: 'ko-kr', vi: 'vi-vn', id: 'id-id', en: 'en-us', 'pt-BR': 'pt-br' }[window.PF_LANG] || ((window.PF_LANG || 'en') + '-' + (window.PF_LANG || 'us')).toLowerCase();
+    document.querySelectorAll('[data-appstore]').forEach(function (el) {
+      el.href = 'https://apps.apple.com/app/id' + a.id;
+      var img = el.querySelector('img');
+      img.onerror = function () { el.classList.add('appstore--fb'); };
+      img.src = 'https://tools.applemarketingtools.com/api/badges/download-on-the-app-store/black/' + loc;
+      el.hidden = false;
+    });
+  })();
+</script>
 <script>
 /* Book an income or expense into the iPad's live demo: the app takes it from the message. */
 (function () {
