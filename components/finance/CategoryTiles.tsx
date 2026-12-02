@@ -11,6 +11,7 @@ import { money } from "@/lib/finance/format";
 import type { FinanceData } from "@/lib/finance/types";
 import type { PastYear } from "@/lib/finance/pastYear";
 import CategoryIcon from "./CategoryIcon";
+import { useMonthFraction } from "./charts";
 import type { Mode } from "./LiveTiles";
 
 // The Expenses page's category tiles: "All" and one tile per category with
@@ -34,11 +35,45 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
   // Net (Bart, 25 Nov): the mortgage tile less the tax refund booked in the
   // period — they cancel out — and that refund out of the income too.
   const refund = past ? 0 : Array.from({ length: mode === "month" ? 1 : now.getMonth() + 1 }, (_, m) => mortgageMonth(data, mode === "month" ? month : new Date(now.getFullYear(), m, 1))?.refundBooked ?? 0).reduce((a, b) => a + b, 0);
-  const mortgageTop = raw.find((r) => isMortgageName(r.category.name))?.category.id;
+  // Fixed costs live (Bart, 2 Dec — like the dashboard since 1 Dec): while
+  // the period runs through today, this month's fixed costs (paid, booked
+  // for later and still to come) count for the part of the month that has
+  // passed, ticking; the month's full amount is a side note under the tile.
+  const today0 = new Date();
+  const runsToday0 = !past && (mode === "month"
+    ? month.getFullYear() === today0.getFullYear() && month.getMonth() === today0.getMonth()
+    : now.getFullYear() === today0.getFullYear());
+  const thisMonth = new Date(today0.getFullYear(), today0.getMonth(), 1);
+  const topOf = new Map(data.categories.map((c) => [c.id, c.parent_id ?? c.id]));
+  const fixedMonth = new Map<string, number>(), bookedNow = new Map<string, number>();
+  if (runsToday0) {
+    for (const { tx } of fixedCostsOf(data, thisMonth, today0).rows) {
+      const top = tx.category_id ? (topOf.get(tx.category_id) ?? tx.category_id) : "";
+      if (top) fixedMonth.set(top, (fixedMonth.get(top) ?? 0) + num(tx.amount));
+    }
+    for (const x of live(data.transactions)) {
+      const d = new Date(x.date);
+      if (x.type !== "expense" || !x.is_fixed_expense || x.spread_of || !x.category_id || d.getFullYear() !== thisMonth.getFullYear() || d.getMonth() !== thisMonth.getMonth()) continue;
+      const top = topOf.get(x.category_id) ?? x.category_id;
+      bookedNow.set(top, (bookedNow.get(top) ?? 0) + num(x.amount));
+    }
+  }
+  const fraction = useMonthFraction(today0, fixedMonth.size > 0, 1000);
+  /** What the tile shows instead of the booked fixed costs of this month. */
+  const spreadDelta = (id: string) => (fixedMonth.get(id) ?? 0) * fraction - (bookedNow.get(id) ?? 0);
+  const withUpcoming = [...raw];
+  for (const id of fixedMonth.keys()) {
+    if (withUpcoming.some((r) => r.category.id === id)) continue;
+    const c = data.categories.find((x) => x.id === id && !x.deleted_at);
+    if (c) withUpcoming.push({ category: c, spent: 0 });
+  }
+  const mortgageTop = withUpcoming.find((r) => isMortgageName(r.category.name))?.category.id;
   const [netView, setNetView] = useState(() => { try { return localStorage.getItem("pf-net-refund") === "1"; } catch { return false; } });
   const net = netView && refund > 0 && !!mortgageTop;
-  const cut = (id: string, v: number) => (net && id === mortgageTop ? Math.max(v - refund, 0) : v);
-  const rows = raw.map((r) => ({ ...r, spent: cut(r.category.id, r.spent) }));
+  // Net of the refund: this month's refund goes as the month passes too.
+  const refundShown = runsToday0 && mode === "month" ? refund * fraction : refund;
+  const cut = (id: string, v: number) => (net && id === mortgageTop ? Math.max(v - refundShown, 0) : v);
+  const rows = withUpcoming.map((r) => ({ ...r, spent: cut(r.category.id, r.spent + spreadDelta(r.category.id)) }));
   const total = rows.reduce((s, r) => s + r.spent, 0);
   // What's fixed in each tile (Bart, 25 Nov): fixed costs booked in the
   // period, per top-level category (subcategories rolled in).
@@ -52,6 +87,7 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
       fixedBy.set(top, (fixedBy.get(top) ?? 0) + num(x.amount));
     }
   }
+  for (const id of new Set([...fixedMonth.keys(), ...bookedNow.keys()])) fixedBy.set(id, Math.max((fixedBy.get(id) ?? 0) + spreadDelta(id), 0));
   if (net && mortgageTop) fixedBy.set(mortgageTop, cut(mortgageTop, fixedBy.get(mortgageTop) ?? 0));
   const fixedTotal = [...fixedBy.values()].reduce((a, b) => a + b, 0);
   // The third ring (month view): the whole month's fixed costs — paid, booked
@@ -72,6 +108,13 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
   }
   const fixedLine = (fixed: number, spent: number) =>
     fixed > 0.005 ? <span className="pf-cattile-meta pf-cattile-fixed">{spent - fixed < 0.5 ? t("All fixed") : t("{amount} fixed", { amount: money(fixed, currency) })}</span> : null;
+  // The month's full fixed amount, under a tile that spreads it (month view).
+  const monthNote = (full: number) =>
+    mode === "month" && full > 0.005 ? <span className="pf-cattile-meta pf-cattile-note">{t("{amount} this month in total", { amount: money(full, currency) })}</span> : null;
+  /** The tile's amount with the rest of the month's fixed costs on top (and,
+   *  net, the whole refund off). */
+  const fullOf = (id: string, spent: number) =>
+    spent + (fixedMonth.get(id) ?? 0) * (1 - fraction) + (net && id === mortgageTop ? refundShown - refund : 0);
   // "% of income": against the month's income — this month the expected
   // income (salary + side income), since the salary may not be in yet; a
   // finished month what came in. The year: finished months + this month.
@@ -122,6 +165,7 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
         <span className="pf-cattile-bar"><span style={{ width: "100%" }} /></span>
         {ofIncome(total) && <span className="pf-cattile-meta pf-cattile-income" data-over={total > income}>{ofIncome(total)}</span>}
         {fixedLine(fixedTotal, total)}
+        {fixedMonth.size > 0 && monthNote(rows.reduce((sum, r) => sum + fullOf(r.category.id, r.spent), 0))}
       </button>
       {rows.map(({ category: c, spent }, i) => {
         const subs = cats.filter((s) => s.parent_id === c.id).length;
@@ -148,6 +192,7 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
             </span>
             {ofIncome(spent) && <span className="pf-cattile-meta pf-cattile-income" data-over={spent > income}>{ofIncome(spent)}</span>}
             {fixedLine(fixedBy.get(c.id) ?? 0, spent)}
+            {fixedMonth.has(c.id) && monthNote(fullOf(c.id, spent))}
           </button>
         );
       })}

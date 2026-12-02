@@ -2513,5 +2513,6 @@
  "Original amount": "원래 금액",
  "Payment {n} of {total}": "{total}회 중 {n}회차",
  "Payments made": "납부한 횟수",
- "Worked out from the original amount — fill it in if you know it": "원래 금액으로 계산했어요 — 알고 있다면 입력하세요"
+ "Worked out from the original amount — fill it in if you know it": "원래 금액으로 계산했어요 — 알고 있다면 입력하세요",
+ "{amount} this month in total": "이번 달 총 {amount}"
 }

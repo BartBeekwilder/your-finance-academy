@@ -2533,5 +2533,6 @@
  "Original amount": "Oorspronkelijk bedrag",
  "Payment {n} of {total}": "Termijn {n} van {total}",
  "Payments made": "Termijnen al betaald",
- "Worked out from the original amount — fill it in if you know it": "Uitgerekend met het oorspronkelijke bedrag — vul het in als je het weet"
+ "Worked out from the original amount — fill it in if you know it": "Uitgerekend met het oorspronkelijke bedrag — vul het in als je het weet",
+ "{amount} this month in total": "{amount} deze maand in totaal"
 }

@@ -2513,5 +2513,6 @@
  "Original amount": "Valor original",
  "Payment {n} of {total}": "Parcela {n} de {total}",
  "Payments made": "Parcelas já pagas",
- "Worked out from the original amount — fill it in if you know it": "Calculado a partir do valor original — preencha se souber"
+ "Worked out from the original amount — fill it in if you know it": "Calculado a partir do valor original — preencha se souber",
+ "{amount} this month in total": "{amount} no total este mês"
 }

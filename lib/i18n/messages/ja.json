@@ -2513,5 +2513,6 @@
  "Original amount": "当初の金額",
  "Payment {n} of {total}": "{total}回中{n}回目",
  "Payments made": "支払済みの回数",
- "Worked out from the original amount — fill it in if you know it": "当初の金額から計算 — わかれば入力してください"
+ "Worked out from the original amount — fill it in if you know it": "当初の金額から計算 — わかれば入力してください",
+ "{amount} this month in total": "今月の合計 {amount}"
 }
