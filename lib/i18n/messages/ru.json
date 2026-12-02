@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "Хватит ли до зарплаты?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "В годовой справке работодателя (jaaropgaaf) указаны брутто и удержанный налог; налоговая обычно заполняет их за тебя.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "В годовой справке работодателя указаны брутто и удержанный налог.",
- "Your salary isn't in yet — expected today": "Зарплата ещё не пришла — ожидается сегодня"
+ "Your salary isn't in yet — expected today": "Зарплата ещё не пришла — ожидается сегодня",
+ "(estimated)": "(оценка)",
+ "{n} payments made": "Оплачено платежей: {n}",
+ "{repaid} of {original} paid off": "Погашено {repaid} из {original}",
+ "Monthly payments made so far": "Ежемесячные платежи, внесённые до сих пор",
+ "Original amount": "Исходная сумма",
+ "Payment {n} of {total}": "Платёж {n} из {total}",
+ "Payments made": "Уже внесено платежей",
+ "Worked out from the original amount — fill it in if you know it": "Рассчитано по исходной сумме — укажи, если знаешь"
 }

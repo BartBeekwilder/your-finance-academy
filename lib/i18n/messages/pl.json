@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "Czy wystarczy do wypłaty?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "Roczne zestawienie pracodawcy (jaaropgaaf) zawiera wynagrodzenie brutto i pobrany podatek; urząd skarbowy zwykle wpisuje je za Ciebie.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "Roczne zestawienie pracodawcy zawiera wynagrodzenie brutto i pobrany podatek.",
- "Your salary isn't in yet — expected today": "Wypłaty jeszcze nie ma — spodziewana dziś"
+ "Your salary isn't in yet — expected today": "Wypłaty jeszcze nie ma — spodziewana dziś",
+ "(estimated)": "(szacunkowo)",
+ "{n} payments made": "Zapłacone raty: {n}",
+ "{repaid} of {original} paid off": "Spłacono {repaid} z {original}",
+ "Monthly payments made so far": "Dotąd zapłacone raty miesięczne",
+ "Original amount": "Pierwotna kwota",
+ "Payment {n} of {total}": "Rata {n} z {total}",
+ "Payments made": "Zapłacone raty",
+ "Worked out from the original amount — fill it in if you know it": "Obliczone z pierwotnej kwoty — wpisz, jeśli wiesz"
 }

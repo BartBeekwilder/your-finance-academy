@@ -97,6 +97,35 @@ export function payoff(loan: LoanLike, at: Date) {
   return { date: end.date, months: ahead.length, interestLeft: cents(ahead.reduce((s, m) => s + m.interest, 0)) };
 }
 
+/** Payments made before the stand, worked out from what was borrowed: the
+ *  number of monthly payments at this rate that take `original` down to the
+ *  stand (annuity maths). Null when it can't be told (no original, no
+ *  payment, nothing paid off, or a payment below the interest). */
+export function termsBefore(loan: Pick<Loan, "balance" | "rate" | "monthly"> & { original?: Loan["original"] }): number | null {
+  const P = num(loan.original), B = num(loan.balance), M = num(loan.monthly);
+  if (!(P > 0) || !(M > 0) || !(P > B)) return null;
+  const r = num(loan.rate) / 100 / 12;
+  if (r <= 0) return Math.round((P - B) / M);
+  if (M - P * r <= 0 || M - B * r <= 0) return null;
+  const n = Math.log((M - B * r) / (M - P * r)) / Math.log(1 + r);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
+}
+
+/** Which payment the loan is at: paid so far (entered, else estimated from
+ *  the original amount) and the total once the last one is made (null =
+ *  never paid off at this payment). Null when the payments made can't be
+ *  told. */
+export function termsOf(loan: LoanLike & Pick<Loan, "original" | "terms_paid">, at: Date) {
+  const entered = loan.terms_paid != null && Number.isFinite(Number(loan.terms_paid));
+  const before = entered ? Math.max(0, Math.round(Number(loan.terms_paid))) : termsBefore(loan);
+  if (before == null) return null;
+  const all = loanSchedule(loan);
+  const end = all[all.length - 1];
+  const paidOff = !!end && end.balance <= 0.005;
+  const since = Math.min(paymentsBy(loan, at), all.length);
+  return { paid: before + since, total: paidOff ? before + all.length : null, estimated: !entered };
+}
+
 /** The loans that count (not deleted), in their order, each with the extra
  *  repayments booked on it. */
 export function liveLoans(data: Pick<FinanceData, "loans" | "repayments">): (Loan & { extras: { date: Date; amount: number }[] })[] {

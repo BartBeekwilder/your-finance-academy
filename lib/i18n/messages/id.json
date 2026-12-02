@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "Cukup sampai gajian?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "Laporan tahunan pemberi kerja (jaaropgaaf) berisi gaji kotor dan pajak yang sudah dipotong; kantor pajak biasanya mengisinya untukmu.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "Laporan tahunan pemberi kerja berisi gaji kotor dan pajak yang sudah dipotong.",
- "Your salary isn't in yet — expected today": "Gajimu belum masuk — diperkirakan hari ini"
+ "Your salary isn't in yet — expected today": "Gajimu belum masuk — diperkirakan hari ini",
+ "(estimated)": "(perkiraan)",
+ "{n} payments made": "{n} cicilan dibayar",
+ "{repaid} of {original} paid off": "{repaid} dari {original} lunas",
+ "Monthly payments made so far": "Cicilan bulanan yang sudah dibayar",
+ "Original amount": "Jumlah awal",
+ "Payment {n} of {total}": "Cicilan {n} dari {total}",
+ "Payments made": "Cicilan sudah dibayar",
+ "Worked out from the original amount — fill it in if you know it": "Dihitung dari jumlah awal — isi jika kamu tahu"
 }

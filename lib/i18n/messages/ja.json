@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "給料日まで持つ？",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "勤務先の年間明細（jaaropgaaf）に総支給額と源泉徴収税があり、税務署が通常あらかじめ記入してくれます。",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "勤務先の年間明細に総支給額と源泉徴収税が記載されています。",
- "Your salary isn't in yet — expected today": "給与はまだ入っていません — 今日の予定"
+ "Your salary isn't in yet — expected today": "給与はまだ入っていません — 今日の予定",
+ "(estimated)": "（推定）",
+ "{n} payments made": "{n}回支払済み",
+ "{repaid} of {original} paid off": "{original}のうち{repaid}を返済",
+ "Monthly payments made so far": "これまでに支払った月々の返済回数",
+ "Original amount": "当初の金額",
+ "Payment {n} of {total}": "{total}回中{n}回目",
+ "Payments made": "支払済みの回数",
+ "Worked out from the original amount — fill it in if you know it": "当初の金額から計算 — わかれば入力してください"
 }

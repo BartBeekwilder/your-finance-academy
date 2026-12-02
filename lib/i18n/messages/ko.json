@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "월급날까지 버틸 수 있을까?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "회사의 연간 명세서(jaaropgaaf)에 총급여와 원천징수 세액이 있으며, 보통 세무서가 미리 채워 줍니다.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "회사의 연간 명세서에 총급여와 원천징수 세액이 있습니다.",
- "Your salary isn't in yet — expected today": "급여가 아직 들어오지 않았습니다 — 오늘 예정"
+ "Your salary isn't in yet — expected today": "급여가 아직 들어오지 않았습니다 — 오늘 예정",
+ "(estimated)": "(추정)",
+ "{n} payments made": "{n}회 납부",
+ "{repaid} of {original} paid off": "{original} 중 {repaid} 상환",
+ "Monthly payments made so far": "지금까지 낸 월 상환 횟수",
+ "Original amount": "원래 금액",
+ "Payment {n} of {total}": "{total}회 중 {n}회차",
+ "Payments made": "납부한 횟수",
+ "Worked out from the original amount — fill it in if you know it": "원래 금액으로 계산했어요 — 알고 있다면 입력하세요"
 }

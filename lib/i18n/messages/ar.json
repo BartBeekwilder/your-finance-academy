@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "هل سأصل إلى يوم الراتب؟",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "يتضمن الكشف السنوي من صاحب عملك (jaaropgaaf) الراتب الإجمالي والضريبة المقتطعة؛ وعادةً تملؤها مصلحة الضرائب لك.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "يتضمن الكشف السنوي من صاحب عملك الراتب الإجمالي والضريبة المقتطعة.",
- "Your salary isn't in yet — expected today": "لم يصل راتبك بعد — متوقع اليوم"
+ "Your salary isn't in yet — expected today": "لم يصل راتبك بعد — متوقع اليوم",
+ "(estimated)": "(تقديري)",
+ "{n} payments made": "تم دفع {n} أقساط",
+ "{repaid} of {original} paid off": "تم سداد {repaid} من {original}",
+ "Monthly payments made so far": "الأقساط الشهرية المدفوعة حتى الآن",
+ "Original amount": "المبلغ الأصلي",
+ "Payment {n} of {total}": "القسط {n} من {total}",
+ "Payments made": "الأقساط المدفوعة",
+ "Worked out from the original amount — fill it in if you know it": "محسوب من المبلغ الأصلي — أدخله إن كنت تعرفه"
 }

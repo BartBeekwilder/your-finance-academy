@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "Komme ich bis zum Zahltag?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "Die Jahresübersicht (jaaropgaaf) deines Arbeitgebers enthält Bruttolohn und einbehaltene Lohnsteuer; das Finanzamt trägt sie meist schon für dich ein.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "Die Jahresübersicht deines Arbeitgebers enthält Bruttolohn und einbehaltene Steuer.",
- "Your salary isn't in yet — expected today": "Dein Gehalt ist noch nicht da — heute erwartet"
+ "Your salary isn't in yet — expected today": "Dein Gehalt ist noch nicht da — heute erwartet",
+ "(estimated)": "(geschätzt)",
+ "{n} payments made": "{n} Raten bezahlt",
+ "{repaid} of {original} paid off": "{repaid} von {original} getilgt",
+ "Monthly payments made so far": "Bisher gezahlte Monatsraten",
+ "Original amount": "Ursprünglicher Betrag",
+ "Payment {n} of {total}": "Rate {n} von {total}",
+ "Payments made": "Bereits gezahlte Raten",
+ "Worked out from the original amount — fill it in if you know it": "Aus dem ursprünglichen Betrag berechnet — trag sie ein, wenn du sie kennst"
 }

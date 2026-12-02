@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "Maaş gününe kadar yeter mi?",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "İşvereninin yıllık dökümünde (jaaropgaaf) brüt maaş ve kesilen vergi var; vergi dairesi genelde bunları senin için doldurur.",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "İşvereninin yıllık dökümünde brüt maaş ve kesilen vergi var.",
- "Your salary isn't in yet — expected today": "Maaşın henüz yatmadı — bugün bekleniyor"
+ "Your salary isn't in yet — expected today": "Maaşın henüz yatmadı — bugün bekleniyor",
+ "(estimated)": "(tahmini)",
+ "{n} payments made": "{n} taksit ödendi",
+ "{repaid} of {original} paid off": "{original} tutarın {repaid} kadarı ödendi",
+ "Monthly payments made so far": "Şimdiye kadar ödenen aylık taksitler",
+ "Original amount": "İlk tutar",
+ "Payment {n} of {total}": "Taksit {n}/{total}",
+ "Payments made": "Ödenen taksitler",
+ "Worked out from the original amount — fill it in if you know it": "İlk tutardan hesaplandı — biliyorsan gir"
 }

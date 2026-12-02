@@ -2505,5 +2505,13 @@
  "Will I make it to payday?": "能撑到发薪日吗？",
  "Your employer's annual statement (jaaropgaaf) has the gross pay and the tax already withheld; the tax office usually fills them in for you.": "雇主的年度报表（jaaropgaaf）列有税前工资和已代扣税款；税务局通常会替你预先填好。",
  "Your employer's annual statement has the gross pay and the tax already withheld.": "雇主的年度报表列有税前工资和已代扣税款。",
- "Your salary isn't in yet — expected today": "工资还没到账——预计今天到"
+ "Your salary isn't in yet — expected today": "工资还没到账——预计今天到",
+ "(estimated)": "（估算）",
+ "{n} payments made": "已还 {n} 期",
+ "{repaid} of {original} paid off": "已还 {repaid}，共 {original}",
+ "Monthly payments made so far": "目前已还的月供期数",
+ "Original amount": "原始金额",
+ "Payment {n} of {total}": "第 {n} 期，共 {total} 期",
+ "Payments made": "已还期数",
+ "Worked out from the original amount — fill it in if you know it": "根据原始金额推算 — 如果知道请填写"
 }

@@ -9,6 +9,7 @@ import { CHECKIN_POINTS, CHECKIN_PREFIX, checkinDays, checkinState, coveredDays,
 import { POINTS } from "@/lib/finance/progress";
 import { money } from "@/lib/finance/format";
 import { parseNumber } from "@/lib/finance/amountExpr";
+import { openTransactionEditor } from "@/lib/finance/editTransaction";
 import { useTween } from "./charts";
 import InfoTip from "@/components/finance/InfoTip";
 
@@ -88,9 +89,12 @@ export default function CheckinCard({ onDone }: { onDone?: () => void }) {
       <ul className="pf-ck-recent" aria-label={type === "expense" ? t("Latest expenses") : t("Latest income")}>
         {rows.map((x) => (
           <li key={x.id} data-new={x.date.slice(0, 10) > from}>
-            <span className="pf-ck-recent-date">{shortDate(new Date(x.date))}</span>
-            <span className="pf-ck-recent-name">{x.note?.trim() || (x.category_id && catName.get(x.category_id)) || (type === "expense" ? t("Expense") : t("Income"))}</span>
-            <b className="pf-rounded">{money(num(x.amount), currency)}</b>
+            {/* Tap a booking to change or remove it (Bart, 2 Dec). */}
+            <button type="button" className="pf-ck-recent-row" title={t("Edit transaction")} onClick={(e) => openTransactionEditor(x, e.currentTarget)}>
+              <span className="pf-ck-recent-date">{shortDate(new Date(x.date))}</span>
+              <span className="pf-ck-recent-name">{x.note?.trim() || (x.category_id && catName.get(x.category_id)) || (type === "expense" ? t("Expense") : t("Income"))}</span>
+              <b className="pf-rounded">{money(num(x.amount), currency)}</b>
+            </button>
           </li>
         ))}
       </ul>
