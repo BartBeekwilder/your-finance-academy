@@ -14,7 +14,7 @@ export default function Stat({
   label: string;
   value: string;
   color?: string;
-  hint?: string;
+  hint?: ReactNode;
   progress?: { share: number; of: string };
   /** Something small beside the number (e.g. ExpectedBar). */
   side?: ReactNode;

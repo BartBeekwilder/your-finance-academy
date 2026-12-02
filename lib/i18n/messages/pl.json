@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "Rata {n} z {total}",
  "Payments made": "Zapłacone raty",
  "Worked out from the original amount — fill it in if you know it": "Obliczone z pierwotnej kwoty — wpisz, jeśli wiesz",
- "{amount} this month in total": "{amount} łącznie w tym miesiącu"
+ "{amount} this month in total": "{amount} łącznie w tym miesiącu",
+ "Booked this month (net)": "Zaksięgowane w tym miesiącu (netto)",
+ "{gross} gross less your tax refund {refund}": "{gross} brutto minus zwrot podatku {refund}",
+ "This is my net amount (after the tax refund)": "To moja kwota netto (po zwrocie podatku)"
 }

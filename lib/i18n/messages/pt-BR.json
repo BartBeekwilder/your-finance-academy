@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "Parcela {n} de {total}",
  "Payments made": "Parcelas já pagas",
  "Worked out from the original amount — fill it in if you know it": "Calculado a partir do valor original — preencha se souber",
- "{amount} this month in total": "{amount} no total este mês"
+ "{amount} this month in total": "{amount} no total este mês",
+ "Booked this month (net)": "Lançado este mês (líquido)",
+ "{gross} gross less your tax refund {refund}": "{gross} bruto menos sua restituição de imposto {refund}",
+ "This is my net amount (after the tax refund)": "É meu valor líquido (após a restituição)"
 }

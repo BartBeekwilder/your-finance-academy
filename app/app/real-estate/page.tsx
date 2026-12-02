@@ -163,9 +163,15 @@ function HomeView({
   const debt = sums.reduce((t, s) => t + s.balance, 0);
   const thisMonth = parts.map((p) => summarize(p, now, scenario(p)).thisMonth);
   // What's booked as mortgage this month against the parts (and the refund).
-  const { data } = useFinance();
+  const { data, saveProperty } = useFinance();
   const booked = mortgageMonth(data, now);
   const ownRefund = num(property.tax_refund_monthly);
+  // Booked net (Bart, 2 Dec): the payment booked less the tax refund, with
+  // no refund booked on its own — the own monthly refund explains the gap.
+  const bookedNet = !!booked && booked.booked > 0 && !booked.off && booked.refundBooked === 0 && ownRefund > 0 && booked.booked < booked.expected - 0.005;
+  // Below what the parts say and nothing explains it: offer to take it as
+  // the net amount (the gap becomes the monthly tax refund).
+  const maybeNet = !!booked && booked.off && booked.booked < booked.expected && booked.refundBooked === 0;
   const interestNow = thisMonth.reduce((t, r) => t + (r?.interest ?? 0), 0);
   const repayNow = thisMonth.reduce((t, r) => t + (r?.repayment ?? 0) + (r?.extra ?? 0), 0);
   const totals = parts.map((p) => summarize(p, now, scenario(p)));
@@ -259,10 +265,24 @@ function HomeView({
         <Stat label={t("Payment this month")} value={money(interestNow + repayNow, currency)} hint={t("Interest {interest} · repayment {repayment}", { interest: money(interestNow, currency), repayment: money(repayNow, currency) })} />
         {booked && booked.booked > 0 && (
           <Stat
-            label={t("Booked this month")}
+            label={bookedNet ? t("Booked this month (net)") : t("Booked this month")}
             value={money(booked.booked, currency)}
             color={booked.off ? "#ff9f0a" : undefined}
-            hint={booked.off ? t("Your mortgage parts say {amount} this month — is a debit missing?", { amount: money(booked.expected, currency) }) : t("Matches your mortgage parts")}
+            hint={bookedNet
+              ? t("{gross} gross less your tax refund {refund}", { gross: money(booked.expected, currency), refund: money(ownRefund, currency) })
+              : booked.off
+                ? (
+                  <>
+                    {t("Your mortgage parts say {amount} this month — is a debit missing?", { amount: money(booked.expected, currency) })}
+                    {maybeNet && (
+                      <button type="button" className="pf-chip" style={{ display: "flex", marginTop: 8, fontSize: "0.75rem" }}
+                        onClick={() => void saveProperty({ ...property, tax_refund_monthly: (booked.expected - booked.booked).toFixed(2) })}>
+                        {t("This is my net amount (after the tax refund)")}
+                      </button>
+                    )}
+                  </>
+                )
+                : t("Matches your mortgage parts")}
           />
         )}
         {booked && booked.refundBooked > 0 && booked.booked > 0 && (

@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "第 {n} 期，共 {total} 期",
  "Payments made": "已还期数",
  "Worked out from the original amount — fill it in if you know it": "根据原始金额推算 — 如果知道请填写",
- "{amount} this month in total": "本月共计 {amount}"
+ "{amount} this month in total": "本月共计 {amount}",
+ "Booked this month (net)": "本月记账（净额）",
+ "{gross} gross less your tax refund {refund}": "毛额 {gross} 减去退税 {refund}",
+ "This is my net amount (after the tax refund)": "这是我的净额（退税后）"
 }

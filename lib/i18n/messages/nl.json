@@ -2534,5 +2534,8 @@
  "Payment {n} of {total}": "Termijn {n} van {total}",
  "Payments made": "Termijnen al betaald",
  "Worked out from the original amount — fill it in if you know it": "Uitgerekend met het oorspronkelijke bedrag — vul het in als je het weet",
- "{amount} this month in total": "{amount} deze maand in totaal"
+ "{amount} this month in total": "{amount} deze maand in totaal",
+ "Booked this month (net)": "Geboekt deze maand (netto)",
+ "{gross} gross less your tax refund {refund}": "{gross} bruto min je belastingteruggaaf {refund}",
+ "This is my net amount (after the tax refund)": "Dit is mijn netto bedrag (na belastingteruggaaf)"
 }
