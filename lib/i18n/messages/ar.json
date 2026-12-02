@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "القسط {n} من {total}",
  "Payments made": "الأقساط المدفوعة",
  "Worked out from the original amount — fill it in if you know it": "محسوب من المبلغ الأصلي — أدخله إن كنت تعرفه",
- "{amount} this month in total": "{amount} إجمالي هذا الشهر"
+ "{amount} this month in total": "{amount} إجمالي هذا الشهر",
+ "Booked this month (net)": "المسجل هذا الشهر (صافي)",
+ "{gross} gross less your tax refund {refund}": "{gross} إجمالي ناقص استرداد الضريبة {refund}",
+ "This is my net amount (after the tax refund)": "هذا مبلغي الصافي (بعد استرداد الضريبة)"
 }

@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "Cicilan {n} dari {total}",
  "Payments made": "Cicilan sudah dibayar",
  "Worked out from the original amount — fill it in if you know it": "Dihitung dari jumlah awal — isi jika kamu tahu",
- "{amount} this month in total": "Total {amount} bulan ini"
+ "{amount} this month in total": "Total {amount} bulan ini",
+ "Booked this month (net)": "Dicatat bulan ini (bersih)",
+ "{gross} gross less your tax refund {refund}": "{gross} kotor dikurangi pengembalian pajak {refund}",
+ "This is my net amount (after the tax refund)": "Ini jumlah bersih saya (setelah pengembalian pajak)"
 }

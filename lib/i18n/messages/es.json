@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "Cuota {n} de {total}",
  "Payments made": "Cuotas ya pagadas",
  "Worked out from the original amount — fill it in if you know it": "Calculado a partir del importe original — rellénalo si lo sabes",
- "{amount} this month in total": "{amount} en total este mes"
+ "{amount} this month in total": "{amount} en total este mes",
+ "Booked this month (net)": "Registrado este mes (neto)",
+ "{gross} gross less your tax refund {refund}": "{gross} bruto menos tu devolución de impuestos {refund}",
+ "This is my net amount (after the tax refund)": "Es mi importe neto (tras la devolución de impuestos)"
 }

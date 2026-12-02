@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "Kỳ {n} trên {total}",
  "Payments made": "Số kỳ đã trả",
  "Worked out from the original amount — fill it in if you know it": "Tính từ số tiền ban đầu — hãy điền nếu bạn biết",
- "{amount} this month in total": "Tổng {amount} tháng này"
+ "{amount} this month in total": "Tổng {amount} tháng này",
+ "Booked this month (net)": "Đã ghi tháng này (ròng)",
+ "{gross} gross less your tax refund {refund}": "{gross} gộp trừ khoản hoàn thuế {refund}",
+ "This is my net amount (after the tax refund)": "Đây là số tiền ròng của tôi (sau hoàn thuế)"
 }

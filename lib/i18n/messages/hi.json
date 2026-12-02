@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "किस्त {n} / {total}",
  "Payments made": "चुकाई गई किस्तें",
  "Worked out from the original amount — fill it in if you know it": "मूल राशि से गणना की गई — पता हो तो भरें",
- "{amount} this month in total": "इस महीने कुल {amount}"
+ "{amount} this month in total": "इस महीने कुल {amount}",
+ "Booked this month (net)": "इस महीने दर्ज (नेट)",
+ "{gross} gross less your tax refund {refund}": "{gross} सकल, घटा कर वापसी {refund}",
+ "This is my net amount (after the tax refund)": "यह मेरी नेट राशि है (कर वापसी के बाद)"
 }

@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "{total}회 중 {n}회차",
  "Payments made": "납부한 횟수",
  "Worked out from the original amount — fill it in if you know it": "원래 금액으로 계산했어요 — 알고 있다면 입력하세요",
- "{amount} this month in total": "이번 달 총 {amount}"
+ "{amount} this month in total": "이번 달 총 {amount}",
+ "Booked this month (net)": "이번 달 기록 (순액)",
+ "{gross} gross less your tax refund {refund}": "총액 {gross}에서 세금 환급 {refund} 차감",
+ "This is my net amount (after the tax refund)": "이건 순액이에요 (세금 환급 후)"
 }

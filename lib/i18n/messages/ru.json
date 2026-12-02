@@ -2514,5 +2514,8 @@
  "Payment {n} of {total}": "Платёж {n} из {total}",
  "Payments made": "Уже внесено платежей",
  "Worked out from the original amount — fill it in if you know it": "Рассчитано по исходной сумме — укажи, если знаешь",
- "{amount} this month in total": "{amount} всего за этот месяц"
+ "{amount} this month in total": "{amount} всего за этот месяц",
+ "Booked this month (net)": "Записано в этом месяце (нетто)",
+ "{gross} gross less your tax refund {refund}": "{gross} брутто минус налоговый возврат {refund}",
+ "This is my net amount (after the tax refund)": "Это моя сумма нетто (после налогового возврата)"
 }
