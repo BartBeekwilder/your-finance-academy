@@ -2513,5 +2513,6 @@
  "Original amount": "Importe original",
  "Payment {n} of {total}": "Cuota {n} de {total}",
  "Payments made": "Cuotas ya pagadas",
- "Worked out from the original amount — fill it in if you know it": "Calculado a partir del importe original — rellénalo si lo sabes"
+ "Worked out from the original amount — fill it in if you know it": "Calculado a partir del importe original — rellénalo si lo sabes",
+ "{amount} this month in total": "{amount} en total este mes"
 }

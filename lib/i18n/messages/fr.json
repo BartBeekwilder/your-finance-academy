@@ -2513,5 +2513,6 @@
  "Original amount": "Montant initial",
  "Payment {n} of {total}": "Échéance {n} sur {total}",
  "Payments made": "Échéances déjà payées",
- "Worked out from the original amount — fill it in if you know it": "Calculé à partir du montant initial — indique-le si tu le connais"
+ "Worked out from the original amount — fill it in if you know it": "Calculé à partir du montant initial — indique-le si tu le connais",
+ "{amount} this month in total": "{amount} au total ce mois-ci"
 }

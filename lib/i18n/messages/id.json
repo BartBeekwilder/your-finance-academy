@@ -2513,5 +2513,6 @@
  "Original amount": "Jumlah awal",
  "Payment {n} of {total}": "Cicilan {n} dari {total}",
  "Payments made": "Cicilan sudah dibayar",
- "Worked out from the original amount — fill it in if you know it": "Dihitung dari jumlah awal — isi jika kamu tahu"
+ "Worked out from the original amount — fill it in if you know it": "Dihitung dari jumlah awal — isi jika kamu tahu",
+ "{amount} this month in total": "Total {amount} bulan ini"
 }

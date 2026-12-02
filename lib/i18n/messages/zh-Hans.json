@@ -2513,5 +2513,6 @@
  "Original amount": "原始金额",
  "Payment {n} of {total}": "第 {n} 期，共 {total} 期",
  "Payments made": "已还期数",
- "Worked out from the original amount — fill it in if you know it": "根据原始金额推算 — 如果知道请填写"
+ "Worked out from the original amount — fill it in if you know it": "根据原始金额推算 — 如果知道请填写",
+ "{amount} this month in total": "本月共计 {amount}"
 }

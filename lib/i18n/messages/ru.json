@@ -2513,5 +2513,6 @@
  "Original amount": "Исходная сумма",
  "Payment {n} of {total}": "Платёж {n} из {total}",
  "Payments made": "Уже внесено платежей",
- "Worked out from the original amount — fill it in if you know it": "Рассчитано по исходной сумме — укажи, если знаешь"
+ "Worked out from the original amount — fill it in if you know it": "Рассчитано по исходной сумме — укажи, если знаешь",
+ "{amount} this month in total": "{amount} всего за этот месяц"
 }

@@ -2513,5 +2513,6 @@
  "Original amount": "İlk tutar",
  "Payment {n} of {total}": "Taksit {n}/{total}",
  "Payments made": "Ödenen taksitler",
- "Worked out from the original amount — fill it in if you know it": "İlk tutardan hesaplandı — biliyorsan gir"
+ "Worked out from the original amount — fill it in if you know it": "İlk tutardan hesaplandı — biliyorsan gir",
+ "{amount} this month in total": "Bu ay toplam {amount}"
 }

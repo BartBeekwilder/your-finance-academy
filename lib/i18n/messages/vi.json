@@ -2513,5 +2513,6 @@
  "Original amount": "Số tiền ban đầu",
  "Payment {n} of {total}": "Kỳ {n} trên {total}",
  "Payments made": "Số kỳ đã trả",
- "Worked out from the original amount — fill it in if you know it": "Tính từ số tiền ban đầu — hãy điền nếu bạn biết"
+ "Worked out from the original amount — fill it in if you know it": "Tính từ số tiền ban đầu — hãy điền nếu bạn biết",
+ "{amount} this month in total": "Tổng {amount} tháng này"
 }

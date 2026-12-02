@@ -2513,5 +2513,6 @@
  "Original amount": "मूल राशि",
  "Payment {n} of {total}": "किस्त {n} / {total}",
  "Payments made": "चुकाई गई किस्तें",
- "Worked out from the original amount — fill it in if you know it": "मूल राशि से गणना की गई — पता हो तो भरें"
+ "Worked out from the original amount — fill it in if you know it": "मूल राशि से गणना की गई — पता हो तो भरें",
+ "{amount} this month in total": "इस महीने कुल {amount}"
 }
