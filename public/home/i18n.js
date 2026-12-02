@@ -259,7 +259,8 @@
     "Dashboard: in Inkomen vs uitgaven lopen de stippellijnen nu naar het verwachte einde van de maand; de bolletjes laten live zien waar je nu staat.",
     /*loan original + payments made, edit in check-in, live 2 Dec*/ "Leningen: vul ook het oorspronkelijke bedrag in en hoeveel termijnen je al hebt betaald. Je ziet hoeveel je al hebt afgelost en bij welke termijn je bent. Weet je het aantal niet, dan rekent de app het uit.",
     "Boeken bijwerken: tik op een uitgave of inkomst in de lijst om hem aan te passen of te verwijderen.",
-    /*expenses tiles: fixed costs live, live 2 Dec*/ "Uitgaven: bij de tegels per categorie tellen vaste lasten zoals de hypotheek nu live mee voor het deel van de maand dat voorbij is. Het totaal van deze maand staat eronder."
+    /*expenses tiles: fixed costs live, live 2 Dec*/ "Uitgaven: bij de tegels per categorie tellen vaste lasten zoals de hypotheek nu live mee voor het deel van de maand dat voorbij is. Het totaal van deze maand staat eronder.",
+    /*real estate: mortgage booked net, live 2 Dec*/ "Vastgoed: boek je je hypotheek netto, dus na je belastingteruggaaf? Tik één keer op 'Dit is mijn netto bedrag'. Daarna staat er 'Geboekt deze maand (netto)' met het bruto bedrag min je teruggaaf, zonder waarschuwing."
   ];
 
   var L = {
@@ -507,7 +508,8 @@
       "Dashboard: in Income vs spent the dotted lines now run to the expected month end; the dots show live where you are now.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Loans: also enter the original amount and how many payments you've made. You see how much you've paid off and which payment you're at. Don't know the number? The app works it out.",
       "Update your books: tap an expense or income in the list to change or remove it.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Expenses: in the category tiles, fixed costs like the mortgage now count live for the part of the month that has passed. This month's total is shown underneath."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Expenses: in the category tiles, fixed costs like the mortgage now count live for the part of the month that has passed. This month's total is shown underneath.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Real estate: do you book your mortgage net, after the tax refund? Tap 'This is my net amount' once. It then says 'Booked this month (net)' with the gross amount less your refund, without a warning."
     ],
     de: [
       /*0*/ "Funktionen", "Anmelden", "Live-Demo ansehen", "Dein ganzes Finanzleben, live.",
@@ -753,7 +755,8 @@
       "Dashboard: In Einnahmen vs. Ausgaben laufen die gestrichelten Linien jetzt zum erwarteten Monatsende; die Punkte zeigen live, wo du gerade stehst.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Kredite: trag auch den ursprünglichen Betrag ein und wie viele Raten du schon gezahlt hast. Du siehst, wie viel du schon getilgt hast und bei welcher Rate du bist. Kennst du die Zahl nicht, rechnet die App sie aus.",
       "Bücher aktualisieren: tippe auf eine Ausgabe oder Einnahme in der Liste, um sie zu ändern oder zu löschen.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Ausgaben: In den Kategorie-Kacheln zählen Fixkosten wie die Hypothek jetzt live für den Teil des Monats, der vorbei ist. Die Summe dieses Monats steht darunter."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Ausgaben: In den Kategorie-Kacheln zählen Fixkosten wie die Hypothek jetzt live für den Teil des Monats, der vorbei ist. Die Summe dieses Monats steht darunter.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Immobilien: Buchst du deine Hypothek netto, also nach der Steuererstattung? Tippe einmal auf 'Das ist mein Nettobetrag'. Dann steht dort 'Diesen Monat gebucht (netto)' mit dem Bruttobetrag abzüglich deiner Erstattung, ohne Warnung."
     ],
     fr: [
       /*0*/ "Fonctionnalités", "Se connecter", "Voir la démo en direct", "Toute votre vie financière, en direct.",
@@ -999,7 +1002,8 @@
       "Tableau de bord : dans Revenus vs dépenses, les pointillés vont maintenant jusqu'à la fin de mois prévue ; les points montrent en direct où tu en es.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Prêts : indique aussi le montant initial et le nombre d'échéances déjà payées. Tu vois combien tu as déjà remboursé et à quelle échéance tu en es. Tu ne connais pas le nombre ? L'appli le calcule.",
       "Mettre à jour tes comptes : touche une dépense ou un revenu dans la liste pour le modifier ou le supprimer.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Dépenses : dans les tuiles par catégorie, les charges fixes comme le prêt immobilier comptent maintenant en direct pour la partie du mois écoulée. Le total du mois figure en dessous."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Dépenses : dans les tuiles par catégorie, les charges fixes comme le prêt immobilier comptent maintenant en direct pour la partie du mois écoulée. Le total du mois figure en dessous.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Immobilier : tu comptabilises ton prêt net, après le remboursement d'impôt ? Touche une fois 'C'est mon montant net'. Tu vois alors 'Comptabilisé ce mois-ci (net)' avec le brut moins ton remboursement, sans avertissement."
     ],
     es: [
       /*0*/ "Funciones", "Iniciar sesión", "Ver la demo en vivo", "Toda tu vida financiera, en vivo.",
@@ -1245,7 +1249,8 @@
       "Panel: en Ingresos vs gastos las líneas punteadas llegan ahora al final de mes previsto; los puntos muestran en vivo dónde estás ahora.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Préstamos: introduce también el importe original y cuántas cuotas has pagado ya. Ves cuánto has amortizado y en qué cuota vas. ¿No sabes el número? La app lo calcula.",
       "Actualizar tus cuentas: toca un gasto o ingreso de la lista para cambiarlo o eliminarlo.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Gastos: en los mosaicos por categoría, los gastos fijos como la hipoteca cuentan ahora en directo por la parte del mes que ha pasado. El total de este mes aparece debajo."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Gastos: en los mosaicos por categoría, los gastos fijos como la hipoteca cuentan ahora en directo por la parte del mes que ha pasado. El total de este mes aparece debajo.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Inmuebles: ¿registras tu hipoteca en neto, tras la devolución de impuestos? Toca una vez 'Es mi importe neto'. Verás 'Registrado este mes (neto)' con el bruto menos tu devolución, sin aviso."
     ],
     it: [
       /*0*/ "Funzioni", "Accedi", "Guarda la demo dal vivo", "Tutta la tua vita finanziaria, dal vivo.",
@@ -1491,7 +1496,8 @@
       "Dashboard: in Entrate vs uscite le linee tratteggiate arrivano ora alla fine del mese prevista; i punti mostrano in diretta dove sei ora.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Prestiti: inserisci anche l'importo originale e quante rate hai già pagato. Vedi quanto hai già rimborsato e a che rata sei. Non sai il numero? Lo calcola l'app.",
       "Aggiorna i conti: tocca una spesa o un'entrata nell'elenco per modificarla o eliminarla.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Spese: nei riquadri per categoria, i costi fissi come il mutuo ora contano in tempo reale per la parte del mese già trascorsa. Il totale del mese è indicato sotto."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Spese: nei riquadri per categoria, i costi fissi come il mutuo ora contano in tempo reale per la parte del mese già trascorsa. Il totale del mese è indicato sotto.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Immobili: registri il mutuo al netto, dopo il rimborso fiscale? Tocca una volta 'È il mio importo netto'. Vedrai 'Registrato questo mese (netto)' con il lordo meno il rimborso, senza avviso."
     ],
     "pt-BR": [
       /*0*/ "Recursos", "Entrar", "Ver a demo ao vivo", "Toda a sua vida financeira, ao vivo.",
@@ -1737,7 +1743,8 @@
       "Painel: em Receitas vs gastos as linhas pontilhadas agora vão até o fim do mês previsto; os pontos mostram ao vivo onde você está.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Empréstimos: informe também o valor original e quantas parcelas você já pagou. Você vê quanto já quitou e em que parcela está. Não sabe o número? O app calcula.",
       "Atualizar suas contas: toque em uma despesa ou receita da lista para alterá-la ou removê-la.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Despesas: nos blocos por categoria, custos fixos como o financiamento agora contam ao vivo pela parte do mês que já passou. O total deste mês aparece embaixo."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Despesas: nos blocos por categoria, custos fixos como o financiamento agora contam ao vivo pela parte do mês que já passou. O total deste mês aparece embaixo.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Imóveis: você lança o financiamento líquido, após a restituição? Toque uma vez em 'É meu valor líquido'. Aparece 'Lançado este mês (líquido)' com o bruto menos a restituição, sem aviso."
     ],
     pl: [
       /*0*/ "Funkcje", "Zaloguj się", "Zobacz demo na żywo", "Całe twoje życie finansowe, na żywo.",
@@ -1983,7 +1990,8 @@
       "Pulpit: w Dochody vs wydatki przerywane linie biegną teraz do przewidywanego końca miesiąca; kropki pokazują na żywo, gdzie jesteś teraz.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Kredyty: wpisz też pierwotną kwotę i liczbę zapłaconych rat. Widzisz, ile już spłaciłeś i na której racie jesteś. Nie znasz liczby? Aplikacja ją obliczy.",
       "Aktualizacja ksiąg: dotknij wydatku lub przychodu na liście, aby go zmienić lub usunąć.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Wydatki: w kafelkach kategorii koszty stałe, takie jak kredyt hipoteczny, liczą się teraz na żywo za część miesiąca, która minęła. Suma za ten miesiąc jest pod spodem."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Wydatki: w kafelkach kategorii koszty stałe, takie jak kredyt hipoteczny, liczą się teraz na żywo za część miesiąca, która minęła. Suma za ten miesiąc jest pod spodem.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Nieruchomości: księgujesz kredyt netto, po zwrocie podatku? Dotknij raz 'To moja kwota netto'. Pojawi się 'Zaksięgowane w tym miesiącu (netto)' z kwotą brutto minus zwrot, bez ostrzeżenia."
     ],
     tr: [
       /*0*/ "Özellikler", "Giriş yap", "Canlı demoyu gör", "Tüm finansal hayatın, canlı.",
@@ -2229,7 +2237,8 @@
       "Pano: Gelir ve harcama grafiğinde kesikli çizgiler artık beklenen ay sonuna gidiyor; noktalar şu an nerede olduğunu canlı gösteriyor.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Krediler: ilk tutarı ve kaç taksit ödediğini de gir. Ne kadarını ödediğini ve kaçıncı taksitte olduğunu görürsün. Sayıyı bilmiyor musun? Uygulama hesaplar.",
       "Kayıtları güncelle: değiştirmek veya silmek için listedeki bir harcamaya ya da gelire dokun.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Harcamalar: kategori kutularında konut kredisi gibi sabit giderler artık ayın geçen kısmı için canlı sayılıyor. Bu ayın toplamı altında yazıyor."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Harcamalar: kategori kutularında konut kredisi gibi sabit giderler artık ayın geçen kısmı için canlı sayılıyor. Bu ayın toplamı altında yazıyor.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Gayrimenkul: konut kredini vergi iadesinden sonra net mi kaydediyorsun? Bir kez 'Bu benim net tutarım'a dokun. Ardından brüt tutar eksi iaden ile 'Bu ay kaydedilen (net)' görünür, uyarı olmadan."
     ],
     ru: [
       /*0*/ "Возможности", "Войти", "Смотреть живое демо", "Вся ваша финансовая жизнь — вживую.",
@@ -2475,7 +2484,8 @@
       "Панель: в графике «Доходы и расходы» пунктир теперь идёт к ожидаемому концу месяца; точки в реальном времени показывают, где ты сейчас.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Кредиты: укажи также исходную сумму и сколько платежей ты уже внёс. Ты видишь, сколько уже погашено и на каком ты платеже. Не знаешь число? Приложение посчитает.",
       "Обновление учёта: нажми на расход или доход в списке, чтобы изменить или удалить его.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Расходы: в плитках категорий постоянные расходы, например ипотека, теперь считаются в реальном времени за прошедшую часть месяца. Итог за месяц указан ниже."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Расходы: в плитках категорий постоянные расходы, например ипотека, теперь считаются в реальном времени за прошедшую часть месяца. Итог за месяц указан ниже.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Недвижимость: записываешь ипотеку нетто, после налогового возврата? Нажми один раз «Это моя сумма нетто». Появится «Записано в этом месяце (нетто)» — брутто минус возврат, без предупреждения."
     ],
     ar: [
       /*0*/ "الميزات", "تسجيل الدخول", "شاهد العرض المباشر", "حياتك المالية كلها، مباشرة.",
@@ -2721,7 +2731,8 @@
       "لوحة التحكم: في الدخل مقابل الإنفاق تمتد الخطوط المنقطة الآن إلى نهاية الشهر المتوقعة؛ وتُظهر النقاط مباشرة أين أنت الآن.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "القروض: أدخل أيضًا المبلغ الأصلي وعدد الأقساط التي دفعتها. ترى كم سددت وفي أي قسط أنت. لا تعرف العدد؟ التطبيق يحسبه.",
       "تحديث دفاترك: اضغط على مصروف أو دخل في القائمة لتعديله أو حذفه.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "المصروفات: في مربعات الفئات، تُحتسب التكاليف الثابتة مثل الرهن العقاري الآن مباشرةً عن الجزء المنقضي من الشهر. ويظهر إجمالي هذا الشهر أسفلها."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "المصروفات: في مربعات الفئات، تُحتسب التكاليف الثابتة مثل الرهن العقاري الآن مباشرةً عن الجزء المنقضي من الشهر. ويظهر إجمالي هذا الشهر أسفلها.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "العقارات: هل تسجّل قرضك العقاري صافيًا بعد استرداد الضريبة؟ اضغط مرة واحدة على «هذا مبلغي الصافي». سيظهر «المسجل هذا الشهر (صافي)» بالمبلغ الإجمالي ناقص الاسترداد، دون تحذير."
     ],
     hi: [
       /*0*/ "फ़ीचर", "लॉग इन", "लाइव डेमो देखें", "आपकी पूरी वित्तीय ज़िंदगी, लाइव।",
@@ -2967,7 +2978,8 @@
       "डैशबोर्ड: आय बनाम खर्च में बिंदीदार रेखाएँ अब अनुमानित महीने के अंत तक जाती हैं; बिंदु लाइव दिखाते हैं कि आप अभी कहाँ हैं।",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "लोन: मूल राशि और अब तक चुकाई गई किस्तें भी भरें। आप देखते हैं कि कितना चुका दिया और कौन-सी किस्त चल रही है। संख्या नहीं पता? ऐप गणना कर देता है।",
       "हिसाब अपडेट करें: सूची में किसी खर्च या आय पर टैप करके उसे बदलें या हटाएँ।",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "खर्च: श्रेणी टाइलों में होम लोन जैसी तय लागतें अब महीने के बीते हिस्से के हिसाब से लाइव गिनी जाती हैं। इस महीने का कुल नीचे दिखता है।"
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "खर्च: श्रेणी टाइलों में होम लोन जैसी तय लागतें अब महीने के बीते हिस्से के हिसाब से लाइव गिनी जाती हैं। इस महीने का कुल नीचे दिखता है।",
+      /*real estate: mortgage booked net, live 2 Dec*/ "प्रॉपर्टी: क्या आप होम लोन कर वापसी के बाद नेट दर्ज करते हैं? एक बार 'यह मेरी नेट राशि है' पर टैप करें। फिर 'इस महीने दर्ज (नेट)' दिखेगा — सकल राशि घटा आपकी वापसी, बिना चेतावनी।"
     ],
     id: [
       /*0*/ "Fitur", "Masuk", "Lihat demo langsung", "Seluruh kehidupan finansialmu, secara langsung.",
@@ -3213,7 +3225,8 @@
       "Dasbor: di Pemasukan vs pengeluaran garis putus-putus kini menuju perkiraan akhir bulan; titik menunjukkan posisimu sekarang secara langsung.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Pinjaman: isi juga jumlah awal dan berapa cicilan yang sudah kamu bayar. Kamu melihat berapa yang sudah lunas dan di cicilan ke berapa. Tidak tahu jumlahnya? Aplikasi menghitungnya.",
       "Perbarui catatan: ketuk pengeluaran atau pemasukan di daftar untuk mengubah atau menghapusnya.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Pengeluaran: di ubin kategori, biaya tetap seperti KPR kini dihitung langsung untuk bagian bulan yang sudah lewat. Total bulan ini tertera di bawahnya."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Pengeluaran: di ubin kategori, biaya tetap seperti KPR kini dihitung langsung untuk bagian bulan yang sudah lewat. Total bulan ini tertera di bawahnya.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Properti: kamu mencatat KPR secara bersih, setelah pengembalian pajak? Ketuk sekali 'Ini jumlah bersih saya'. Lalu muncul 'Dicatat bulan ini (bersih)' dengan jumlah kotor dikurangi pengembalian, tanpa peringatan."
     ],
     ja: [
       /*0*/ "機能", "ログイン", "ライブデモを見る", "あなたのお金のすべてを、ライブで。",
@@ -3459,7 +3472,8 @@
       "ダッシュボード:収入と支出の点線は月末の見込みまで伸びるようになり、点は今の位置をリアルタイムで示します。",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "ローン：当初の金額と支払済みの回数も入力できます。いくら返済したか、何回目の支払いかがわかります。回数がわからなければアプリが計算します。",
       "記録の更新：リストの支出や収入をタップすると、変更や削除ができます。",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "支出：カテゴリーのタイルで、住宅ローンなどの固定費が月の経過分だけリアルタイムで計上されるようになりました。今月の合計はその下に表示されます。"
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "支出：カテゴリーのタイルで、住宅ローンなどの固定費が月の経過分だけリアルタイムで計上されるようになりました。今月の合計はその下に表示されます。",
+      /*real estate: mortgage booked net, live 2 Dec*/ "不動産：住宅ローンを税還付後の手取りで記帳していますか？「これは手取り額です」を一度タップしてください。「今月の記帳（手取り）」と表示され、総額から還付を引いた額が警告なしで出ます。"
     ],
     ko: [
       /*0*/ "기능", "로그인", "라이브 데모 보기", "당신의 모든 재정 생활, 실시간으로.",
@@ -3705,7 +3719,8 @@
       "대시보드: 수입 대 지출 그래프의 점선이 이제 예상 월말까지 이어지고, 점은 지금 위치를 실시간으로 보여 줍니다.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "대출: 원래 금액과 지금까지 낸 횟수도 입력하세요. 얼마나 갚았는지, 몇 회차인지 볼 수 있어요. 횟수를 모르면 앱이 계산해요.",
       "장부 업데이트: 목록의 지출이나 수입을 탭하면 수정하거나 삭제할 수 있어요.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "지출: 카테고리 타일에서 주택담보대출 같은 고정비가 이제 지난 만큼 실시간으로 반영돼요. 이번 달 합계는 아래에 표시돼요."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "지출: 카테고리 타일에서 주택담보대출 같은 고정비가 이제 지난 만큼 실시간으로 반영돼요. 이번 달 합계는 아래에 표시돼요.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "부동산: 주택담보대출을 세금 환급 후 순액으로 기록하나요? '이건 순액이에요'를 한 번 탭하세요. 그러면 '이번 달 기록 (순액)'으로 총액에서 환급을 뺀 금액이 경고 없이 표시돼요."
     ],
     vi: [
       /*0*/ "Tính năng", "Đăng nhập", "Xem bản demo trực tiếp", "Toàn bộ đời sống tài chính của bạn, trực tiếp.",
@@ -3951,7 +3966,8 @@
       "Bảng điều khiển: trong Thu nhập so với chi tiêu, các đường chấm giờ kéo đến cuối tháng dự kiến; các chấm cho thấy trực tiếp bạn đang ở đâu.",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "Khoản vay: nhập thêm số tiền ban đầu và số kỳ bạn đã trả. Bạn thấy đã trả được bao nhiêu và đang ở kỳ thứ mấy. Không biết số kỳ? Ứng dụng sẽ tính.",
       "Cập nhật sổ sách: chạm vào một khoản chi hoặc thu trong danh sách để sửa hoặc xóa.",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "Chi tiêu: trong các ô danh mục, chi phí cố định như khoản vay mua nhà giờ được tính trực tiếp theo phần tháng đã qua. Tổng của tháng này hiển thị bên dưới."
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "Chi tiêu: trong các ô danh mục, chi phí cố định như khoản vay mua nhà giờ được tính trực tiếp theo phần tháng đã qua. Tổng của tháng này hiển thị bên dưới.",
+      /*real estate: mortgage booked net, live 2 Dec*/ "Bất động sản: bạn ghi khoản vay mua nhà theo số ròng, sau khi hoàn thuế? Chạm một lần vào 'Đây là số tiền ròng của tôi'. Sau đó hiện 'Đã ghi tháng này (ròng)' với số gộp trừ khoản hoàn, không cảnh báo."
     ],
     "zh-Hans": [
       /*0*/ "功能", "登录", "查看实时演示", "你的全部财务生活，实时呈现。",
@@ -4197,7 +4213,8 @@
       "仪表盘：在收入与支出图中，虚线现在延伸到预计的月底；圆点实时显示你现在的位置。",
       /*loan original + payments made, edit in check-in, live 2 Dec*/ "贷款：还可以填写原始金额和已还期数。你能看到已还了多少、现在是第几期。不知道期数？应用会帮你算出来。",
       "更新账本：点按列表中的一笔支出或收入即可修改或删除。",
-      /*expenses tiles: fixed costs live, live 2 Dec*/ "支出：分类卡片中的房贷等固定支出，现在按本月已过去的部分实时计入。本月总额显示在下方。"
+      /*expenses tiles: fixed costs live, live 2 Dec*/ "支出：分类卡片中的房贷等固定支出，现在按本月已过去的部分实时计入。本月总额显示在下方。",
+      /*real estate: mortgage booked net, live 2 Dec*/ "房产：你按退税后的净额记房贷吗？点一次“这是我的净额”。之后会显示“本月记账（净额）”，即毛额减去退税，不再提醒。"
     ]
   };
 
