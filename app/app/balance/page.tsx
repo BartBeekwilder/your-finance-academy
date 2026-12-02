@@ -13,7 +13,7 @@ import EquityWaterfall from "@/components/finance/EquityWaterfall";
 import SortableTiles from "@/components/finance/SortableTiles";
 import StepSlider from "@/components/finance/StepSlider";
 import YearsCompare from "@/components/finance/YearsCompare";
-import { balanceSheet, balanceYears, netWorthFigures } from "@/lib/finance/calc";
+import { balanceSheet, balanceYears, netWorthFigures, num } from "@/lib/finance/calc";
 import { openTransactionEditor } from "@/lib/finance/editTransaction";
 
 // Balance sheet — the finances as a company's books: what you own (your own
@@ -27,7 +27,7 @@ import { openTransactionEditor } from "@/lib/finance/editTransaction";
 // stand of its own carries the latest earlier one forward.
 
 export default function BalancePage() {
-  const { data, now, setBalanceValue, renameBalanceItem, deleteBalanceItem, addBalanceItem, saveAccount, updateTransaction } = useFinance();
+  const { data, now, setBalanceValue, renameBalanceItem, deleteBalanceItem, addBalanceItem, saveAccount, removeAccount, updateTransaction } = useFinance();
   const currency = data.profile.currency_code;
   const [sel, setSel] = useState(now.getMonth());
   const [view, setView] = useState<"months" | "years">("months");
@@ -211,6 +211,12 @@ export default function BalancePage() {
                       if (a) run(saveAccount({ id, name: a.name, type: a.type, balance: opening }).then(() => undefined));
                     },
                     accounts: data.accounts.filter((a) => !a.deleted_at),
+                    onEditAccount: (id, a) => {
+                      const acc = data.accounts.find((x) => x.id === id);
+                      if (acc) run(saveAccount({ id, name: a.name, type: a.type, balance: num(acc.balance) }).then(() => undefined));
+                    },
+                    onRemoveAccount: (id) => run(removeAccount(id)),
+                    accountBookings: data.transactions.reduce<Record<string, number>>((m, x) => { if (x.account_id && !x.deleted_at) m[x.account_id] = (m[x.account_id] ?? 0) + 1; return m; }, {}),
                     // Nothing booked on a new account yet: its balance today is its start.
                     onAddAccount: (a) => run(saveAccount(a).then(() => undefined)),
                     // Income still to receive came in: on that account (dated

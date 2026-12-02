@@ -2537,5 +2537,11 @@
  "{amount} this month in total": "{amount} deze maand in totaal",
  "Booked this month (net)": "Geboekt deze maand (netto)",
  "{gross} gross less your tax refund {refund}": "{gross} bruto min je belastingteruggaaf {refund}",
- "This is my net amount (after the tax refund)": "Dit is mijn netto bedrag (na belastingteruggaaf)"
+ "This is my net amount (after the tax refund)": "Dit is mijn netto bedrag (na belastingteruggaaf)",
+ "Edit account": "Rekening bewerken",
+ "Remove account": "Rekening verwijderen",
+ "Tap again to remove this account": "Tik nog eens om deze rekening te verwijderen",
+ "Your main account can't be removed": "Je hoofdrekening kun je niet verwijderen",
+ "It leaves the balance sheet.": "Hij verdwijnt van de balans.",
+ "{n} bookings on it stay in your income and spending; only its balance leaves the balance sheet.": "De {n} boekingen erop blijven in je inkomsten en uitgaven; alleen het saldo verdwijnt van de balans."
 }

@@ -66,6 +66,8 @@ type FinanceState = {
   deleteBalanceItem: (itemId: string) => Promise<void>;
   /** Creates or updates an account (no id = new). */
   saveAccount: (a: { id?: string; name: string; type: Account["type"]; balance: number }) => Promise<string>;
+  /** Removes a bank account (not the main one); its bookings stay. */
+  removeAccount: (id: string) => Promise<void>;
   /** Sets a category's budget for a month (creates or updates that month's row). */
   setBudget: (categoryId: string, month: Date, amount: number) => Promise<void>;
   /** Real estate: create or update a property / mortgage part (no id = new). */
@@ -1022,7 +1024,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
     [current, source, supabase, update],
   );
   const softDelete = useCallback(
-    async (key: "properties" | "mortgageParts" | "goals" | "insurancePolicies" | "achievements" | "holdings", table: string, id: string) => {
+    async (key: "properties" | "mortgageParts" | "goals" | "insurancePolicies" | "achievements" | "holdings" | "accounts", table: string, id: string) => {
       if (source === "supabase" && supabase) {
         const { error } = await supabase.from(table).update({ deleted_at: new Date().toISOString() }).eq("id", id);
         if (error) throw error;
@@ -1049,6 +1051,12 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
   const savePolicy = useCallback(async (x: Parameters<FinanceState["savePolicy"]>[0]) => { await upsertRow("insurancePolicies", "insurance_policies", x); }, [upsertRow]);
   const deletePolicy = useCallback((id: string) => softDelete("insurancePolicies", "insurance_policies", id), [softDelete]);
   const deleteHolding = useCallback((id: string) => softDelete("holdings", "holdings", id), [softDelete]);
+  // A closed bank account (Bart, 2 Dec: "geen gezamenlijke rekening meer").
+  // Its bookings stay (still spending/income); only its balance leaves.
+  const removeAccount = useCallback(async (id: string) => {
+    if (current?.accounts.find((a) => a.id === id)?.is_default) throw new Error(t("Your main account can't be removed"));
+    await softDelete("accounts", "accounts", id);
+  }, [current, softDelete]);
   const updateHolding = useCallback(async (id: string, patch: Parameters<FinanceState["updateHolding"]>[1]) => {
     if (source === "supabase" && supabase) {
       const { error } = await supabase.from("holdings").update(patch).eq("id", id);
@@ -1259,7 +1267,7 @@ export function FinanceProvider({ children }: { children: ReactNode }) {
 
   return (
     <FinanceContext.Provider
-      value={{ data: shown ?? phase.data, source: phase.source, now, email: phase.email, vaultStatus, vaultProtected, lock, setPassphrase, vaultHistory, openVaultVersion, restoreVaultVersion, addTransaction, addTransactions, updateTransaction, addCategory, updateCategory, deleteCategory, updateProfile, addBalanceItem, setBalanceValue, saveAccount, setBudget, saveProperty, deleteProperty, saveMortgagePart, deleteMortgagePart, closeMonth, awardBadges, undoCheckin, saveGoal, deleteGoal, savePolicy, deletePolicy, saveLoan, deleteLoan, addHolding, updateHolding, deleteHolding, rewrite: update, renameBalanceItem, deleteBalanceItem, deleteTransaction, reorderCategories, signOut, deleteAccount, storedData, restoreLocal, addDocument, removeDocument }}
+      value={{ data: shown ?? phase.data, source: phase.source, now, email: phase.email, vaultStatus, vaultProtected, lock, setPassphrase, vaultHistory, openVaultVersion, restoreVaultVersion, addTransaction, addTransactions, updateTransaction, addCategory, updateCategory, deleteCategory, updateProfile, addBalanceItem, setBalanceValue, saveAccount, removeAccount, setBudget, saveProperty, deleteProperty, saveMortgagePart, deleteMortgagePart, closeMonth, awardBadges, undoCheckin, saveGoal, deleteGoal, savePolicy, deletePolicy, saveLoan, deleteLoan, addHolding, updateHolding, deleteHolding, rewrite: update, renameBalanceItem, deleteBalanceItem, deleteTransaction, reorderCategories, signOut, deleteAccount, storedData, restoreLocal, addDocument, removeDocument }}
     >
       {children}
       {stale && (

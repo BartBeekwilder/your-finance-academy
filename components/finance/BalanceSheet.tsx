@@ -3,7 +3,7 @@
 import InfoTip from "./InfoTip";
 
 import { t } from "@/lib/i18n";
-import { Banknote, Check, ChevronRight, CreditCard, Landmark, PiggyBank, Plus, X } from "lucide-react";
+import { Banknote, Check, ChevronRight, CreditCard, Landmark, Pencil, PiggyBank, Plus, TrendingUp, X } from "lucide-react";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { useFlip } from "@/lib/useFlip";
@@ -276,11 +276,19 @@ type Edit = {
   accounts?: { id: string; name: string; type: string; is_default: boolean }[];
   /** A new account (to pay with or save on), with its balance today. */
   onAddAccount?: (a: { name: string; type: AccountKind; balance: number }) => void;
+  /** An account's name or kind changed (Bart, 2 Dec). */
+  onEditAccount?: (id: string, a: { name: string; type: AccountKind }) => void;
+  /** A closed account: it leaves the sheet, its bookings stay. */
+  onRemoveAccount?: (id: string) => void;
+  /** Bookings on each account (for the remove note). */
+  accountBookings?: Record<string, number>;
 };
 
-type AccountKind = "checking" | "savings" | "credit" | "cash";
-const KIND_LABEL: Record<AccountKind, string> = { checking: "Current account", savings: "Savings account", credit: "Credit card", cash: "Cash" };
-const KIND_ICON: Record<AccountKind, typeof Landmark> = { checking: Landmark, savings: PiggyBank, credit: CreditCard, cash: Banknote };
+type AccountKind = "checking" | "savings" | "credit" | "cash" | "investment";
+const KIND_LABEL: Record<AccountKind, string> = { checking: "Current account", savings: "Savings account", credit: "Credit card", cash: "Cash", investment: "Investment account" };
+const KIND_ICON: Record<AccountKind, typeof Landmark> = { checking: Landmark, savings: PiggyBank, credit: CreditCard, cash: Banknote, investment: TrendingUp };
+/** Kinds offered for a new account; an investment account is only kept when it is one. */
+const NEW_KINDS: AccountKind[] = ["checking", "savings", "credit", "cash"];
 
 /** At the end of the unfolded Accounts: a grey "+ Add account" that opens a
  *  small form — kind, name, balance today. A card or cash then shows up under
@@ -307,7 +315,7 @@ function AddAccount({ i, open, currency, onAdd }: { i: number; open: boolean; cu
   return (
     <div className="pf-bal-part pf-bal-acc-form" style={{ ["--i" as string]: i }}>
       <div className="pf-bal-acc-kinds" role="radiogroup" aria-label={t("Type")}>
-        {(Object.keys(KIND_LABEL) as AccountKind[]).map((k) => {
+        {NEW_KINDS.map((k) => {
           const Icon = KIND_ICON[k];
           return (
             <button key={k} type="button" role="radio" aria-checked={type === k} className="pf-chip pf-acct-chip" aria-pressed={type === k} onClick={() => setType(k)}>
@@ -325,6 +333,60 @@ function AddAccount({ i, open, currency, onAdd }: { i: number; open: boolean; cu
       <div className="pf-bal-acc-actions">
         <button type="button" className="pf-button" onClick={save}>{t("Add")}</button>
         <button type="button" className="pf-chip" onClick={close}>{t("Cancel")}</button>
+      </div>
+    </div>
+  );
+}
+
+/** Change an account in place: kind and name, or remove it (two taps).
+ *  The balance stays editable on the row itself. */
+function EditAccount({ i, account, bookings, onSave, onRemove, onClose }: {
+  i: number;
+  account: { id: string; name: string; type: string; is_default: boolean };
+  bookings: number;
+  onSave: (a: { name: string; type: AccountKind }) => void;
+  onRemove?: () => void;
+  onClose: () => void;
+}) {
+  const start = (account.type in KIND_LABEL ? account.type : "checking") as AccountKind;
+  const [type, setType] = useState<AccountKind>(start);
+  const [name, setName] = useState(account.name);
+  const [confirm, setConfirm] = useState(false);
+  const kinds = start === "investment" ? [...NEW_KINDS, "investment" as const] : NEW_KINDS;
+  const save = () => { onSave({ name: name.trim() || t(KIND_LABEL[type]), type }); onClose(); };
+  return (
+    <div className="pf-bal-part pf-bal-acc-form" style={{ ["--i" as string]: i }}>
+      <div className="pf-bal-acc-kinds" role="radiogroup" aria-label={t("Type")}>
+        {kinds.map((k) => {
+          const Icon = KIND_ICON[k];
+          return (
+            <button key={k} type="button" role="radio" aria-checked={type === k} className="pf-chip pf-acct-chip" aria-pressed={type === k} onClick={() => setType(k)}>
+              <span className="pf-acct-icon" data-type={k}><Icon size={13} strokeWidth={2.4} /></span>
+              {t(KIND_LABEL[k])}
+            </button>
+          );
+        })}
+      </div>
+      <div className="pf-bal-acc-fields" style={{ gridTemplateColumns: "1fr" }}>
+        <input className="pf-input" autoFocus aria-label={t("Account name")} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") save(); if (e.key === "Escape") onClose(); }} />
+      </div>
+      {confirm && (
+        <small className="pf-bal-acc-hint">
+          {bookings > 0
+            ? t("{n} bookings on it stay in your income and spending; only its balance leaves the balance sheet.", { n: bookings })
+            : t("It leaves the balance sheet.")}
+        </small>
+      )}
+      {account.is_default && <small className="pf-bal-acc-hint">{t("Your main account can't be removed")}</small>}
+      <div className="pf-bal-acc-actions">
+        <button type="button" className="pf-button" onClick={save}>{t("Save")}</button>
+        <button type="button" className="pf-chip" onClick={onClose}>{t("Cancel")}</button>
+        {onRemove && !account.is_default && (
+          <button type="button" className="pf-chip" style={{ marginInlineStart: "auto", color: confirm ? "#fff" : "var(--pf-red)", background: confirm ? "var(--pf-red)" : undefined }}
+            onClick={() => (confirm ? (onRemove(), onClose()) : setConfirm(true))}>
+            <X size={13} /> {confirm ? t("Tap again to remove this account") : t("Remove account")}
+          </button>
+        )}
       </div>
     </div>
   );
@@ -435,6 +497,7 @@ function Total({ label, value, currency, balanced }: { label: string; value: num
 function Line({ line, d, color, currency, edit, since }: { line: BalanceLine; d: number | null; color: string; currency: string; edit?: Edit; since?: string }) {
   const editable = edit && line.kind === "manual";
   const [open, setOpen] = useState(false);
+  const [editingAcct, setEditingAcct] = useState<string | null>(null);
   // Accounts always unfold (with "+ Add account" at the end), even with none yet.
   const addAccount = line.id === "accounts" ? edit?.onAddAccount : undefined;
   const parts = line.parts?.length ? line.parts : addAccount ? [] : null;
@@ -494,6 +557,16 @@ function Line({ line, d, color, currency, edit, since }: { line: BalanceLine; d:
                 </div>
               ) : null;
             const canTick = (p.advance && !!edit?.onAdvance) || (p.receive && !!edit?.onReceive);
+            const acct = line.id === "accounts" && edit?.onEditAccount ? edit.accounts?.find((a) => a.id === p.id) : undefined;
+            if (acct && editingAcct === p.id) {
+              const form = (
+                <EditAccount key={p.id} i={i} account={acct} bookings={edit?.accountBookings?.[p.id] ?? 0}
+                  onSave={(a) => edit!.onEditAccount!(p.id, a)}
+                  onRemove={edit?.onRemoveAccount ? () => edit.onRemoveAccount!(p.id) : undefined}
+                  onClose={() => setEditingAcct(null)} />
+              );
+              return heading ? [heading, form] : form;
+            }
             const body = (
               <>
                 <span className="pf-bal-part-name">
@@ -514,6 +587,11 @@ function Line({ line, d, color, currency, edit, since }: { line: BalanceLine; d:
                     </ReceiveTick>
                   )}
                   {!canTick && p.name}
+                  {acct && (
+                    <button type="button" className="pf-bal-acc-edit" tabIndex={open ? 0 : -1} aria-label={t("Edit account")} title={t("Edit account")} onClick={() => setEditingAcct(p.id)}>
+                      <Pencil size={12} />
+                    </button>
+                  )}
                   {p.hint && <span className="pf-bal-part-hint">{p.hint}</span>}
                 </span>
                 {p.flow != null && edit?.onAccount ? (

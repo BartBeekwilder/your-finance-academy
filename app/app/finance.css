@@ -7003,3 +7003,7 @@ button.pf-fill-way:disabled { opacity: 0.5; cursor: default; }
 .pf-pt-label b { color: var(--pf-ink); }
 .pf-pt-salary { color: #30d158; }
 @media (max-width: 640px) { .pf-pt-stats { grid-template-columns: minmax(0, 1fr); } }
+/* Edit an account in the unfolded Accounts (Bart, 2 Dec). */
+.pf-bal-acc-edit { all: unset; cursor: pointer; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-inline-start: 6px; border-radius: 6px; color: var(--pf-ink-3); vertical-align: -5px; opacity: 0.55; transition: opacity 0.15s, background 0.15s, color 0.15s; }
+.pf-bal-part:hover .pf-bal-acc-edit, .pf-bal-acc-edit:focus-visible { opacity: 1; }
+.pf-bal-acc-edit:hover { background: rgba(255, 255, 255, 0.08); color: var(--pf-ink); }
