@@ -53,7 +53,7 @@ left off (this block), then begin with the first open step.
   public/home/index.html at those files instead of the hotlink (keep the
   fallback button). What Bart saw on Windows was only our fallback button.
   To do: ask Bart's OK to push to main; flip both switches on approval day.
-  Privacy page doesn't mention "how you found us" yet (ask Bart).
+  Privacy page: Bart (2 Dec) — no need to mention "how you found us".
 - Rest of the promo list (not started): 3. translate the 1 Dec texts (only
   nl now; 15 languages show English), 4. Month Wrapped share card,
   5. homepage section "Nieuw: de app" with iPhone screenshots.
