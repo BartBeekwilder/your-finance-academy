@@ -256,7 +256,9 @@
     "Belastingaangifte: een nieuwe pagina met wat de aangifte vraagt: je saldi en beleggingen op 1 januari, je schulden, de betaalde hypotheekrente, je inkomen en giften en zorgkosten om na te kijken.",
     /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquiditeit: 'Haal ik het tot payday?' staat nu hier, helemaal uitgeklapt: wat er over is op payday, wat je normaal per dag uitgeeft en het meeste dat je per dag kunt uitgeven.",
     "Dashboard: bij Uitgaven per categorie tellen de vaste lasten van deze maand nu live mee, ook die nog moeten afgaan.",
-    "Dashboard: in Inkomen vs uitgaven lopen de stippellijnen nu naar het verwachte einde van de maand; de bolletjes laten live zien waar je nu staat."
+    "Dashboard: in Inkomen vs uitgaven lopen de stippellijnen nu naar het verwachte einde van de maand; de bolletjes laten live zien waar je nu staat.",
+    /*loan original + payments made, edit in check-in, live 2 Dec*/ "Leningen: vul ook het oorspronkelijke bedrag in en hoeveel termijnen je al hebt betaald. Je ziet hoeveel je al hebt afgelost en bij welke termijn je bent. Weet je het aantal niet, dan rekent de app het uit.",
+    "Boeken bijwerken: tik op een uitgave of inkomst in de lijst om hem aan te passen of te verwijderen."
   ];
 
   var L = {
@@ -501,7 +503,9 @@
       "Tax return: a new page with what the return asks for: your balances and investments on 1 January, your debts, the mortgage interest paid, your income, and gifts and medical costs to check.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidity: 'Will I make it to payday?' now lives here, fully open: what's left on payday, what you usually spend a day and the most you can spend a day.",
       "Dashboard: Spending by category now counts this month's fixed costs live, including the ones still to come.",
-      "Dashboard: in Income vs spent the dotted lines now run to the expected month end; the dots show live where you are now."
+      "Dashboard: in Income vs spent the dotted lines now run to the expected month end; the dots show live where you are now.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Loans: also enter the original amount and how many payments you've made. You see how much you've paid off and which payment you're at. Don't know the number? The app works it out.",
+      "Update your books: tap an expense or income in the list to change or remove it."
     ],
     de: [
       /*0*/ "Funktionen", "Anmelden", "Live-Demo ansehen", "Dein ganzes Finanzleben, live.",
@@ -744,7 +748,9 @@
       "Steuererklärung: eine neue Seite mit dem, was die Erklärung fragt: deine Stände und Anlagen am 1. Januar, deine Schulden, die gezahlten Hypothekenzinsen, dein Einkommen sowie Spenden und Krankheitskosten zum Prüfen.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidität: 'Schaffe ich es bis zum Zahltag?' ist jetzt hier, ganz aufgeklappt: was am Zahltag übrig ist, was du normalerweise pro Tag ausgibst und wie viel du höchstens pro Tag ausgeben kannst.",
       "Dashboard: Ausgaben nach Kategorie zählen die Fixkosten dieses Monats jetzt live mit, auch die noch kommenden.",
-      "Dashboard: In Einnahmen vs. Ausgaben laufen die gestrichelten Linien jetzt zum erwarteten Monatsende; die Punkte zeigen live, wo du gerade stehst."
+      "Dashboard: In Einnahmen vs. Ausgaben laufen die gestrichelten Linien jetzt zum erwarteten Monatsende; die Punkte zeigen live, wo du gerade stehst.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Kredite: trag auch den ursprünglichen Betrag ein und wie viele Raten du schon gezahlt hast. Du siehst, wie viel du schon getilgt hast und bei welcher Rate du bist. Kennst du die Zahl nicht, rechnet die App sie aus.",
+      "Bücher aktualisieren: tippe auf eine Ausgabe oder Einnahme in der Liste, um sie zu ändern oder zu löschen."
     ],
     fr: [
       /*0*/ "Fonctionnalités", "Se connecter", "Voir la démo en direct", "Toute votre vie financière, en direct.",
@@ -987,7 +993,9 @@
       "Déclaration d'impôts : une nouvelle page avec ce que la déclaration demande : vos soldes et placements au 1er janvier, vos dettes, les intérêts d'emprunt payés, vos revenus, et les dons et frais médicaux à vérifier.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidités : « Vais-je tenir jusqu'à la paie ? » est désormais ici, entièrement déplié : ce qui reste le jour de paie, ce que tu dépenses d'habitude par jour et le maximum que tu peux dépenser par jour.",
       "Tableau de bord : les dépenses par catégorie comptent désormais en direct les charges fixes du mois, y compris celles à venir.",
-      "Tableau de bord : dans Revenus vs dépenses, les pointillés vont maintenant jusqu'à la fin de mois prévue ; les points montrent en direct où tu en es."
+      "Tableau de bord : dans Revenus vs dépenses, les pointillés vont maintenant jusqu'à la fin de mois prévue ; les points montrent en direct où tu en es.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Prêts : indique aussi le montant initial et le nombre d'échéances déjà payées. Tu vois combien tu as déjà remboursé et à quelle échéance tu en es. Tu ne connais pas le nombre ? L'appli le calcule.",
+      "Mettre à jour tes comptes : touche une dépense ou un revenu dans la liste pour le modifier ou le supprimer."
     ],
     es: [
       /*0*/ "Funciones", "Iniciar sesión", "Ver la demo en vivo", "Toda tu vida financiera, en vivo.",
@@ -1230,7 +1238,9 @@
       "Declaración de la renta: una página nueva con lo que pide la declaración: tus saldos e inversiones a 1 de enero, tus deudas, los intereses hipotecarios pagados, tus ingresos, y donativos y gastos médicos para revisar.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidez: '¿Llego al día de cobro?' ahora está aquí, totalmente desplegado: lo que queda el día de cobro, lo que sueles gastar al día y lo máximo que puedes gastar al día.",
       "Panel: Gastos por categoría ahora cuenta en vivo los gastos fijos del mes, también los que aún están por llegar.",
-      "Panel: en Ingresos vs gastos las líneas punteadas llegan ahora al final de mes previsto; los puntos muestran en vivo dónde estás ahora."
+      "Panel: en Ingresos vs gastos las líneas punteadas llegan ahora al final de mes previsto; los puntos muestran en vivo dónde estás ahora.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Préstamos: introduce también el importe original y cuántas cuotas has pagado ya. Ves cuánto has amortizado y en qué cuota vas. ¿No sabes el número? La app lo calcula.",
+      "Actualizar tus cuentas: toca un gasto o ingreso de la lista para cambiarlo o eliminarlo."
     ],
     it: [
       /*0*/ "Funzioni", "Accedi", "Guarda la demo dal vivo", "Tutta la tua vita finanziaria, dal vivo.",
@@ -1473,7 +1483,9 @@
       "Dichiarazione dei redditi: una nuova pagina con ciò che la dichiarazione chiede: saldi e investimenti al 1° gennaio, debiti, interessi del mutuo pagati, entrate, e donazioni e spese mediche da controllare.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidità: 'Arrivo allo stipendio?' ora è qui, tutto aperto: quanto resta il giorno di paga, quanto spendi di solito al giorno e il massimo che puoi spendere al giorno.",
       "Dashboard: le spese per categoria ora contano in diretta i costi fissi del mese, anche quelli ancora da pagare.",
-      "Dashboard: in Entrate vs uscite le linee tratteggiate arrivano ora alla fine del mese prevista; i punti mostrano in diretta dove sei ora."
+      "Dashboard: in Entrate vs uscite le linee tratteggiate arrivano ora alla fine del mese prevista; i punti mostrano in diretta dove sei ora.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Prestiti: inserisci anche l'importo originale e quante rate hai già pagato. Vedi quanto hai già rimborsato e a che rata sei. Non sai il numero? Lo calcola l'app.",
+      "Aggiorna i conti: tocca una spesa o un'entrata nell'elenco per modificarla o eliminarla."
     ],
     "pt-BR": [
       /*0*/ "Recursos", "Entrar", "Ver a demo ao vivo", "Toda a sua vida financeira, ao vivo.",
@@ -1716,7 +1728,9 @@
       "Declaração de imposto: uma nova página com o que a declaração pede: saldos e investimentos em 1º de janeiro, dívidas, juros do financiamento pagos, sua renda, e doações e despesas médicas para conferir.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Liquidez: 'Chego até o dia do pagamento?' agora fica aqui, todo aberto: o que sobra no dia do pagamento, quanto você costuma gastar por dia e o máximo que pode gastar por dia.",
       "Painel: Gastos por categoria agora contam ao vivo os custos fixos do mês, inclusive os que ainda vão sair.",
-      "Painel: em Receitas vs gastos as linhas pontilhadas agora vão até o fim do mês previsto; os pontos mostram ao vivo onde você está."
+      "Painel: em Receitas vs gastos as linhas pontilhadas agora vão até o fim do mês previsto; os pontos mostram ao vivo onde você está.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Empréstimos: informe também o valor original e quantas parcelas você já pagou. Você vê quanto já quitou e em que parcela está. Não sabe o número? O app calcula.",
+      "Atualizar suas contas: toque em uma despesa ou receita da lista para alterá-la ou removê-la."
     ],
     pl: [
       /*0*/ "Funkcje", "Zaloguj się", "Zobacz demo na żywo", "Całe twoje życie finansowe, na żywo.",
@@ -1959,7 +1973,9 @@
       "Zeznanie podatkowe: nowa strona z tym, o co pyta zeznanie: salda i inwestycje na 1 stycznia, długi, zapłacone odsetki od kredytu, dochody oraz darowizny i koszty leczenia do sprawdzenia.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Płynność: 'Czy dotrwam do wypłaty?' jest teraz tutaj, w pełni rozwinięte: ile zostanie w dniu wypłaty, ile zwykle wydajesz dziennie i ile najwyżej możesz wydać dziennie.",
       "Pulpit: Wydatki według kategorii liczą teraz na żywo stałe koszty tego miesiąca, także te, które dopiero przyjdą.",
-      "Pulpit: w Dochody vs wydatki przerywane linie biegną teraz do przewidywanego końca miesiąca; kropki pokazują na żywo, gdzie jesteś teraz."
+      "Pulpit: w Dochody vs wydatki przerywane linie biegną teraz do przewidywanego końca miesiąca; kropki pokazują na żywo, gdzie jesteś teraz.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Kredyty: wpisz też pierwotną kwotę i liczbę zapłaconych rat. Widzisz, ile już spłaciłeś i na której racie jesteś. Nie znasz liczby? Aplikacja ją obliczy.",
+      "Aktualizacja ksiąg: dotknij wydatku lub przychodu na liście, aby go zmienić lub usunąć."
     ],
     tr: [
       /*0*/ "Özellikler", "Giriş yap", "Canlı demoyu gör", "Tüm finansal hayatın, canlı.",
@@ -2202,7 +2218,9 @@
       "Vergi beyannamesi: beyannamenin istediklerini gösteren yeni sayfa: 1 Ocak bakiyelerin ve yatırımların, borçların, ödenen konut kredisi faizi, gelirin ve kontrol edilecek bağışlar ile sağlık giderleri.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Likidite: 'Maaş gününe yetişir mi?' artık burada, tamamen açık: maaş gününde ne kalacağı, günde genelde ne harcadığın ve günde en fazla ne harcayabileceğin.",
       "Pano: Kategoriye göre harcamalar artık bu ayın sabit giderlerini, henüz çıkacak olanlar dahil, canlı sayıyor.",
-      "Pano: Gelir ve harcama grafiğinde kesikli çizgiler artık beklenen ay sonuna gidiyor; noktalar şu an nerede olduğunu canlı gösteriyor."
+      "Pano: Gelir ve harcama grafiğinde kesikli çizgiler artık beklenen ay sonuna gidiyor; noktalar şu an nerede olduğunu canlı gösteriyor.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Krediler: ilk tutarı ve kaç taksit ödediğini de gir. Ne kadarını ödediğini ve kaçıncı taksitte olduğunu görürsün. Sayıyı bilmiyor musun? Uygulama hesaplar.",
+      "Kayıtları güncelle: değiştirmek veya silmek için listedeki bir harcamaya ya da gelire dokun."
     ],
     ru: [
       /*0*/ "Возможности", "Войти", "Смотреть живое демо", "Вся ваша финансовая жизнь — вживую.",
@@ -2445,7 +2463,9 @@
       "Налоговая декларация: новая страница с тем, что спрашивает декларация: остатки и инвестиции на 1 января, долги, уплаченные проценты по ипотеке, доход, а также пожертвования и медицинские расходы для проверки.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Ликвидность: «Дотяну ли до зарплаты?» теперь здесь, полностью раскрыто: сколько останется в день зарплаты, сколько ты обычно тратишь в день и сколько максимум можешь тратить в день.",
       "Панель: расходы по категориям теперь учитывают постоянные расходы месяца в реальном времени, включая ещё предстоящие.",
-      "Панель: в графике «Доходы и расходы» пунктир теперь идёт к ожидаемому концу месяца; точки в реальном времени показывают, где ты сейчас."
+      "Панель: в графике «Доходы и расходы» пунктир теперь идёт к ожидаемому концу месяца; точки в реальном времени показывают, где ты сейчас.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Кредиты: укажи также исходную сумму и сколько платежей ты уже внёс. Ты видишь, сколько уже погашено и на каком ты платеже. Не знаешь число? Приложение посчитает.",
+      "Обновление учёта: нажми на расход или доход в списке, чтобы изменить или удалить его."
     ],
     ar: [
       /*0*/ "الميزات", "تسجيل الدخول", "شاهد العرض المباشر", "حياتك المالية كلها، مباشرة.",
@@ -2688,7 +2708,9 @@
       "الإقرار الضريبي: صفحة جديدة بما يطلبه الإقرار: أرصدتك واستثماراتك في 1 يناير، وديونك، وفوائد الرهن المدفوعة، ودخلك، والتبرعات والتكاليف الطبية للمراجعة.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "السيولة: «هل سأصل إلى يوم الراتب؟» أصبحت هنا، مفتوحة بالكامل: ما يتبقى يوم الراتب، وما تنفقه عادة في اليوم، وأقصى ما يمكنك إنفاقه في اليوم.",
       "لوحة التحكم: الإنفاق حسب الفئة يحسب الآن التكاليف الثابتة لهذا الشهر مباشرة، بما فيها التي لم تُدفع بعد.",
-      "لوحة التحكم: في الدخل مقابل الإنفاق تمتد الخطوط المنقطة الآن إلى نهاية الشهر المتوقعة؛ وتُظهر النقاط مباشرة أين أنت الآن."
+      "لوحة التحكم: في الدخل مقابل الإنفاق تمتد الخطوط المنقطة الآن إلى نهاية الشهر المتوقعة؛ وتُظهر النقاط مباشرة أين أنت الآن.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "القروض: أدخل أيضًا المبلغ الأصلي وعدد الأقساط التي دفعتها. ترى كم سددت وفي أي قسط أنت. لا تعرف العدد؟ التطبيق يحسبه.",
+      "تحديث دفاترك: اضغط على مصروف أو دخل في القائمة لتعديله أو حذفه."
     ],
     hi: [
       /*0*/ "फ़ीचर", "लॉग इन", "लाइव डेमो देखें", "आपकी पूरी वित्तीय ज़िंदगी, लाइव।",
@@ -2931,7 +2953,9 @@
       "आयकर रिटर्न: नया पेज जिसमें वह सब है जो रिटर्न पूछता है: 1 जनवरी को आपकी शेष राशि और निवेश, कर्ज, चुकाया गया गृह ऋण ब्याज, आय, और जांचने के लिए दान व चिकित्सा खर्च।",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "तरलता: 'क्या मैं वेतन दिवस तक पहुँचूँगा?' अब यहाँ है, पूरी तरह खुला: वेतन दिवस पर कितना बचेगा, आप आमतौर पर रोज़ कितना खर्च करते हैं और रोज़ अधिकतम कितना खर्च कर सकते हैं।",
       "डैशबोर्ड: श्रेणी के अनुसार खर्च अब इस महीने की निश्चित लागतों को लाइव गिनता है, आने वाली लागतों सहित।",
-      "डैशबोर्ड: आय बनाम खर्च में बिंदीदार रेखाएँ अब अनुमानित महीने के अंत तक जाती हैं; बिंदु लाइव दिखाते हैं कि आप अभी कहाँ हैं।"
+      "डैशबोर्ड: आय बनाम खर्च में बिंदीदार रेखाएँ अब अनुमानित महीने के अंत तक जाती हैं; बिंदु लाइव दिखाते हैं कि आप अभी कहाँ हैं।",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "लोन: मूल राशि और अब तक चुकाई गई किस्तें भी भरें। आप देखते हैं कि कितना चुका दिया और कौन-सी किस्त चल रही है। संख्या नहीं पता? ऐप गणना कर देता है।",
+      "हिसाब अपडेट करें: सूची में किसी खर्च या आय पर टैप करके उसे बदलें या हटाएँ।"
     ],
     id: [
       /*0*/ "Fitur", "Masuk", "Lihat demo langsung", "Seluruh kehidupan finansialmu, secara langsung.",
@@ -3174,7 +3198,9 @@
       "SPT pajak: halaman baru berisi yang diminta SPT: saldo dan investasimu per 1 Januari, utang, bunga KPR yang dibayar, pendapatan, serta donasi dan biaya medis untuk dicek.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Likuiditas: 'Cukupkah sampai gajian?' kini ada di sini, terbuka penuh: sisa uang saat gajian, pengeluaran harianmu biasanya, dan batas maksimal pengeluaran per hari.",
       "Dasbor: Pengeluaran per kategori kini menghitung biaya tetap bulan ini secara langsung, termasuk yang belum dibayar.",
-      "Dasbor: di Pemasukan vs pengeluaran garis putus-putus kini menuju perkiraan akhir bulan; titik menunjukkan posisimu sekarang secara langsung."
+      "Dasbor: di Pemasukan vs pengeluaran garis putus-putus kini menuju perkiraan akhir bulan; titik menunjukkan posisimu sekarang secara langsung.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Pinjaman: isi juga jumlah awal dan berapa cicilan yang sudah kamu bayar. Kamu melihat berapa yang sudah lunas dan di cicilan ke berapa. Tidak tahu jumlahnya? Aplikasi menghitungnya.",
+      "Perbarui catatan: ketuk pengeluaran atau pemasukan di daftar untuk mengubah atau menghapusnya."
     ],
     ja: [
       /*0*/ "機能", "ログイン", "ライブデモを見る", "あなたのお金のすべてを、ライブで。",
@@ -3417,7 +3443,9 @@
       "確定申告：申告に必要なものをまとめた新ページ。1月1日の残高と投資、負債、支払った住宅ローン利息、収入、確認用の寄付と医療費。",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "流動性:「給料日までもつ?」はここに移り、すべて開いた状態で表示されます。給料日に残る額、ふだんの1日の支出、1日に使える上限。",
       "ダッシュボード:カテゴリ別支出で、今月の固定費をこれから引き落とされる分も含めてリアルタイムに数えるようになりました。",
-      "ダッシュボード:収入と支出の点線は月末の見込みまで伸びるようになり、点は今の位置をリアルタイムで示します。"
+      "ダッシュボード:収入と支出の点線は月末の見込みまで伸びるようになり、点は今の位置をリアルタイムで示します。",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "ローン：当初の金額と支払済みの回数も入力できます。いくら返済したか、何回目の支払いかがわかります。回数がわからなければアプリが計算します。",
+      "記録の更新：リストの支出や収入をタップすると、変更や削除ができます。"
     ],
     ko: [
       /*0*/ "기능", "로그인", "라이브 데모 보기", "당신의 모든 재정 생활, 실시간으로.",
@@ -3660,7 +3688,9 @@
       "세금 신고: 신고에 필요한 내용을 모은 새 페이지. 1월 1일 잔액과 투자, 부채, 납부한 주택담보대출 이자, 수입, 확인할 기부금과 의료비.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "유동성: '월급날까지 버틸 수 있을까?'가 이제 여기에 모두 펼쳐져 있습니다. 월급날 남는 돈, 평소 하루 지출, 하루 최대 지출 가능액.",
       "대시보드: 카테고리별 지출이 이번 달 고정비를 아직 나가지 않은 것까지 포함해 실시간으로 계산합니다.",
-      "대시보드: 수입 대 지출 그래프의 점선이 이제 예상 월말까지 이어지고, 점은 지금 위치를 실시간으로 보여 줍니다."
+      "대시보드: 수입 대 지출 그래프의 점선이 이제 예상 월말까지 이어지고, 점은 지금 위치를 실시간으로 보여 줍니다.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "대출: 원래 금액과 지금까지 낸 횟수도 입력하세요. 얼마나 갚았는지, 몇 회차인지 볼 수 있어요. 횟수를 모르면 앱이 계산해요.",
+      "장부 업데이트: 목록의 지출이나 수입을 탭하면 수정하거나 삭제할 수 있어요."
     ],
     vi: [
       /*0*/ "Tính năng", "Đăng nhập", "Xem bản demo trực tiếp", "Toàn bộ đời sống tài chính của bạn, trực tiếp.",
@@ -3903,7 +3933,9 @@
       "Khai thuế: trang mới với những gì tờ khai cần: số dư và khoản đầu tư ngày 1 tháng 1, các khoản nợ, lãi vay mua nhà đã trả, thu nhập, cùng quyên góp và chi phí y tế để kiểm tra.",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "Thanh khoản: 'Tôi có trụ được đến ngày lương?' giờ nằm ở đây, mở sẵn toàn bộ: số còn lại vào ngày lương, mức chi thường ngày và mức chi tối đa mỗi ngày.",
       "Bảng điều khiển: Chi tiêu theo danh mục giờ tính trực tiếp các khoản cố định của tháng này, kể cả các khoản sắp đến.",
-      "Bảng điều khiển: trong Thu nhập so với chi tiêu, các đường chấm giờ kéo đến cuối tháng dự kiến; các chấm cho thấy trực tiếp bạn đang ở đâu."
+      "Bảng điều khiển: trong Thu nhập so với chi tiêu, các đường chấm giờ kéo đến cuối tháng dự kiến; các chấm cho thấy trực tiếp bạn đang ở đâu.",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "Khoản vay: nhập thêm số tiền ban đầu và số kỳ bạn đã trả. Bạn thấy đã trả được bao nhiêu và đang ở kỳ thứ mấy. Không biết số kỳ? Ứng dụng sẽ tính.",
+      "Cập nhật sổ sách: chạm vào một khoản chi hoặc thu trong danh sách để sửa hoặc xóa."
     ],
     "zh-Hans": [
       /*0*/ "功能", "登录", "查看实时演示", "你的全部财务生活，实时呈现。",
@@ -4146,7 +4178,9 @@
       "纳税申报：新页面汇总申报所需内容：1月1日的余额与投资、负债、已付房贷利息、收入，以及待核对的捐赠和医疗费用。",
       /*payday on Liquidity, fixed costs live by category, month-end forecast lines, live 1 Dec*/ "流动性：「我能撑到发薪日吗？」现在放在这里，完全展开：发薪日还剩多少、你平时每天花多少，以及每天最多能花多少。",
       "仪表盘：按类别支出现在实时计入本月的固定支出，包括尚未扣款的部分。",
-      "仪表盘：在收入与支出图中，虚线现在延伸到预计的月底；圆点实时显示你现在的位置。"
+      "仪表盘：在收入与支出图中，虚线现在延伸到预计的月底；圆点实时显示你现在的位置。",
+      /*loan original + payments made, edit in check-in, live 2 Dec*/ "贷款：还可以填写原始金额和已还期数。你能看到已还了多少、现在是第几期。不知道期数？应用会帮你算出来。",
+      "更新账本：点按列表中的一笔支出或收入即可修改或删除。"
     ]
   };
 
