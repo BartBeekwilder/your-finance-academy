@@ -4,11 +4,28 @@ Read this first on any computer. It says where the project stands, how to
 run it, and what's next. Keep it up to date at the end of every session
 (Claude: update this file and commit it before finishing).
 
-Last updated: 2026-12-01 (evening, Windows → Mac).
+Last updated: 2026-12-02 (Mac).
 
 ## >>> START HERE (Bart: "zeg waar we gebleven waren") <<<
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
+
+2 Dec — Mac:
+- LIVE (main = a239ec6, cherry-picked from web-app WITHOUT the 1 Dec sources /
+  App Store-badge work, which is still only on web-app): Loans: original
+  amount + payments made (`Loan.original`, `Loan.terms_paid`; empty =
+  estimated from the original by annuity maths, loans.ts termsBefore/termsOf),
+  cards show "€ X of € Y paid off" and "Payment n of N (estimated)", bar from
+  the original amount. Check-in ("Boeken bijwerken"): tap a booking → the
+  shared transaction editor (edit / delete). /updates 2 Dec (17 languages).
+- iOS (fixes-nov28 cdcd924, pushed, tests green, NOT yet looked at in the
+  simulator): the same loan fields + Loans.maxMonths 1200 (was 600 — a long
+  DUO loan showed "never paid off") and the debt chart up to 100 years.
+  Check-in edit is web-only for now (on the port list, Notes p5570).
+- New CLAUDE.md in both repos (commands + architecture); it no longer loads
+  this whole file — read START HERE.
+- Mac: podcast summaries skill (~/.claude/skills/podcast-samenvatting) →
+  iCloud Drive/Podcasts/Bibliotheek.html; pinned "Podcasts" session.
 
 1 Dec — Windows (Bart waits for App Store approval, then wants to promote):
 - LIVE (main = 478baee): payday tile moved to Liquidity (Month, all open;
