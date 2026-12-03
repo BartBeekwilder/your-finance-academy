@@ -265,6 +265,17 @@
   }
   .phone__copy h2 { margin: 0 0 10px; font: 700 clamp(30px, 3.4vw, 52px)/1 var(--f); letter-spacing: -0.035em; }
   .phone__copy p { margin: 0 0 22px; color: var(--c-ink-2); }
+  /* Buttons side by side with room between them; wrap when narrow (Bart, 3 Dec). */
+  .phone__copy { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; }
+  .phone__copy h2, .phone__copy p { flex-basis: 100%; }
+  .phone__copy p { margin-bottom: 10px; }
+  /* Narrow screens: the copy sits over the phone, so give it a dark glass panel to stay readable. */
+  @media (max-width: 760px) {
+    .phone__copy { inset-inline: var(--g); max-width: none; padding: 18px 18px 20px; border-radius: 18px;
+      background: oklch(14% 0.02 260 / 0.78); -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+      box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.08) inset, 0 20px 50px -20px oklch(0% 0 0 / 0.8); }
+    .phone__copy p { color: var(--c-ink); }
+  }
 
   /* pricing: B's mono table */
   .pricing { padding: clamp(80px, 12vh, 140px) var(--g); max-width: 1200px; margin: 0 auto; }
