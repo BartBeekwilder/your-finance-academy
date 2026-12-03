@@ -154,6 +154,7 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
         <small>{net ? t("Mortgage less the tax refund {amount}; the refund is out of the income too", { amount: money(refund, currency) }) : t("As it goes through your account: the mortgage in full, the tax refund {amount} as income", { amount: money(refund, currency) })}</small>
       </div>
     )}
+    <div className="pf-cattiles-wrap">
     <div className="pf-cattiles-row">
     <div className="pf-cattiles" role="tablist" aria-label={t("Categories")}>
       <button type="button" role="tab" aria-selected={selected === null} className="pf-cattile" data-on={selected === null} style={{ ["--c" as string]: "#ff453a" }} onClick={() => onSelect(null)}>
@@ -201,6 +202,7 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
     {income > 0 && <IncomeRing rows={rows} income={income} currency={currency} label={mode === "year" && !past ? t("of this year's income spent") : t("of your income spent")} />}
     {soFar && soFar.income > 0 && <IncomeRing rows={soFar.rows} income={soFar.income} currency={currency} label={t("of the income earned so far spent")} />}
     {fixedRows.length > 0 && income > 0 && <IncomeRing rows={fixedRows} income={income} currency={currency} label={t("of your income goes to fixed costs")} />}
+    </div>
     </div>
     </div>
     </>

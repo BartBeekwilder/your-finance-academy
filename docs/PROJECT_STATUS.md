@@ -4,13 +4,32 @@ Read this first on any computer. It says where the project stands, how to
 run it, and what's next. Keep it up to date at the end of every session
 (Claude: update this file and commit it before finishing).
 
-Last updated: 2026-12-02 (Mac).
+Last updated: 2026-12-03 (Windows).
 
 ## >>> START HERE (Bart: "zeg waar we gebleven waren") <<<
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
 
-2 Dec (evening) — Mac, iOS parity:
+3 Dec — Windows, Expenses (on `web-app`, NOT live; Bart: no /updates entry):
+- Category tiles + income rings: a container query; narrower than 1040px
+  the rings are one equal-height row above the tiles (they slid over the
+  tiles and squeezed them into one column).
+- "Spending per category, added up" now counts this month's fixed costs
+  (booked + still to come) spread over the month, like the live tiles.
+- New "To 31 Dec <year>" view in that card: history from 1 January (or the
+  first month with spending this year), then a forecast per category to the
+  end of the year — or of next year from October (lib/finance/budgetForecast,
+  4 tests). The list beside the chart holds a slim budget slider per
+  variable category (fixed costs: a tag), one "All variable budgets" slider
+  (0 to −50%, withGoal rounding), the totals Forecast → With your budgets
+  and the saving; the old forecast stays as a dashed line with the gap
+  shaded green/red; "Save as my budgets" stores them from this month on.
+- OPEN: port to iOS (Bart's same-figures rule); new texts English only
+  (translations batched later); Bart still to choose the horizon (as is /
+  always 12 months / a choice in the card) and maybe buttons This month ·
+  This year · Forecast. Seen in passing: a category tile and the added-up
+  chart disagree for one category — not looked into.
+
 - iOS branch `ios-parity-dec02` (from fixes-nov28, PUSHED, 100 tests green,
   backup branch backup/before-ios-parity-dec02). Ported from the web:
   earned-today tile removed; check-in rows open the editor; Accounts sheet

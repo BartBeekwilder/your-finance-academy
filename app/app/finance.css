@@ -5653,12 +5653,21 @@ span.pf-cmp-chip { cursor: default; }
 .pf-wf-bar[data-kind="total"][data-neg] { background: linear-gradient(180deg, #ff453a, rgba(255, 69, 58, 0.45)); box-shadow: 0 0 14px rgba(255, 69, 58, 0.35); }
 
 /* Expenses: the tiles with a ring on the right — share of income spent. */
-.pf-cattiles-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: stretch; }
-@media (max-width: 700px) { .pf-cattiles-row { grid-template-columns: minmax(0, 1fr); } }
-.pf-incomerings { display: flex; gap: 10px; align-items: flex-start; }
-.pf-incomerings > .pf-incomering { width: 172px; min-width: 0; flex-direction: column; align-items: flex-start; padding: 14px; }
+.pf-cattiles-wrap { container-type: inline-size; }
+/* Side by side only when both fit (3 Dec, Bart: on a narrower window the
+   rings slid over the tiles and the tiles became one thin column). Narrower:
+   the rings as one row above the tiles, the tiles across the full width. */
+.pf-cattiles-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+.pf-cattiles-row > .pf-incomerings { order: -1; }
+@container (min-width: 1040px) {
+  .pf-cattiles-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .pf-cattiles-row > .pf-incomerings { order: 0; }
+  .pf-incomerings > .pf-incomering { width: 172px; }
+}
+/* The rings are always as tall as each other. */
+.pf-incomerings { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.pf-incomerings > .pf-incomering { min-width: 0; flex-direction: column; align-items: flex-start; padding: 14px; }
 .pf-incomerings:empty { display: none; }
-@media (max-width: 700px) { .pf-incomerings > .pf-incomering { flex: 1 1 0; width: auto; } }
 .pf-incomering { cursor: default; display: flex; align-items: center; gap: 12px; padding: 10px 16px 10px 10px; min-width: 250px; }
 .pf-incomering[data-over] { box-shadow: 0 0 0 1px rgba(255, 69, 58, 0.45) inset; }
 .pf-incomering-seg { transition: stroke-dasharray 0.7s cubic-bezier(0.2, 0.9, 0.25, 1), stroke-dashoffset 0.7s cubic-bezier(0.2, 0.9, 0.25, 1); animation: pf-ring-draw 0.9s cubic-bezier(0.2, 0.9, 0.25, 1) both; }
@@ -7007,3 +7016,101 @@ button.pf-fill-way:disabled { opacity: 0.5; cursor: default; }
 .pf-bal-acc-edit { all: unset; cursor: pointer; display: inline-grid; place-items: center; width: 22px; height: 22px; margin-inline-start: 6px; border-radius: 6px; color: var(--pf-ink-3); vertical-align: -5px; opacity: 0.55; transition: opacity 0.15s, background 0.15s, color 0.15s; }
 .pf-bal-part:hover .pf-bal-acc-edit, .pf-bal-acc-edit:focus-visible { opacity: 1; }
 .pf-bal-acc-edit:hover { background: rgba(255, 255, 255, 0.08); color: var(--pf-ink); }
+
+/* Expenses › Spending per category › To year end: the forecast part shaded
+   (on the element), behind a dashed today line; the list beside the chart
+   holds the saving and every category's budget slider. */
+.pf-mix-today { stroke: var(--pf-ink-2); stroke-width: 1; stroke-dasharray: 4 4; }
+.pf-fc-head { display: grid; gap: 6px; }
+.pf-fc-label { font-size: 0.75rem; color: var(--pf-ink-2); }
+.pf-fc-totals { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 8px; }
+.pf-fc-tot { display: grid; gap: 1px; min-width: 0; }
+.pf-fc-tot small { font-size: 0.66rem; color: var(--pf-ink-3); }
+.pf-fc-tot b { font-size: 1.15rem; line-height: 1.15; color: var(--pf-ink); white-space: nowrap; transition: color 0.3s, text-shadow 0.3s; }
+.pf-fc-tot[data-tone="good"] b { color: var(--pf-green); text-shadow: 0 0 16px rgba(48, 209, 88, 0.35); }
+.pf-fc-tot[data-tone="bad"] b { color: var(--pf-red); text-shadow: 0 0 16px rgba(255, 69, 58, 0.35); }
+.pf-fc-arrow { padding-bottom: 3px; color: var(--pf-ink-3); transition: color 0.3s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.pf-fc-arrow[data-on] { color: var(--pf-ink-2); transform: translateX(2px); }
+.pf-fc-saving { justify-self: start; font-size: 0.7rem; color: var(--pf-ink-3); padding: 3px 9px; border-radius: 999px; background: rgba(255, 255, 255, 0.05); transition: color 0.3s, background 0.3s; }
+.pf-fc-saving[data-tone="good"] { color: var(--pf-green); background: rgba(48, 209, 88, 0.12); }
+.pf-fc-saving[data-tone="bad"] { color: var(--pf-red); background: rgba(255, 69, 58, 0.12); }
+/* The forecast before the sliders: a dashed total, the gap to the new
+   total shaded green (saved) or red (extra). */
+.pf-mix-ghost { animation: pf-ghost-in 0.4s ease both; }
+@keyframes pf-ghost-in { from { opacity: 0; } }
+.pf-mix-ghost-line { stroke: rgba(255, 255, 255, 0.75); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.pf-mix-ghost-gap { fill: var(--pf-green); fill-opacity: 0.28; transition: fill 0.3s; }
+.pf-mix-ghost[data-tone="bad"] .pf-mix-ghost-gap { fill: var(--pf-red); }
+.pf-mix-ghost[data-tone="good"] .pf-mix-ghost-line { stroke: color-mix(in srgb, var(--pf-green) 70%, #fff); }
+.pf-mix-ghost[data-tone="bad"] .pf-mix-ghost-line { stroke: color-mix(in srgb, var(--pf-red) 70%, #fff); }
+.pf-fc-all { display: grid; grid-template-columns: auto minmax(0, 1fr) 44px; align-items: center; gap: 10px; margin-top: 2px; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--pf-line); }
+.pf-fc-all-name { font-size: 0.75rem; color: var(--pf-ink-2); white-space: nowrap; }
+.pf-fc-all b { justify-self: end; font-size: 0.8rem; color: var(--pf-ink-3); transition: color 0.3s; }
+.pf-fc-all b[data-on] { color: var(--pf-green); }
+/* A category's total in the list when its budget is slid. */
+.pf-mix-amount { transition: color 0.3s, text-shadow 0.3s; }
+.pf-mix-amount[data-tone="good"] { color: var(--pf-green); text-shadow: 0 0 12px rgba(48, 209, 88, 0.3); }
+.pf-mix-amount[data-tone="bad"] { color: var(--pf-red); text-shadow: 0 0 12px rgba(255, 69, 58, 0.3); }
+/* A list row with its slider under it (compact, so the list stays about
+   as tall as the chart beside it). */
+.pf-mix-rowwrap { display: grid; gap: 0; padding-bottom: 3px; border-radius: 8px; transition: opacity 0.2s, background 0.2s; }
+/* Pointing at or sliding one category only softens the rest (3 Dec, Bart:
+   the others dimmed too far to see the effect). */
+.pf-mix-rowwrap[data-dim="true"] { opacity: 0.72; }
+.pf-mix[data-controls] .pf-mix-row[data-dim="true"] { opacity: 1; }
+.pf-mix[data-controls] .pf-mix-bar span[data-dim="true"] { opacity: 0.6; }
+.pf-mix[data-controls] .pf-mix-band[data-dim="true"] { opacity: 0.62; }
+.pf-mix[data-controls] .pf-mix-band[data-lit] .pf-mix-fill { opacity: 0.95; }
+.pf-mix[data-controls] .pf-mix-list { gap: 1px; }
+.pf-mix[data-controls] .pf-mix-row { padding-block: 2px; }
+.pf-mix-rowwrap > .pf-mix-row:hover { background: transparent; }
+.pf-mix-rowwrap[data-lit] { background: rgba(255, 255, 255, 0.05); }
+.pf-fc-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 0 0 0 18px; }
+.pf-fc-val { display: flex; align-items: baseline; justify-content: flex-end; gap: 6px; min-width: 96px; white-space: nowrap; }
+.pf-fc-val b { font-size: 0.7rem; font-weight: 600; color: var(--pf-ink-2); }
+.pf-fc-val small { font-size: 0.64rem; transition: color 0.3s; }
+.pf-fc-val small[data-tone="good"] { color: var(--pf-green); }
+.pf-fc-val small[data-tone="bad"] { color: var(--pf-red); }
+.pf-fc-fixed { padding-left: 18px; font-size: 0.64rem; color: var(--pf-ink-3); }
+.pf-fc-foot { grid-column: 1 / -1; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; margin-top: 8px; animation: pf-chip-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+/* The budget slider: a hairline in the category's colour up to the value, a
+   small glowing thumb, and a tick where the budget stands now. */
+.pf-fc-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  margin: 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.35)) var(--base) 50% / 1px 7px no-repeat,
+    linear-gradient(90deg, color-mix(in srgb, var(--c) 55%, transparent), var(--c)) 0 50% / var(--fill, 0%) 2px no-repeat,
+    linear-gradient(rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.1)) 0 50% / 100% 2px no-repeat;
+  outline: none;
+  cursor: pointer;
+}
+.pf-fc-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--c), 0 0 10px var(--c);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
+}
+.pf-fc-range::-moz-range-thumb {
+  width: 11px;
+  height: 11px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 2px var(--c), 0 0 10px var(--c);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pf-fc-range:hover::-webkit-slider-thumb, .pf-fc-range:focus-visible::-webkit-slider-thumb { transform: scale(1.2); }
+.pf-fc-range:active::-webkit-slider-thumb { transform: scale(1.4); box-shadow: 0 0 0 2px var(--c), 0 0 16px var(--c); }
+.pf-fc-range:active::-moz-range-thumb { transform: scale(1.4); }
+/* Phone: the list sits under the chart, so the chart stays in view while
+   sliding. */
+@media (max-width: 860px) {
+  .pf-mix[data-controls] .pf-mix-layout > :first-child { position: sticky; top: 0; z-index: 2; background: var(--pf-card); padding-bottom: 8px; }
+}

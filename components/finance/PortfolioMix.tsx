@@ -79,7 +79,7 @@ export type MixLine = { id: string; name: string; color: string; values: number[
  *  switches it off or on (the stack reshapes smoothly; remembered per
  *  browser under `storageKey`). `lines` bottom up. */
 export function MixChart({
-  title, right, times, lines, currency, labelAt, nowLabel, nowPrefix, xTicks, storageKey, lit: litProp, onPick, note,
+  title, right, times, lines, currency, labelAt, nowLabel, nowPrefix, xTicks, storageKey, lit: litProp, onPick, note, futureFrom, footer, sideHead, rowExtra, sideFoot, toneOf, ghost,
 }: {
   title: string;
   right?: React.ReactNode;
@@ -96,6 +96,23 @@ export function MixChart({
   /** A band was clicked. */
   onPick?: (id: string) => void;
   note?: string;
+  /** From this moment on the bands are a forecast: drawn fainter, behind a
+   *  dashed "today" line. */
+  futureFrom?: number;
+  /** Below the chart, inside the card. */
+  footer?: React.ReactNode;
+  /** In place of the label and total above the list. */
+  sideHead?: React.ReactNode;
+  /** Under a line's row in the list (e.g. its budget slider). */
+  rowExtra?: (id: string) => React.ReactNode;
+  /** Below the list. */
+  sideFoot?: React.ReactNode;
+  /** Colours a line's amount in the list: green (less), red (more). */
+  toneOf?: (id: string) => "good" | "bad" | undefined;
+  /** The same lines as they were (e.g. before budgets were slid): their
+   *  total as a dashed line, the gap to today's total shaded green (less)
+   *  or red (more). Amount view only. */
+  ghost?: MixLine[];
 }) {
   const [mode, setMode] = useState<"amount" | "share">("amount");
   const [hover, setHover] = useState<number | null>(null);
@@ -140,7 +157,8 @@ export function MixChart({
     return () => ro.disconnect();
   }, []);
 
-  const peak = Math.max(1, ...targetTotals);
+  const ghostPeak = ghost ? Math.max(...times.map((_, k) => lines.reduce((t, l, i) => t + (ghost.find((g) => g.id === l.id)?.values[k] ?? l.values[k]) * targetW[i], 0))) : 0;
+  const peak = Math.max(1, ...targetTotals, mode === "amount" ? ghostPeak : 0);
   const [max] = useTween([mode === "share" ? 1 : niceMax(peak)], 480);
   if (times.length < 2) return null;
 
@@ -165,6 +183,15 @@ export function MixChart({
     const bottom = ks.map((k, i) => `L${x(times[k]).toFixed(1)},${y(lower[i]).toFixed(1)}`).reverse().join(" ");
     return { l, area: `${top} ${bottom} Z`, top };
   });
+
+  // The forecast as it was: a dashed total, and the gap shaded.
+  const ghostById = new Map((ghost ?? []).map((g) => [g.id, g]));
+  const ghostTotals = ghost && mode === "amount" ? ks.map((k) => lines.reduce((s, l, i) => s + (ghostById.get(l.id)?.values[k] ?? l.values[k]) * wOf(i), 0)) : null;
+  const ghostPath = ghostTotals ? ks.map((k, i) => `${i ? "L" : "M"}${x(times[k]).toFixed(1)},${y(ghostTotals[i]).toFixed(1)}`).join(" ") : "";
+  const ghostGap = ghostTotals
+    ? `${ks.map((k, i) => `${i ? "L" : "M"}${x(times[k]).toFixed(1)},${y(totals[k]).toFixed(1)}`).join(" ")} ${ks.map((k, i) => `L${x(times[k]).toFixed(1)},${y(ghostTotals[i]).toFixed(1)}`).reverse().join(" ")} Z`
+    : "";
+  const ghostLess = ghostTotals ? ghostTotals[ghostTotals.length - 1] >= totals[ks[ks.length - 1]] : true;
 
   const at = hover ?? times.length - 1;
   const total = totals[at];
@@ -199,6 +226,18 @@ export function MixChart({
             <path d={top} fill="none" stroke={l.color} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
           </g>
         ))}
+        {futureFrom != null && futureFrom < v1 && (
+          <g pointerEvents="none">
+            <rect x={x(futureFrom)} y={0} width={Math.max(W - x(futureFrom), 0)} height={H} fill="var(--pf-bg, #000)" fillOpacity={0.38} style={{ opacity: 1 }} className="pf-mix-future" />
+            <line x1={x(futureFrom)} x2={x(futureFrom)} y1={0} y2={H} className="pf-mix-today" vectorEffect="non-scaling-stroke" />
+          </g>
+        )}
+        {ghostTotals && (
+          <g pointerEvents="none" className="pf-mix-ghost" data-tone={ghostLess ? "good" : "bad"}>
+            <path d={ghostGap} className="pf-mix-ghost-gap" />
+            <path d={ghostPath} fill="none" className="pf-mix-ghost-line" vectorEffect="non-scaling-stroke" />
+          </g>
+        )}
         {hover != null && <line x1={x(times[hover])} x2={x(times[hover])} y1={0} y2={H} stroke="var(--pf-ink-2)" strokeWidth="1" vectorEffect="non-scaling-stroke" />}
       </svg>
       <div className="pf-mix-x" aria-hidden>
@@ -212,7 +251,7 @@ export function MixChart({
   );
 
   return (
-    <section className="pf-card pf-mix" style={{ padding: 18, display: "grid", gap: 14 }}>
+    <section className="pf-card pf-mix" data-controls={rowExtra ? true : undefined} style={{ padding: 18, display: "grid", gap: 14 }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 12, flexWrap: "wrap" }}>
           <span style={{ fontSize: "0.9rem", color: "var(--pf-ink-2)" }}>{title}</span>
@@ -229,10 +268,14 @@ export function MixChart({
           chart
         )}
         <div className="pf-mix-side" ref={side}>
-          <div key={label} className="pf-readout" style={{ fontSize: "0.75rem", color: "var(--pf-ink-2)" }}>
-            {hover == null && nowPrefix ? `${nowPrefix} · ${label}` : label}
-          </div>
-          <b className="pf-rounded" style={{ fontSize: "1.5rem" }}>{money(total, currency)}</b>
+          {sideHead ?? (
+            <>
+              <div key={label} className="pf-readout" style={{ fontSize: "0.75rem", color: "var(--pf-ink-2)" }}>
+                {hover == null && nowPrefix ? `${nowPrefix} · ${label}` : label}
+              </div>
+              <b className="pf-rounded" style={{ fontSize: "1.5rem" }}>{money(total, currency)}</b>
+            </>
+          )}
           <div className="pf-mix-body">
             <div className="pf-mix-bar" aria-hidden>
               {[...lines].reverse().map((l) => (
@@ -242,7 +285,8 @@ export function MixChart({
             <div className="pf-mix-list">
               {lines.map((l) => {
                 const off = hidden.has(l.id);
-                return (
+                const extra = rowExtra?.(l.id);
+                const row = (
                   <button
                     key={l.id}
                     type="button"
@@ -258,10 +302,16 @@ export function MixChart({
                   >
                     <i style={{ background: off ? "transparent" : l.color, borderColor: l.color }} />
                     <span className="pf-mix-name">{l.name}</span>
-                    <b className="pf-rounded">{money(l.values[at], currency)}</b>
+                    <b className="pf-rounded pf-mix-amount" data-tone={toneOf?.(l.id)}>{money(l.values[at], currency)}</b>
                     <span className="pf-rounded pf-mix-pct">{off ? "—" : `${total ? Math.round((l.values[at] / total) * 100) : 0}%`}</span>
                   </button>
                 );
+                return extra ? (
+                  <div key={l.id} className="pf-mix-rowwrap" data-dim={lit != null && lit !== l.id} data-lit={lit === l.id || undefined} onMouseEnter={() => setLit(off ? null : l.id)} onMouseLeave={() => setLit(null)}>
+                    {row}
+                    {extra}
+                  </div>
+                ) : row;
               })}
               {hidden.size > 0 && (
                 <button type="button" className="pf-zoom-out pf-mix-all" onClick={() => setHidden(new Set())}>
@@ -269,10 +319,12 @@ export function MixChart({
                 </button>
               )}
             </div>
+            {sideFoot}
           </div>
         </div>
       </div>
       {note && <div style={{ fontSize: "0.7rem", color: "var(--pf-ink-3)" }}>{note}</div>}
+      {footer}
     </section>
   );
 }

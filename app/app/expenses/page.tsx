@@ -227,7 +227,7 @@ export default function ExpensesPage() {
       )}
 
       {/* The categories added up over the period, as on Investments. */}
-      {!(scopeCat && !hasSubs) && <SpendingMix key={`mix${mode}${month.getTime()}`} data={data} now={at} mode={mode} currency={currency} />}
+      {!(scopeCat && !hasSubs) && <SpendingMix key={`mix${mode}${month.getTime()}`} data={data} now={at} mode={mode} currency={currency} past={past} />}
 
       {/* The period's spending as one cube (Bart, 28 Nov). */}
       {!scope && <SpendCube data={all} now={at} mode={mode} currency={currency} />}
