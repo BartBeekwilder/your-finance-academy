@@ -2536,5 +2536,16 @@
  "You usually spend": "Bạn thường chi",
  "You'll make it to payday easily": "Bạn dư sức trụ đến ngày lương",
  "You'll make it, but it's tight": "Đủ, nhưng hơi sát",
- "You'll run short on {date}": "Bạn sẽ thiếu tiền vào {date}"
+ "You'll run short on {date}": "Bạn sẽ thiếu tiền vào {date}",
+ "{amount} more · {month} a month": "Nhiều hơn {amount} · {month} mỗi tháng",
+ "{amount}/mo": "{amount}/tháng",
+ "All variable budgets": "Tất cả ngân sách biến đổi",
+ "Fixed costs · {amount} a month": "Chi phí cố định · {amount} mỗi tháng",
+ "Save as my budgets": "Lưu làm ngân sách của tôi",
+ "Slide a budget to see what it saves": "Kéo một ngân sách để xem tiết kiệm được bao nhiêu",
+ "Spending {from} – {to}": "Chi tiêu {from} – {to}",
+ "Stopped:": "Đã dừng:",
+ "To {date}": "Đến {date}",
+ "With your budgets": "Với ngân sách của bạn",
+ "You save {amount} · {month} a month": "Bạn tiết kiệm {amount} · {month} mỗi tháng"
 }

@@ -2543,5 +2543,16 @@
  "Tap again to remove this account": "Tik nog eens om deze rekening te verwijderen",
  "Your main account can't be removed": "Je hoofdrekening kun je niet verwijderen",
  "It leaves the balance sheet.": "Hij verdwijnt van de balans.",
- "{n} bookings on it stay in your income and spending; only its balance leaves the balance sheet.": "De {n} boekingen erop blijven in je inkomsten en uitgaven; alleen het saldo verdwijnt van de balans."
+ "{n} bookings on it stay in your income and spending; only its balance leaves the balance sheet.": "De {n} boekingen erop blijven in je inkomsten en uitgaven; alleen het saldo verdwijnt van de balans.",
+ "{amount} more · {month} a month": "{amount} meer · {month} per maand",
+ "{amount}/mo": "{amount}/mnd",
+ "All variable budgets": "Alle variabele budgetten",
+ "Fixed costs · {amount} a month": "Vaste lasten · {amount} per maand",
+ "Save as my budgets": "Opslaan als mijn budgetten",
+ "Slide a budget to see what it saves": "Schuif een budget om te zien wat het bespaart",
+ "Spending {from} – {to}": "Uitgaven {from} – {to}",
+ "Stopped:": "Gestopt:",
+ "To {date}": "Tot {date}",
+ "With your budgets": "Met jouw budgetten",
+ "You save {amount} · {month} a month": "Je bespaart {amount} · {month} per maand"
 }

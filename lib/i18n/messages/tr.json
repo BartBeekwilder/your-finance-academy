@@ -2536,5 +2536,16 @@
  "You usually spend": "Genelde harcadığın",
  "You'll make it to payday easily": "Maaş gününe rahatça yetişirsin",
  "You'll make it, but it's tight": "Yetişirsin ama sıkışık",
- "You'll run short on {date}": "{date} tarihinde paran yetmeyecek"
+ "You'll run short on {date}": "{date} tarihinde paran yetmeyecek",
+ "{amount} more · {month} a month": "{amount} fazla · ayda {month}",
+ "{amount}/mo": "{amount}/ay",
+ "All variable budgets": "Tüm değişken bütçeler",
+ "Fixed costs · {amount} a month": "Sabit giderler · ayda {amount}",
+ "Save as my budgets": "Bütçelerim olarak kaydet",
+ "Slide a budget to see what it saves": "Ne kadar tasarruf ettiğini görmek için bir bütçeyi kaydır",
+ "Spending {from} – {to}": "Harcamalar {from} – {to}",
+ "Stopped:": "Durdu:",
+ "To {date}": "{date} tarihine kadar",
+ "With your budgets": "Senin bütçelerinle",
+ "You save {amount} · {month} a month": "{amount} tasarruf ediyorsun · ayda {month}"
 }

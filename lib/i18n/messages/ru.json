@@ -2536,5 +2536,16 @@
  "You usually spend": "Обычно ты тратишь",
  "You'll make it to payday easily": "До зарплаты хватит с запасом",
  "You'll make it, but it's tight": "Хватит, но впритык",
- "You'll run short on {date}": "{date} денег не хватит"
+ "You'll run short on {date}": "{date} денег не хватит",
+ "{amount} more · {month} a month": "На {amount} больше · {month} в месяц",
+ "{amount}/mo": "{amount}/мес.",
+ "All variable budgets": "Все переменные бюджеты",
+ "Fixed costs · {amount} a month": "Постоянные расходы · {amount} в месяц",
+ "Save as my budgets": "Сохранить как мои бюджеты",
+ "Slide a budget to see what it saves": "Сдвиньте бюджет, чтобы увидеть экономию",
+ "Spending {from} – {to}": "Расходы {from} – {to}",
+ "Stopped:": "Прекращены:",
+ "To {date}": "До {date}",
+ "With your budgets": "С вашими бюджетами",
+ "You save {amount} · {month} a month": "Вы экономите {amount} · {month} в месяц"
 }

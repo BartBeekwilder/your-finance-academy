@@ -2536,5 +2536,16 @@
  "You usually spend": "Biasanya kamu belanja",
  "You'll make it to payday easily": "Kamu aman sampai gajian",
  "You'll make it, but it's tight": "Cukup, tapi pas-pasan",
- "You'll run short on {date}": "Kamu akan kekurangan pada {date}"
+ "You'll run short on {date}": "Kamu akan kekurangan pada {date}",
+ "{amount} more · {month} a month": "{amount} lebih banyak · {month} per bulan",
+ "{amount}/mo": "{amount}/bln",
+ "All variable budgets": "Semua anggaran variabel",
+ "Fixed costs · {amount} a month": "Biaya tetap · {amount} per bulan",
+ "Save as my budgets": "Simpan sebagai anggaran saya",
+ "Slide a budget to see what it saves": "Geser anggaran untuk melihat penghematannya",
+ "Spending {from} – {to}": "Pengeluaran {from} – {to}",
+ "Stopped:": "Berhenti:",
+ "To {date}": "Hingga {date}",
+ "With your budgets": "Dengan anggaran Anda",
+ "You save {amount} · {month} a month": "Anda menghemat {amount} · {month} per bulan"
 }

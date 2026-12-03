@@ -2536,5 +2536,16 @@
  "You usually spend": "평소 지출",
  "You'll make it to payday easily": "월급날까지 넉넉해요",
  "You'll make it, but it's tight": "버틸 수 있지만 빠듯해요",
- "You'll run short on {date}": "{date}에 돈이 부족해져요"
+ "You'll run short on {date}": "{date}에 돈이 부족해져요",
+ "{amount} more · {month} a month": "{amount} 더 · 월 {month}",
+ "{amount}/mo": "{amount}/월",
+ "All variable budgets": "모든 변동 예산",
+ "Fixed costs · {amount} a month": "고정비 · 월 {amount}",
+ "Save as my budgets": "내 예산으로 저장",
+ "Slide a budget to see what it saves": "예산을 밀어서 절약액 확인",
+ "Spending {from} – {to}": "지출 {from} – {to}",
+ "Stopped:": "중단됨:",
+ "To {date}": "{date}까지",
+ "With your budgets": "내 예산 적용",
+ "You save {amount} · {month} a month": "{amount} 절약 · 월 {month}"
 }

@@ -2536,5 +2536,16 @@
  "You usually spend": "你通常花费",
  "You'll make it to payday easily": "轻松撑到发薪日",
  "You'll make it, but it's tight": "能撑到，但比较紧",
- "You'll run short on {date}": "{date} 会不够用"
+ "You'll run short on {date}": "{date} 会不够用",
+ "{amount} more · {month} a month": "多 {amount} · 每月 {month}",
+ "{amount}/mo": "{amount}/月",
+ "All variable budgets": "所有可变预算",
+ "Fixed costs · {amount} a month": "固定支出 · 每月 {amount}",
+ "Save as my budgets": "保存为我的预算",
+ "Slide a budget to see what it saves": "拖动预算，查看能省多少",
+ "Spending {from} – {to}": "支出 {from} – {to}",
+ "Stopped:": "已停止：",
+ "To {date}": "截至 {date}",
+ "With your budgets": "按你的预算",
+ "You save {amount} · {month} a month": "节省 {amount} · 每月 {month}"
 }

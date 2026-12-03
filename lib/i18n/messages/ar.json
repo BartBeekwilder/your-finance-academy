@@ -2536,5 +2536,16 @@
  "You usually spend": "تنفق عادةً",
  "You'll make it to payday easily": "ستصل إلى يوم الراتب بسهولة",
  "You'll make it, but it's tight": "ستصل، لكن الأمر ضيق",
- "You'll run short on {date}": "سينفد المال في {date}"
+ "You'll run short on {date}": "سينفد المال في {date}",
+ "{amount} more · {month} a month": "{amount} أكثر · {month} شهريًا",
+ "{amount}/mo": "{amount}/شهر",
+ "All variable budgets": "كل الميزانيات المتغيرة",
+ "Fixed costs · {amount} a month": "تكاليف ثابتة · {amount} شهريًا",
+ "Save as my budgets": "حفظ كميزانياتي",
+ "Slide a budget to see what it saves": "حرّك ميزانية لترى كم توفّر",
+ "Spending {from} – {to}": "الإنفاق {from} – {to}",
+ "Stopped:": "متوقفة:",
+ "To {date}": "حتى {date}",
+ "With your budgets": "بميزانياتك",
+ "You save {amount} · {month} a month": "توفّر {amount} · {month} شهريًا"
 }

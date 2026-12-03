@@ -2536,5 +2536,16 @@
  "You usually spend": "आप आमतौर पर खर्च करते हैं",
  "You'll make it to payday easily": "वेतन तक आराम से पहुँच जाएँगे",
  "You'll make it, but it's tight": "पहुँच जाएँगे, पर तंगी रहेगी",
- "You'll run short on {date}": "{date} को पैसे कम पड़ेंगे"
+ "You'll run short on {date}": "{date} को पैसे कम पड़ेंगे",
+ "{amount} more · {month} a month": "{amount} अधिक · {month} प्रति माह",
+ "{amount}/mo": "{amount}/माह",
+ "All variable budgets": "सभी परिवर्तनशील बजट",
+ "Fixed costs · {amount} a month": "निश्चित खर्च · {amount} प्रति माह",
+ "Save as my budgets": "मेरे बजट के रूप में सहेजें",
+ "Slide a budget to see what it saves": "बचत देखने के लिए बजट को खिसकाएँ",
+ "Spending {from} – {to}": "खर्च {from} – {to}",
+ "Stopped:": "बंद:",
+ "To {date}": "{date} तक",
+ "With your budgets": "आपके बजट के साथ",
+ "You save {amount} · {month} a month": "आप {amount} बचाते हैं · {month} प्रति माह"
 }

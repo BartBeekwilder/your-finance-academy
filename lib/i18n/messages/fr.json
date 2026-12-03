@@ -2536,5 +2536,16 @@
  "You usually spend": "Tu dépenses d'habitude",
  "You'll make it to payday easily": "Tu tiendras sans souci jusqu'à la paie",
  "You'll make it, but it's tight": "Tu tiendras, mais c'est juste",
- "You'll run short on {date}": "Tu seras à court le {date}"
+ "You'll run short on {date}": "Tu seras à court le {date}",
+ "{amount} more · {month} a month": "{amount} de plus · {month} par mois",
+ "{amount}/mo": "{amount}/mois",
+ "All variable budgets": "Tous les budgets variables",
+ "Fixed costs · {amount} a month": "Charges fixes · {amount} par mois",
+ "Save as my budgets": "Enregistrer comme mes budgets",
+ "Slide a budget to see what it saves": "Faites glisser un budget pour voir ce qu'il fait économiser",
+ "Spending {from} – {to}": "Dépenses {from} – {to}",
+ "Stopped:": "Arrêtés :",
+ "To {date}": "Jusqu'au {date}",
+ "With your budgets": "Avec vos budgets",
+ "You save {amount} · {month} a month": "Vous économisez {amount} · {month} par mois"
 }

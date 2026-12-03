@@ -2536,5 +2536,16 @@
  "You usually spend": "ふだんの支出",
  "You'll make it to payday easily": "給料日まで余裕で持ちます",
  "You'll make it, but it's tight": "持ちますが、ぎりぎりです",
- "You'll run short on {date}": "{date}に足りなくなります"
+ "You'll run short on {date}": "{date}に足りなくなります",
+ "{amount} more · {month} a month": "{amount} 増 · 月 {month}",
+ "{amount}/mo": "{amount}/月",
+ "All variable budgets": "すべての変動予算",
+ "Fixed costs · {amount} a month": "固定費 · 月 {amount}",
+ "Save as my budgets": "予算として保存",
+ "Slide a budget to see what it saves": "予算をスライドして節約額を確認",
+ "Spending {from} – {to}": "支出 {from} – {to}",
+ "Stopped:": "停止:",
+ "To {date}": "{date} まで",
+ "With your budgets": "あなたの予算で",
+ "You save {amount} · {month} a month": "{amount} 節約 · 月 {month}"
 }
