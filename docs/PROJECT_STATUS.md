@@ -10,7 +10,19 @@ Last updated: 2026-12-03 (Windows).
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
 
-3 Dec — Windows, Expenses (on `web-app`, NOT live; Bart: no /updates entry):
+3 Dec (late) — APPLE APPROVED THE iOS APP: it is live in the App Store.
+- Next, on the Mac: carry on with the revamped App Store version and fix
+  its bugs first (Bart's call).
+- Web, still to do: App Store badge + link on the homepage (all 17 languages,
+  public/home/i18n.js) and a dated launch entry on /updates; Bart sends the
+  App Store link.
+- The Expenses work below is now LIVE on main (e6cce22), with every new
+  text translated into all 16 languages. Rule from now on: translate before
+  every push to main.
+- Local-only branch backup/before-rewrite-dec03 (Windows) holds real
+  amounts: delete it once Bart is happy.
+
+3 Dec — Windows, Expenses (Bart: no /updates entry):
 - Category tiles + income rings: a container query; narrower than 1040px
   the rings are one equal-height row above the tiles (they slid over the
   tiles and squeezed them into one column).
@@ -24,8 +36,7 @@ left off (this block), then begin with the first open step.
   (0 to −50%, withGoal rounding), the totals Forecast → With your budgets
   and the saving; the old forecast stays as a dashed line with the gap
   shaded green/red; "Save as my budgets" stores them from this month on.
-- OPEN: port to iOS (Bart's same-figures rule); new texts English only
-  (translations batched later); Bart still to choose the horizon (as is /
+- OPEN: port to iOS (Bart's same-figures rule); Bart still to choose the horizon (as is /
   always 12 months / a choice in the card) and maybe buttons This month ·
   This year · Forecast.
 - Fixed after: the category tiles now spread a spread purchase's monthly
