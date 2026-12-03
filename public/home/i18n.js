@@ -261,7 +261,8 @@
     "Boeken bijwerken: tik op een uitgave of inkomst in de lijst om hem aan te passen of te verwijderen.",
     /*expenses tiles: fixed costs live, live 2 Dec*/ "Uitgaven: bij de tegels per categorie tellen vaste lasten zoals de hypotheek nu live mee voor het deel van de maand dat voorbij is. Het totaal van deze maand staat eronder.",
     /*real estate: mortgage booked net, live 2 Dec*/ "Vastgoed: boek je je hypotheek netto, dus na je belastingteruggaaf? Tik één keer op 'Dit is mijn netto bedrag'. Daarna staat er 'Geboekt deze maand (netto)' met het bruto bedrag min je teruggaaf, zonder waarschuwing.",
-    /*balance: edit or remove an account, live 2 Dec*/ "Balans: bij Rekeningen staat nu een potloodje per rekening. Pas de soort of naam aan, of verwijder een rekening die je niet meer hebt. De boekingen erop blijven gewoon in je inkomsten en uitgaven."
+    /*balance: edit or remove an account, live 2 Dec*/ "Balans: bij Rekeningen staat nu een potloodje per rekening. Pas de soort of naam aan, of verwijder een rekening die je niet meer hebt. De boekingen erop blijven gewoon in je inkomsten en uitgaven.",
+    /*App Store launch, live 3 Dec*/ "Personal Finance staat in de App Store: de app voor iPhone en iPad, met hetzelfde account en dezelfde cijfers als op het web."
   ];
 
   var L = {
@@ -511,7 +512,8 @@
       "Update your books: tap an expense or income in the list to change or remove it.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Expenses: in the category tiles, fixed costs like the mortgage now count live for the part of the month that has passed. This month's total is shown underneath.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Real estate: do you book your mortgage net, after the tax refund? Tap 'This is my net amount' once. It then says 'Booked this month (net)' with the gross amount less your refund, without a warning.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Balance sheet: each account under Accounts now has a pencil. Change its kind or name, or remove an account you no longer have. Its bookings stay in your income and spending."
+      /*balance: edit or remove an account, live 2 Dec*/ "Balance sheet: each account under Accounts now has a pencil. Change its kind or name, or remove an account you no longer have. Its bookings stay in your income and spending.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance is in the App Store: the app for iPhone and iPad, with the same account and the same numbers as on the web."
     ],
     de: [
       /*0*/ "Funktionen", "Anmelden", "Live-Demo ansehen", "Dein ganzes Finanzleben, live.",
@@ -759,7 +761,8 @@
       "Bücher aktualisieren: tippe auf eine Ausgabe oder Einnahme in der Liste, um sie zu ändern oder zu löschen.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Ausgaben: In den Kategorie-Kacheln zählen Fixkosten wie die Hypothek jetzt live für den Teil des Monats, der vorbei ist. Die Summe dieses Monats steht darunter.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Immobilien: Buchst du deine Hypothek netto, also nach der Steuererstattung? Tippe einmal auf 'Das ist mein Nettobetrag'. Dann steht dort 'Diesen Monat gebucht (netto)' mit dem Bruttobetrag abzüglich deiner Erstattung, ohne Warnung.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Bilanz: Bei Konten hat jetzt jedes Konto einen Stift. Ändere Art oder Namen oder entferne ein Konto, das du nicht mehr hast. Die Buchungen darauf bleiben in deinen Einnahmen und Ausgaben."
+      /*balance: edit or remove an account, live 2 Dec*/ "Bilanz: Bei Konten hat jetzt jedes Konto einen Stift. Ändere Art oder Namen oder entferne ein Konto, das du nicht mehr hast. Die Buchungen darauf bleiben in deinen Einnahmen und Ausgaben.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance ist im App Store: die App für iPhone und iPad, mit demselben Konto und denselben Zahlen wie im Web."
     ],
     fr: [
       /*0*/ "Fonctionnalités", "Se connecter", "Voir la démo en direct", "Toute votre vie financière, en direct.",
@@ -1007,7 +1010,8 @@
       "Mettre à jour tes comptes : touche une dépense ou un revenu dans la liste pour le modifier ou le supprimer.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Dépenses : dans les tuiles par catégorie, les charges fixes comme le prêt immobilier comptent maintenant en direct pour la partie du mois écoulée. Le total du mois figure en dessous.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Immobilier : tu comptabilises ton prêt net, après le remboursement d'impôt ? Touche une fois 'C'est mon montant net'. Tu vois alors 'Comptabilisé ce mois-ci (net)' avec le brut moins ton remboursement, sans avertissement.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Bilan : chaque compte sous Comptes a maintenant un crayon. Modifie son type ou son nom, ou supprime un compte que tu n'as plus. Ses opérations restent dans tes revenus et dépenses."
+      /*balance: edit or remove an account, live 2 Dec*/ "Bilan : chaque compte sous Comptes a maintenant un crayon. Modifie son type ou son nom, ou supprime un compte que tu n'as plus. Ses opérations restent dans tes revenus et dépenses.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance est sur l'App Store : l'app pour iPhone et iPad, avec le même compte et les mêmes chiffres que sur le web."
     ],
     es: [
       /*0*/ "Funciones", "Iniciar sesión", "Ver la demo en vivo", "Toda tu vida financiera, en vivo.",
@@ -1255,7 +1259,8 @@
       "Actualizar tus cuentas: toca un gasto o ingreso de la lista para cambiarlo o eliminarlo.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Gastos: en los mosaicos por categoría, los gastos fijos como la hipoteca cuentan ahora en directo por la parte del mes que ha pasado. El total de este mes aparece debajo.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Inmuebles: ¿registras tu hipoteca en neto, tras la devolución de impuestos? Toca una vez 'Es mi importe neto'. Verás 'Registrado este mes (neto)' con el bruto menos tu devolución, sin aviso.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Balance: cada cuenta en Cuentas tiene ahora un lápiz. Cambia el tipo o el nombre, o elimina una cuenta que ya no tienes. Sus movimientos siguen en tus ingresos y gastos."
+      /*balance: edit or remove an account, live 2 Dec*/ "Balance: cada cuenta en Cuentas tiene ahora un lápiz. Cambia el tipo o el nombre, o elimina una cuenta que ya no tienes. Sus movimientos siguen en tus ingresos y gastos.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance está en la App Store: la app para iPhone y iPad, con la misma cuenta y las mismas cifras que en la web."
     ],
     it: [
       /*0*/ "Funzioni", "Accedi", "Guarda la demo dal vivo", "Tutta la tua vita finanziaria, dal vivo.",
@@ -1503,7 +1508,8 @@
       "Aggiorna i conti: tocca una spesa o un'entrata nell'elenco per modificarla o eliminarla.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Spese: nei riquadri per categoria, i costi fissi come il mutuo ora contano in tempo reale per la parte del mese già trascorsa. Il totale del mese è indicato sotto.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Immobili: registri il mutuo al netto, dopo il rimborso fiscale? Tocca una volta 'È il mio importo netto'. Vedrai 'Registrato questo mese (netto)' con il lordo meno il rimborso, senza avviso.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Bilancio: ogni conto sotto Conti ha ora una matita. Cambia tipo o nome, o rimuovi un conto che non hai più. I suoi movimenti restano nelle entrate e nelle spese."
+      /*balance: edit or remove an account, live 2 Dec*/ "Bilancio: ogni conto sotto Conti ha ora una matita. Cambia tipo o nome, o rimuovi un conto che non hai più. I suoi movimenti restano nelle entrate e nelle spese.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance è sull'App Store: l'app per iPhone e iPad, con lo stesso account e gli stessi numeri del web."
     ],
     "pt-BR": [
       /*0*/ "Recursos", "Entrar", "Ver a demo ao vivo", "Toda a sua vida financeira, ao vivo.",
@@ -1751,7 +1757,8 @@
       "Atualizar suas contas: toque em uma despesa ou receita da lista para alterá-la ou removê-la.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Despesas: nos blocos por categoria, custos fixos como o financiamento agora contam ao vivo pela parte do mês que já passou. O total deste mês aparece embaixo.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Imóveis: você lança o financiamento líquido, após a restituição? Toque uma vez em 'É meu valor líquido'. Aparece 'Lançado este mês (líquido)' com o bruto menos a restituição, sem aviso.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Balanço: cada conta em Contas agora tem um lápis. Altere o tipo ou o nome, ou remova uma conta que você não tem mais. Os lançamentos continuam nas suas receitas e despesas."
+      /*balance: edit or remove an account, live 2 Dec*/ "Balanço: cada conta em Contas agora tem um lápis. Altere o tipo ou o nome, ou remova uma conta que você não tem mais. Os lançamentos continuam nas suas receitas e despesas.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance está na App Store: o app para iPhone e iPad, com a mesma conta e os mesmos números da web."
     ],
     pl: [
       /*0*/ "Funkcje", "Zaloguj się", "Zobacz demo na żywo", "Całe twoje życie finansowe, na żywo.",
@@ -1999,7 +2006,8 @@
       "Aktualizacja ksiąg: dotknij wydatku lub przychodu na liście, aby go zmienić lub usunąć.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Wydatki: w kafelkach kategorii koszty stałe, takie jak kredyt hipoteczny, liczą się teraz na żywo za część miesiąca, która minęła. Suma za ten miesiąc jest pod spodem.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Nieruchomości: księgujesz kredyt netto, po zwrocie podatku? Dotknij raz 'To moja kwota netto'. Pojawi się 'Zaksięgowane w tym miesiącu (netto)' z kwotą brutto minus zwrot, bez ostrzeżenia.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Bilans: każde konto w sekcji Konta ma teraz ołówek. Zmień rodzaj lub nazwę albo usuń konto, którego już nie masz. Jego operacje zostają w przychodach i wydatkach."
+      /*balance: edit or remove an account, live 2 Dec*/ "Bilans: każde konto w sekcji Konta ma teraz ołówek. Zmień rodzaj lub nazwę albo usuń konto, którego już nie masz. Jego operacje zostają w przychodach i wydatkach.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance jest w App Store: aplikacja na iPhone'a i iPada, z tym samym kontem i tymi samymi liczbami co w sieci."
     ],
     tr: [
       /*0*/ "Özellikler", "Giriş yap", "Canlı demoyu gör", "Tüm finansal hayatın, canlı.",
@@ -2247,7 +2255,8 @@
       "Kayıtları güncelle: değiştirmek veya silmek için listedeki bir harcamaya ya da gelire dokun.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Harcamalar: kategori kutularında konut kredisi gibi sabit giderler artık ayın geçen kısmı için canlı sayılıyor. Bu ayın toplamı altında yazıyor.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Gayrimenkul: konut kredini vergi iadesinden sonra net mi kaydediyorsun? Bir kez 'Bu benim net tutarım'a dokun. Ardından brüt tutar eksi iaden ile 'Bu ay kaydedilen (net)' görünür, uyarı olmadan.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Bilanço: Hesaplar altındaki her hesabın artık bir kalemi var. Türünü veya adını değiştir ya da artık olmayan bir hesabı kaldır. Üzerindeki kayıtlar gelir ve giderlerinde kalır."
+      /*balance: edit or remove an account, live 2 Dec*/ "Bilanço: Hesaplar altındaki her hesabın artık bir kalemi var. Türünü veya adını değiştir ya da artık olmayan bir hesabı kaldır. Üzerindeki kayıtlar gelir ve giderlerinde kalır.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance App Store'da: iPhone ve iPad uygulaması, webdekiyle aynı hesap ve aynı rakamlarla."
     ],
     ru: [
       /*0*/ "Возможности", "Войти", "Смотреть живое демо", "Вся ваша финансовая жизнь — вживую.",
@@ -2495,7 +2504,8 @@
       "Обновление учёта: нажми на расход или доход в списке, чтобы изменить или удалить его.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Расходы: в плитках категорий постоянные расходы, например ипотека, теперь считаются в реальном времени за прошедшую часть месяца. Итог за месяц указан ниже.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Недвижимость: записываешь ипотеку нетто, после налогового возврата? Нажми один раз «Это моя сумма нетто». Появится «Записано в этом месяце (нетто)» — брутто минус возврат, без предупреждения.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Баланс: у каждого счёта в разделе «Счета» теперь есть карандаш. Измени тип или название или удали счёт, которого больше нет. Его операции останутся в доходах и расходах."
+      /*balance: edit or remove an account, live 2 Dec*/ "Баланс: у каждого счёта в разделе «Счета» теперь есть карандаш. Измени тип или название или удали счёт, которого больше нет. Его операции останутся в доходах и расходах.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance теперь в App Store: приложение для iPhone и iPad с тем же аккаунтом и теми же цифрами, что и в вебе."
     ],
     ar: [
       /*0*/ "الميزات", "تسجيل الدخول", "شاهد العرض المباشر", "حياتك المالية كلها، مباشرة.",
@@ -2743,7 +2753,8 @@
       "تحديث دفاترك: اضغط على مصروف أو دخل في القائمة لتعديله أو حذفه.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "المصروفات: في مربعات الفئات، تُحتسب التكاليف الثابتة مثل الرهن العقاري الآن مباشرةً عن الجزء المنقضي من الشهر. ويظهر إجمالي هذا الشهر أسفلها.",
       /*real estate: mortgage booked net, live 2 Dec*/ "العقارات: هل تسجّل قرضك العقاري صافيًا بعد استرداد الضريبة؟ اضغط مرة واحدة على «هذا مبلغي الصافي». سيظهر «المسجل هذا الشهر (صافي)» بالمبلغ الإجمالي ناقص الاسترداد، دون تحذير.",
-      /*balance: edit or remove an account, live 2 Dec*/ "الميزانية: لكل حساب ضمن الحسابات الآن قلم. غيّر نوعه أو اسمه، أو أزل حسابًا لم يعد لديك. تبقى قيوده في دخلك ومصروفاتك."
+      /*balance: edit or remove an account, live 2 Dec*/ "الميزانية: لكل حساب ضمن الحسابات الآن قلم. غيّر نوعه أو اسمه، أو أزل حسابًا لم يعد لديك. تبقى قيوده في دخلك ومصروفاتك.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance متوفر الآن في App Store: التطبيق لأجهزة iPhone وiPad، بالحساب نفسه والأرقام نفسها كما على الويب."
     ],
     hi: [
       /*0*/ "फ़ीचर", "लॉग इन", "लाइव डेमो देखें", "आपकी पूरी वित्तीय ज़िंदगी, लाइव।",
@@ -2991,7 +3002,8 @@
       "हिसाब अपडेट करें: सूची में किसी खर्च या आय पर टैप करके उसे बदलें या हटाएँ।",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "खर्च: श्रेणी टाइलों में होम लोन जैसी तय लागतें अब महीने के बीते हिस्से के हिसाब से लाइव गिनी जाती हैं। इस महीने का कुल नीचे दिखता है।",
       /*real estate: mortgage booked net, live 2 Dec*/ "प्रॉपर्टी: क्या आप होम लोन कर वापसी के बाद नेट दर्ज करते हैं? एक बार 'यह मेरी नेट राशि है' पर टैप करें। फिर 'इस महीने दर्ज (नेट)' दिखेगा — सकल राशि घटा आपकी वापसी, बिना चेतावनी।",
-      /*balance: edit or remove an account, live 2 Dec*/ "बैलेंस शीट: खातों में हर खाते के साथ अब एक पेंसिल है। प्रकार या नाम बदलें, या ऐसा खाता हटाएँ जो अब आपके पास नहीं है। उसकी एंट्री आपकी आय और खर्च में बनी रहती हैं।"
+      /*balance: edit or remove an account, live 2 Dec*/ "बैलेंस शीट: खातों में हर खाते के साथ अब एक पेंसिल है। प्रकार या नाम बदलें, या ऐसा खाता हटाएँ जो अब आपके पास नहीं है। उसकी एंट्री आपकी आय और खर्च में बनी रहती हैं।",
+      /*App Store launch, live 3 Dec*/ "Personal Finance अब App Store में है: iPhone और iPad के लिए ऐप, वेब जैसे ही खाते और वही आंकड़ों के साथ।"
     ],
     id: [
       /*0*/ "Fitur", "Masuk", "Lihat demo langsung", "Seluruh kehidupan finansialmu, secara langsung.",
@@ -3239,7 +3251,8 @@
       "Perbarui catatan: ketuk pengeluaran atau pemasukan di daftar untuk mengubah atau menghapusnya.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Pengeluaran: di ubin kategori, biaya tetap seperti KPR kini dihitung langsung untuk bagian bulan yang sudah lewat. Total bulan ini tertera di bawahnya.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Properti: kamu mencatat KPR secara bersih, setelah pengembalian pajak? Ketuk sekali 'Ini jumlah bersih saya'. Lalu muncul 'Dicatat bulan ini (bersih)' dengan jumlah kotor dikurangi pengembalian, tanpa peringatan.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Neraca: setiap rekening di bagian Rekening kini punya pensil. Ubah jenis atau namanya, atau hapus rekening yang sudah tidak kamu punya. Transaksinya tetap ada di pemasukan dan pengeluaranmu."
+      /*balance: edit or remove an account, live 2 Dec*/ "Neraca: setiap rekening di bagian Rekening kini punya pensil. Ubah jenis atau namanya, atau hapus rekening yang sudah tidak kamu punya. Transaksinya tetap ada di pemasukan dan pengeluaranmu.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance kini ada di App Store: aplikasi untuk iPhone dan iPad, dengan akun dan angka yang sama seperti di web."
     ],
     ja: [
       /*0*/ "機能", "ログイン", "ライブデモを見る", "あなたのお金のすべてを、ライブで。",
@@ -3487,7 +3500,8 @@
       "記録の更新：リストの支出や収入をタップすると、変更や削除ができます。",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "支出：カテゴリーのタイルで、住宅ローンなどの固定費が月の経過分だけリアルタイムで計上されるようになりました。今月の合計はその下に表示されます。",
       /*real estate: mortgage booked net, live 2 Dec*/ "不動産：住宅ローンを税還付後の手取りで記帳していますか？「これは手取り額です」を一度タップしてください。「今月の記帳（手取り）」と表示され、総額から還付を引いた額が警告なしで出ます。",
-      /*balance: edit or remove an account, live 2 Dec*/ "貸借対照表：口座の各行に鉛筆アイコンが付きました。種類や名前を変えたり、もう使っていない口座を削除したりできます。その口座の記録は収入と支出に残ります。"
+      /*balance: edit or remove an account, live 2 Dec*/ "貸借対照表：口座の各行に鉛筆アイコンが付きました。種類や名前を変えたり、もう使っていない口座を削除したりできます。その口座の記録は収入と支出に残ります。",
+      /*App Store launch, live 3 Dec*/ "Personal Finance が App Store に登場：iPhone・iPad 向けアプリで、Web と同じアカウント・同じ数字が使えます。"
     ],
     ko: [
       /*0*/ "기능", "로그인", "라이브 데모 보기", "당신의 모든 재정 생활, 실시간으로.",
@@ -3735,7 +3749,8 @@
       "장부 업데이트: 목록의 지출이나 수입을 탭하면 수정하거나 삭제할 수 있어요.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "지출: 카테고리 타일에서 주택담보대출 같은 고정비가 이제 지난 만큼 실시간으로 반영돼요. 이번 달 합계는 아래에 표시돼요.",
       /*real estate: mortgage booked net, live 2 Dec*/ "부동산: 주택담보대출을 세금 환급 후 순액으로 기록하나요? '이건 순액이에요'를 한 번 탭하세요. 그러면 '이번 달 기록 (순액)'으로 총액에서 환급을 뺀 금액이 경고 없이 표시돼요.",
-      /*balance: edit or remove an account, live 2 Dec*/ "대차대조표: 계좌 목록의 각 계좌에 이제 연필 아이콘이 있어요. 종류나 이름을 바꾸거나, 더 이상 없는 계좌를 삭제하세요. 그 계좌의 기록은 수입과 지출에 그대로 남아요."
+      /*balance: edit or remove an account, live 2 Dec*/ "대차대조표: 계좌 목록의 각 계좌에 이제 연필 아이콘이 있어요. 종류나 이름을 바꾸거나, 더 이상 없는 계좌를 삭제하세요. 그 계좌의 기록은 수입과 지출에 그대로 남아요.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance가 App Store에 나왔어요: iPhone·iPad 앱으로, 웹과 같은 계정, 같은 숫자를 씁니다."
     ],
     vi: [
       /*0*/ "Tính năng", "Đăng nhập", "Xem bản demo trực tiếp", "Toàn bộ đời sống tài chính của bạn, trực tiếp.",
@@ -3983,7 +3998,8 @@
       "Cập nhật sổ sách: chạm vào một khoản chi hoặc thu trong danh sách để sửa hoặc xóa.",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "Chi tiêu: trong các ô danh mục, chi phí cố định như khoản vay mua nhà giờ được tính trực tiếp theo phần tháng đã qua. Tổng của tháng này hiển thị bên dưới.",
       /*real estate: mortgage booked net, live 2 Dec*/ "Bất động sản: bạn ghi khoản vay mua nhà theo số ròng, sau khi hoàn thuế? Chạm một lần vào 'Đây là số tiền ròng của tôi'. Sau đó hiện 'Đã ghi tháng này (ròng)' với số gộp trừ khoản hoàn, không cảnh báo.",
-      /*balance: edit or remove an account, live 2 Dec*/ "Bảng cân đối: mỗi tài khoản trong mục Tài khoản giờ có một cây bút. Đổi loại hoặc tên, hoặc xóa tài khoản bạn không còn dùng. Các giao dịch trên đó vẫn nằm trong thu chi của bạn."
+      /*balance: edit or remove an account, live 2 Dec*/ "Bảng cân đối: mỗi tài khoản trong mục Tài khoản giờ có một cây bút. Đổi loại hoặc tên, hoặc xóa tài khoản bạn không còn dùng. Các giao dịch trên đó vẫn nằm trong thu chi của bạn.",
+      /*App Store launch, live 3 Dec*/ "Personal Finance đã có trên App Store: ứng dụng cho iPhone và iPad, cùng tài khoản và cùng số liệu như trên web."
     ],
     "zh-Hans": [
       /*0*/ "功能", "登录", "查看实时演示", "你的全部财务生活，实时呈现。",
@@ -4231,7 +4247,8 @@
       "更新账本：点按列表中的一笔支出或收入即可修改或删除。",
       /*expenses tiles: fixed costs live, live 2 Dec*/ "支出：分类卡片中的房贷等固定支出，现在按本月已过去的部分实时计入。本月总额显示在下方。",
       /*real estate: mortgage booked net, live 2 Dec*/ "房产：你按退税后的净额记房贷吗？点一次“这是我的净额”。之后会显示“本月记账（净额）”，即毛额减去退税，不再提醒。",
-      /*balance: edit or remove an account, live 2 Dec*/ "资产负债表：账户下的每个账户现在都有一支铅笔。可修改类型或名称，或删除不再使用的账户。其上的记录仍保留在收支中。"
+      /*balance: edit or remove an account, live 2 Dec*/ "资产负债表：账户下的每个账户现在都有一支铅笔。可修改类型或名称，或删除不再使用的账户。其上的记录仍保留在收支中。",
+      /*App Store launch, live 3 Dec*/ "Personal Finance 已登陆 App Store：iPhone 和 iPad 应用，与网页版使用同一账户、同样的数字。"
     ]
   };
 

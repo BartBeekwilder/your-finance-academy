@@ -13,9 +13,14 @@ left off (this block), then begin with the first open step.
 3 Dec (late) — APPLE APPROVED THE iOS APP: it is live in the App Store.
 - Next, on the Mac: carry on with the revamped App Store version and fix
   its bugs first (Bart's call).
-- Web, still to do: App Store badge + link on the homepage (all 17 languages,
-  public/home/i18n.js) and a dated launch entry on /updates; Bart sends the
-  App Store link.
+- App Store page TO DO (Bart): check that the screenshots show the latest
+  version; the last Dutch screenshots show only a spinning wheel, so they
+  must be retaken.
+- Web, done and live: App Store badges + Smart App Banner on the homepage
+  (PF_APP_STORE.live = true, id 6832963643), FAQ says the iPhone/iPad app is
+  in the App Store, launch entry on /updates (all 17 languages). Apple's
+  badge image comes from tools.applemarketingtools.com; when it doesn't load
+  our own black button with an Apple logo shows.
 - The Expenses work below is now LIVE on main (e6cce22), with every new
   text translated into all 16 languages. Rule from now on: translate before
   every push to main.
