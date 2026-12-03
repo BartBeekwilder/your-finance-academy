@@ -7114,3 +7114,6 @@ button.pf-fill-way:disabled { opacity: 0.5; cursor: default; }
 @media (max-width: 860px) {
   .pf-mix[data-controls] .pf-mix-layout > :first-child { position: sticky; top: 0; z-index: 2; background: var(--pf-card); padding-bottom: 8px; }
 }
+/* Stopped subscriptions open their last booking (3 Dec). */
+.pf-subs-stopped-name { cursor: pointer; text-decoration: underline dotted; text-underline-offset: 3px; transition: color 0.2s; }
+.pf-subs-stopped-name:hover { color: var(--pf-ink); }

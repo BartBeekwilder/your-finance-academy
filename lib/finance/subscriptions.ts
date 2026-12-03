@@ -31,6 +31,8 @@ export type Subscription = {
   last: Date;
   perYear: number;
   status: "running" | "new" | "stopped";
+  /** The latest booking — what a tap on the row opens in the editor. */
+  tx: Transaction;
 };
 
 /** The fixed costs as subscriptions, seen at `now` (the last 13 months). */
@@ -51,6 +53,24 @@ export function subscriptions(data: Pick<FinanceData, "transactions" | "categori
     const list = chains.get(key) ?? [];
     list.push(t);
     chains.set(key, list);
+  }
+  // The same fixed cost under a new name (3 Dec, Bart: the mortgage went
+  // "Hypotheek" → "Obvion N.V." when the bank import took over, and showed as
+  // stopped): a chain that ends, followed in the same category by one that
+  // starts the next month or the one after, carries on as one.
+  const span = (l: Transaction[]) => ({ first: mk(new Date(l[0].date)), last: mk(new Date(l[l.length - 1].date)) });
+  for (let merged = true; merged; ) {
+    merged = false;
+    const order = [...chains.entries()].sort((a, b) => span(a[1]).first - span(b[1]).first);
+    for (const [ka, la] of order) {
+      const a = span(la);
+      const next = order.find(([kb, lb]) => kb !== ka && lb[0].category_id && lb[0].category_id === la[0].category_id && span(lb).first > a.last && span(lb).first <= a.last + 2);
+      if (!next) continue;
+      chains.set(ka, [...la, ...next[1]]);
+      chains.delete(next[0]);
+      merged = true;
+      break;
+    }
   }
   const out: Subscription[] = [];
   for (const [key, list] of chains) {
@@ -91,6 +111,7 @@ export function subscriptions(data: Pick<FinanceData, "transactions" | "categori
       last: new Date(lastT.date),
       perYear: status === "stopped" ? 0 : amount * 12,
       status,
+      tx: lastT,
     });
   }
   return out.sort((a, b) => b.perYear - a.perYear || b.amount - a.amount);

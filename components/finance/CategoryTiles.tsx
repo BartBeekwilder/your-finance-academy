@@ -51,11 +51,15 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
       const top = tx.category_id ? (topOf.get(tx.category_id) ?? tx.category_id) : "";
       if (top) fixedMonth.set(top, (fixedMonth.get(top) ?? 0) + num(tx.amount));
     }
+    // A spread purchase's part of this month runs over the month like a
+    // fixed cost — as on the dashboard (liveFixed) and the charts below
+    // (3 Dec, Bart: a tile and the chart below disagreed).
     for (const x of live(data.transactions)) {
       const d = new Date(x.date);
-      if (x.type !== "expense" || !x.is_fixed_expense || x.spread_of || !x.category_id || d.getFullYear() !== thisMonth.getFullYear() || d.getMonth() !== thisMonth.getMonth()) continue;
+      if (x.type !== "expense" || !x.is_fixed_expense || !x.category_id || d.getFullYear() !== thisMonth.getFullYear() || d.getMonth() !== thisMonth.getMonth()) continue;
       const top = topOf.get(x.category_id) ?? x.category_id;
       bookedNow.set(top, (bookedNow.get(top) ?? 0) + num(x.amount));
+      if (x.spread_of) fixedMonth.set(top, (fixedMonth.get(top) ?? 0) + num(x.amount));
     }
   }
   const fraction = useMonthFraction(today0, fixedMonth.size > 0, 1000);
@@ -82,7 +86,7 @@ export default function CategoryTiles({ data, now, mode, currency, selected, onS
     const parentOf = new Map(data.categories.map((c) => [c.id, c.parent_id ?? c.id]));
     for (const x of live(data.transactions)) {
       const d = new Date(x.date);
-      if (x.type !== "expense" || !x.is_fixed_expense || x.spread_of || d.getFullYear() !== now.getFullYear() || (mode === "month" && d.getMonth() !== now.getMonth()) || !x.category_id) continue;
+      if (x.type !== "expense" || !x.is_fixed_expense || d.getFullYear() !== now.getFullYear() || (mode === "month" && d.getMonth() !== now.getMonth()) || !x.category_id) continue;
       const top = parentOf.get(x.category_id) ?? x.category_id;
       fixedBy.set(top, (fixedBy.get(top) ?? 0) + num(x.amount));
     }

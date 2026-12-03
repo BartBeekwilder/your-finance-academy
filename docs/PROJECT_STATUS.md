@@ -27,9 +27,15 @@ left off (this block), then begin with the first open step.
 - OPEN: port to iOS (Bart's same-figures rule); new texts English only
   (translations batched later); Bart still to choose the horizon (as is /
   always 12 months / a choice in the card) and maybe buttons This month ·
-  This year · Forecast. Seen in passing: a category tile and the added-up
-  chart disagree for one category — not looked into.
+  This year · Forecast.
+- Fixed after: the category tiles now spread a spread purchase's monthly
+  part over the month like every other screen (a tile and the added-up
+  chart disagreed). Subscription radar: a fixed cost renamed by the bank
+  import carries on instead of showing as "Stopped" (chains in the same
+  category that follow on are merged; tests); every row and every stopped
+  name opens its latest booking in the editor.
 
+2 Dec (evening) — Mac, iOS parity:
 - iOS branch `ios-parity-dec02` (from fixes-nov28, PUSHED, 100 tests green,
   backup branch backup/before-ios-parity-dec02). Ported from the web:
   earned-today tile removed; check-in rows open the editor; Accounts sheet

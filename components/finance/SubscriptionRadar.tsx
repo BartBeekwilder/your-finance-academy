@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import CategoryIcon from "./CategoryIcon";
+import { editProps } from "@/lib/finance/editTransaction";
 import { money, monthYear } from "@/lib/finance/format";
 import { renewal } from "@/lib/finance/insurance";
 import { subscriptions } from "@/lib/finance/subscriptions";
@@ -41,7 +42,7 @@ export default function SubscriptionRadar({ data, now, currency }: { data: Finan
           const c = s.category_id ? cats.get(s.category_id) : undefined;
           const up = s.before !== null && s.amount > s.before;
           return (
-            <div key={s.key} className="pf-row pf-subs-row">
+            <div key={s.key} className="pf-row pf-subs-row" {...editProps(s.tx)}>
               {c ? <CategoryIcon icon={c.icon} colorHex={c.color_hex} size={28} /> : <span style={{ width: 28 }} />}
               <span className="pf-subs-name">
                 <span>{s.name || t("Fixed costs")}</span>
@@ -65,7 +66,17 @@ export default function SubscriptionRadar({ data, now, currency }: { data: Finan
           </button>
         )}
         {stopped.length > 0 && (
-          <p className="pf-subs-stopped">{t("Stopped: {names}", { names: stopped.map((s) => s.name || t("Fixed costs")).join(", ") })}</p>
+          // Stopped ones open their last booking too — wrongly stopped is
+          // fixed there (3 Dec, Bart: everything must be editable).
+          <p className="pf-subs-stopped">
+            {t("Stopped:")}{" "}
+            {stopped.map((s, i) => (
+              <span key={s.key}>
+                {i > 0 && ", "}
+                <span className="pf-subs-stopped-name" {...editProps(s.tx)}>{s.name || t("Fixed costs")}</span>
+              </span>
+            ))}
+          </p>
         )}
       </div>
       {policies.length > 0 && (
