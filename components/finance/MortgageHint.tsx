@@ -11,7 +11,7 @@ import { useFinance } from "./FinanceProvider";
 // Under a mortgage payment (the month list, Quick Add): what part of it is
 // interest and what is repayment, on the parts in Real estate — or, when the
 // month's booked mortgage is clearly not what the parts say, a warning
-// (Bart, 25 Nov: only €1,118.86 of €2,047.22 was read from a statement).
+// (Bart, 25 Nov: a statement read only about half of the monthly payment).
 
 export default function MortgageHint({ amount, date, editing }: { amount: number; date: string; editing?: Transaction }) {
   const { data } = useFinance();

@@ -394,7 +394,7 @@ export function expectedByCategory(data: FinanceData, month: Date, now: Date) {
     const usualVar = avg((x) => x.spent - x.fixed), usualFix = avg((x) => x.fixed);
     // Fixed costs this month: what's booked plus what's still to come; only a
     // category with nothing booked yet falls back to its usual amount (21 Nov:
-    // a mortgage booked at €1,118.86 was expected at its €1,404 average).
+    // a partly booked mortgage was expected at its higher monthly average).
     const fixedMonth = n.fixed > 0 || (coming.get(id) ?? 0) > 0 ? n.fixed + (coming.get(id) ?? 0) : usualFix;
     const expected = isFuture ? usualVar + usualFix : !isCurrent ? n.spent : n.spent - n.fixed + usualVar * Math.max(1 - f, 0) + fixedMonth;
     out.set(id, { spent: n.spent, fixed: n.fixed, usualVar, usualFix, fixedMonth: isCurrent ? fixedMonth : isFuture ? usualFix : n.fixed, expected });

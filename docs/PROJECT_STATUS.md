@@ -484,7 +484,7 @@ zh-Hans. Every new UI text must be translatable and translated:
   and this month's yearForecast. To port to iOS/Android.
 - Liquidity card This Month / This Year: on the live model (netWorthFigures
   liveChange), not the raw entries — fixed costs booked on the 1st made
-  Work read −€1.4K before payday. Close-month nudge: only the last finished
+  Work read a large minus before payday. Close-month nudge: only the last finished
   month (progressModel `closable`), older open months don't nag. To port.
 - Liquidity › Years and Balance sheet › Years (YearsCompare): bars per
   year with the headline as a line (Saved / Equity), two years compared
@@ -1948,7 +1948,7 @@ what the compiler finds, run the tests, then look at it in the simulator.
   account; StoreKit file in Xcode), Read with AI (signed in). Easiest in
   Xcode on the Mac: Run, then scroll by hand.
 - Seen in passing (old, not from this branch): dashboard "Dit jaar
-  +€ 19.184,34" wraps over four lines; the points pill shows "1.5…"; the
+  +€ …" (a five-figure amount) wraps over four lines; the points pill shows "1.5…"; the
   sign-in card still says "demo (10 minuten)" while the website dropped the
   time limit.
 - Next on iOS: the rest of the check above, then RevenueCat SPM +
@@ -2044,9 +2044,9 @@ what the compiler finds, run the tests, then look at it in the simulator.
 - [ ] Bart's real data is still only local (.private/finance.json); upload it
       once (Settings › Encrypted copy, Bart sets the passphrase) before
       testing with real numbers.
-- [ ] Open from the November reconciliation: which account paid Hypotheek
-      €1,118.86, Auto €58.33, Fellows Krollenloop €43.75, €34.71 (no note),
-      Kaartje €18 — then 1 Nov matches ING (€3,138.63) to within €62.88.
+- [ ] Open from the November reconciliation: which account paid five
+      bookings (mortgage, car and three small ones — listed in .private) —
+      then 1 Nov matches the bank to within a few tens of euros.
 - [ ] Not live yet on the web (web-app): balance sheet month view from the
       1st of the month; import duplicate window 3 days.
 

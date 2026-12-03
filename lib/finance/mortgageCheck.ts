@@ -4,8 +4,8 @@ import { homes } from "./realEstate";
 import type { FinanceData, Transaction } from "./types";
 
 // The mortgage as booked against the mortgage on its schedule (Bart, 25 Nov:
-// a statement read only €1,118.86 of the €2,047.22 he pays, and nothing
-// said so). The fixed costs in a mortgage category are the booked payment;
+// a statement read only about half of what he pays, and nothing said
+// so). The fixed costs in a mortgage category are the booked payment;
 // the parts in Real estate say what it should be, split into interest and
 // repayment; the tax refund (voorlopige teruggaaf) makes it net.
 

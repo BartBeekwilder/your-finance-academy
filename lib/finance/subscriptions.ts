@@ -55,7 +55,7 @@ export function subscriptions(data: Pick<FinanceData, "transactions" | "categori
     chains.set(key, list);
   }
   // The same fixed cost under a new name (3 Dec, Bart: the mortgage went
-  // "Hypotheek" → "Obvion N.V." when the bank import took over, and showed as
+  // "Hypotheek" → the bank's name when the bank import took over, and showed as
   // stopped): a chain that ends, followed in the same category by one that
   // starts the next month or the one after, carries on as one.
   const span = (l: Transaction[]) => ({ first: mk(new Date(l[0].date)), last: mk(new Date(l[l.length - 1].date)) });
