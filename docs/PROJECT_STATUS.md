@@ -13,6 +13,10 @@ left off (this block), then begin with the first open step.
 3 Dec (late) — APPLE APPROVED THE iOS APP: it is live in the App Store.
 - Next, on the Mac: carry on with the revamped App Store version and fix
   its bugs first (Bart's call).
+- 3 Dec: Vercel Pro and Supabase Pro (daily backups) are on. Apple Ads
+  campaign "Personal Finance Live" was created like GoldBug Live: Search
+  Results, 90 countries, EUR 5/day, max CPT EUR 0.50 (Apple suggests ~7.76),
+  14 broad keywords plus Search Match.
 - App Store page TO DO (Bart): check that the screenshots show the latest
   version; the last Dutch screenshots show only a spinning wheel, so they
   must be retaken.
