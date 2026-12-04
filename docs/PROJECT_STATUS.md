@@ -10,6 +10,20 @@ Last updated: 2026-12-03 (Windows).
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
 
+4 Dec — Windows, iOS parity of the 3 Dec web work: branch `ios-parity-dec04`
+(from ios-parity-dec02, PUSHED, commit 382a795) — WRITTEN ON WINDOWS, NOT BUILT.
+On the Mac: merge it into the revamp branch, build, run the tests
+(BudgetForecastTests, SubscriptionsTests) and check the new Expenses card.
+- BudgetForecast.swift = web budgetForecast.ts; BudgetForecastCard on Expenses
+  (added up from January to the year end, a slider per variable category,
+  'All variable budgets', Forecast -> With your budgets, dashed old forecast,
+  Save as my budgets).
+- Tiles: spread-purchase part of this month runs over the month.
+- Subscription radar: renamed fixed costs join; rows and stopped names open
+  the booking. 11 texts in 16 languages.
+- Known gap: the dashboard donut on iOS still counts a spread purchase in full
+  in its own month (web spreads it).
+
 3 Dec (late) — APPLE APPROVED THE iOS APP: it is live in the App Store.
 - Next, on the Mac: carry on with the revamped App Store version and fix
   its bugs first (Bart's call).
