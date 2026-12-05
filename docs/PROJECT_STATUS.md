@@ -10,6 +10,15 @@ Last updated: 2026-12-03 (Windows).
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
 
+5 Dec 18:30 — APP STORE 1.1 PREPARED (not submitted): version 1.1 in ASC with build 14,
+What's New in all 17 locales, new screenshots (9 iPhone 6.3" + 9 iPad 13") for en, nl, de,
+fr, es, it, pt-BR, ja, zh-Hans (others fall back to English). Screenshot run found a CRASH:
+translations that reorder "%@ … %lld" without position numbers (ja, zh, ko, hi, tr) and a
+stray "% d" in de/fr/es crashed the money model. Fixed in iOS commit b477094 +
+LocalizationFormatTests guards it. Build 15 (with that fix) is archived but the upload
+failed with "Failed to Use Accounts": sign in again in Xcode › Settings › Accounts, then
+re-run the export and swap build 15 into version 1.1 before submitting.
+
 5 Dec 16:04 — BUILD 14 (version 1.1) UPLOADED to App Store Connect from
 ios-parity-dec02 (everything below + the 4 Dec work-laptop branch merged in).
 Next: TestFlight check on the iPhone, then version 1.1 in ASC → attach build 14
