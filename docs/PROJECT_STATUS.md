@@ -10,6 +10,29 @@ Last updated: 2026-12-03 (Windows).
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
 
+5 Dec — Mac, iOS catch-up of 25–28 Nov (branch `ios-parity-dec02`, pushed, 124 tests green):
+- Bart: "het belangrijkste is dat de app exact hetzelfde is op de website als op
+  de iOS en dat de twee elkaar niet beschadigen". Sync audit: iOS lays its rows
+  over the vault's last full row, so web-only fields survive — but optional
+  transaction fields left out kept the web's old value (an advance/repayment
+  taken off on the iPhone came back). Fixed: every field written, also empty
+  (test clearedFieldsReachTheVaultEmpty). `repays` ids written lower case.
+- Ported (each with the web's tests where the web has them): repayment of a
+  debt (Transaction.repays: not spending, leaves the account, loans/mortgage
+  parts go down, money model purple stream); balance-sheet debts → "Make it a
+  loan", ≈ interest · ≈ repayment hints, demo loans; income rules (Other
+  income never salary, booked salary replaces expected, usual net from the
+  latest record) + Salary|Other choice, gross only for pay, "Already in the
+  balance", payday tick, payslip only updates the real salary; Ready cash +
+  clearer liquidity day; Fixed costs per month, "€ X fixed", income rings
+  (incl. the 4 Nov rings iOS never had), Cash flow | Net of tax refund,
+  Spending per category added up; mortgage as the bank shows it
+  (MortgageInput), Real estate Easy | Detailed, AI bank pages; onboarding
+  gross/net, NL refund, more homes; year clock (Key figures); spend cube
+  (SceneKit).
+- NEXT: merge ios-parity-dec02 into the TestFlight line + build, Bart tests on
+  his iPhone. MoneyModelView.swift still has Bart's uncommitted `-go` debug hold.
+
 4 Dec — Windows, iOS parity of the 3 Dec web work: branch `ios-parity-dec04`
 (from ios-parity-dec02, PUSHED, commit 382a795) — WRITTEN ON WINDOWS, NOT BUILT.
 On the Mac: merge it into the revamp branch, build, run the tests
