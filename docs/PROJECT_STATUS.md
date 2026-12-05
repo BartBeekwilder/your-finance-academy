@@ -10,6 +10,11 @@ Last updated: 2026-12-03 (Windows).
 When Bart says he wants to start, first tell him in a few lines where we
 left off (this block), then begin with the first open step.
 
+5 Dec 16:04 — BUILD 14 (version 1.1) UPLOADED to App Store Connect from
+ios-parity-dec02 (everything below + the 4 Dec work-laptop branch merged in).
+Next: TestFlight check on the iPhone, then version 1.1 in ASC → attach build 14
+→ submit (with Bart).
+
 5 Dec — Mac, iOS catch-up of 25–28 Nov (branch `ios-parity-dec02`, pushed, 124 tests green):
 - Bart: "het belangrijkste is dat de app exact hetzelfde is op de website als op
   de iOS en dat de twee elkaar niet beschadigen". Sync audit: iOS lays its rows
